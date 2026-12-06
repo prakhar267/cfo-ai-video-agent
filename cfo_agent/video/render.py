@@ -1,0 +1,106 @@
+"""Compose slides + narration into an MP4 with burnt-in captions and an SRT file.
+
+Pipeline per sentence: slide PNG + caption (PIL) -> TTS audio -> short MP4 segment.
+Segments are concatenated losslessly with ffmpeg's concat demuxer.
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import textwrap
+from pathlib import Path
+
+from matplotlib import font_manager
+from PIL import Image, ImageDraw, ImageFont
+
+from cfo_agent.video import tts
+from cfo_agent.video.slides import CAPTION_TOP, H, W, render_slide
+
+PAD = 0.35  # seconds of silence after each sentence
+
+
+def _font(size: int, bold: bool = False):
+    path = font_manager.findfont(font_manager.FontProperties(family="DejaVu Sans", weight="bold" if bold else "normal"))
+    return ImageFont.truetype(path, size)
+
+
+def _caption(base: Path, text: str, out: Path) -> Path:
+    img = Image.open(base).convert("RGB")
+    draw = ImageDraw.Draw(img)
+    font = _font(34)
+    lines = textwrap.wrap(text, 88)[:3]
+    lh = 46
+    y = CAPTION_TOP + (130 - lh * len(lines)) // 2 + 4
+    for ln in lines:
+        w = draw.textlength(ln, font=font)
+        draw.text(((W - w) / 2, y), ln, font=font, fill=(255, 255, 255))
+        y += lh
+    img.save(out)
+    return out
+
+
+def _duration(path: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                       capture_output=True, text=True, check=True)
+    return float(r.stdout.strip())
+
+
+def _ts(t: float) -> str:
+    h, rem = divmod(t, 3600)
+    m, s = divmod(rem, 60)
+    return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int(round((s % 1) * 1000)) % 1000:03d}"
+
+
+def render_video(report: dict, out_dir: Path, provider: str | None = None, progress=None) -> dict:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    work = out_dir / "_work"
+    work.mkdir(exist_ok=True)
+    provider = provider or tts.pick_provider()
+    slides = report["slides"]
+    total_sentences = sum(len(s["narration"]) for s in slides)
+    segments, srt, t, n = [], [], 0.0, 0
+    for i, slide in enumerate(slides, start=1):
+        base = render_slide(report, slide, i, len(slides), work)
+        slide["image"] = base.name
+        for j, sentence in enumerate(slide["narration"]):
+            n += 1
+            if progress:
+                progress(n / total_sentences, f"Slide {i}/{len(slides)}: {slide['title']}")
+            frame = _caption(base, sentence, work / f"f_{i:02d}_{j:02d}.png")
+            audio = tts.synth(sentence, work / f"a_{i:02d}_{j:02d}", provider)
+            dur = _duration(audio) + PAD
+            seg = work / f"s_{i:02d}_{j:02d}.mp4"
+            subprocess.run([
+                "ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "25", "-i", str(frame), "-i", str(audio),
+                "-filter_complex", f"[1:a]aresample=44100,apad=pad_dur={PAD}[a]", "-map", "0:v", "-map", "[a]",
+                "-t", f"{dur:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-pix_fmt", "yuv420p",
+                "-r", "25", "-c:a", "aac", "-b:a", "128k", "-ac", "1", str(seg)], check=True)
+            dur = _duration(seg)
+            srt.append(f"{n}\n{_ts(t)} --> {_ts(t + dur - PAD)}\n{sentence}\n")
+            segments.append(seg)
+            t += dur
+
+    stem = f"{report['entity'].replace(' ', '_')}_{report['period']}_vs_{report['compare_period']}"
+    lst = work / "segments.txt"
+    lst.write_text("".join(f"file '{s.name}'\n" for s in segments))
+    srt_path = out_dir / f"{stem}.srt"
+    srt_path.write_text("\n".join(srt))
+    mp4 = out_dir / f"{stem}.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(srt_path),
+                    "-map", "0", "-map", "1", "-c", "copy", "-c:s", "mov_text", "-metadata:s:s:0", "language=eng",
+                    "-movflags", "+faststart", str(mp4)], check=True)
+
+    # keep slide images (for thumbnails / PDF pack), drop intermediates
+    slides_dir = out_dir / "slides"
+    slides_dir.mkdir(exist_ok=True)
+    for s in slides:
+        shutil.copy(work / s["image"], slides_dir / s["image"])
+    shutil.rmtree(work, ignore_errors=True)
+
+    transcript = out_dir / f"{stem}_transcript.md"
+    transcript.write_text(f"# {report['entity']} - {report['period_display']} vs {report['compare_display']}\n\n" + "\n".join(
+        f"## {s['title']}\n\n" + " ".join(s["narration"]) + "\n" for s in slides))
+    (out_dir / "report.json").write_text(json.dumps(report, indent=1, default=str))
+    return {"video": mp4.name, "srt": srt_path.name, "transcript": transcript.name, "duration_s": round(t, 1),
+            "slides": [f"slides/{s['image']}" for s in slides], "tts": provider}

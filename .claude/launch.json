@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {"name": "cfo-agent", "runtimeExecutable": ".venv/bin/python", "runtimeArgs": ["-m", "cfo_agent", "serve", "--port", "8000"], "port": 8000}
+  ]
+}

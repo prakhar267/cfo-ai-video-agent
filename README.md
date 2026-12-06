@@ -1,0 +1,170 @@
+# CFO AI Agent: automated video reports and finance chat (POC)
+
+An AI agent that turns the existing QuickBooks to GCP data pipeline into:
+
+1. **Narrated executive video reports.** A 3 to 5 minute MP4 with slides, voice-over and captions that walks Finance leadership through revenue, cost of sales and overheads, with their drivers, versus last month, last quarter or the same period last year.
+2. **A finance chat agent.** Leaders ask plain-English questions ("why did overheads rise last quarter?") and get answers that drill from total to account group, account, company and customer, with every figure taken from the data.
+
+> All data in this repo is **synthetic** (8.5 years, 5 companies, about 50K ledger rows) and shaped like the QuickBooks ProfitAndLoss and CustomerSales reports. Swap in the real GCP database by editing one file: [`cfo_agent/warehouse.py`](cfo_agent/warehouse.py).
+
+---
+
+## Why this design
+
+| Requirement (from Finance) | How the POC handles it |
+|---|---|
+| Video summaries of a KPI list vs past month and quarter | `report` builds 9 slides (overview, revenue, cost of sales, GP and margin, opex, profit bridge, companies, history, highlights) for any month, quarter or FY, vs the prior period or the same period last year |
+| Audience is Finance leadership: revenue, cost of sales, overheads and their drivers | Each of those gets its own slide with a driver breakdown: share of change and margin impact in pp |
+| Drill down to every factor behind an up or down trend | `drivers()` decomposes by account group, then account, company and customer, and reconciles to the cent (unit-tested) |
+| 8 years of data shows *what* went wrong, not *why* | The agent never invents reasons. Statistically unusual movements are flagged **"Management to confirm the driver"**, and a **management commentary** store records the *why* so later videos and chat answers can use it |
+| Numbers must be right | All maths runs in a deterministic engine. The LLM only words the script or picks tools, and a **numbers guardrail** rejects any LLM sentence that contains a figure not present in the facts |
+| Predictive analytics later | The engine already holds full history, seasonality baselines and z-scores, so a forecasting module can plug in as another tool |
+
+---
+
+## Architecture
+
+### POC (this repo)
+
+```mermaid
+flowchart LR
+    subgraph Data["Data layer"]
+        QB[(QuickBooks Online<br/>synthetic in POC)] --> WH[(Warehouse<br/>SQLite in POC<br/>fact_gl, dims,<br/>management_commentary)]
+    end
+
+    subgraph Engine["KPI & Variance Engine (deterministic Python)"]
+        K[KPIs & comparisons<br/>MoM / QoQ / YoY]
+        D[Driver decomposition<br/>group → account → company → customer]
+        H[History rank & seasonal baseline]
+        A[Anomaly detection<br/>z-score vs same transition]
+    end
+    WH --> Engine
+
+    subgraph Video["Video Report Agent"]
+        N[Narrative builder<br/>template facts → script]
+        P[Claude polish<br/>+ numbers guardrail]
+        S[Slides<br/>matplotlib 1920x1080]
+        T[TTS voice-over]
+        F[ffmpeg compose<br/>MP4 + captions + SRT]
+        N --> P --> S --> T --> F
+    end
+    Engine --> N
+
+    subgraph Chat["Chat Agent"]
+        C[Claude tool-use loop]
+        O[Offline analyst<br/>keyword router, no key needed]
+    end
+    Engine <-->|8 read-only tools| C
+    Engine <--> O
+
+    F --> R[(reports/<br/>mp4, srt, transcript, json)]
+    UI[Web app<br/>FastAPI + HTML] --> Chat
+    UI --> Video
+    UI -->|record the why| WH
+    R --> UI
+    C -->|generate_video_report| Video
+```
+
+### Target production on GCP (reuses the existing QuickBooks pipeline)
+
+```mermaid
+flowchart TB
+    QBO[QuickBooks Online API] --> ETL[Existing extraction + transform jobs on GCP]
+    ETL --> DB[(Existing GCP DB<br/>Cloud SQL / BigQuery)]
+
+    SCH[Cloud Scheduler<br/>business day 3 after month close] --> JOB
+    subgraph CR["Cloud Run"]
+        JOB[Report Job<br/>engine → script → slides → TTS → MP4]
+        API[Chat + Web API<br/>FastAPI]
+    end
+    DB -->|read-only service account| JOB
+    DB -->|read-only service account| API
+
+    JOB <--> VTX[Claude on Vertex AI<br/>narration polish]
+    API <--> VTX2[Claude on Vertex AI<br/>tool-use chat]
+    JOB --> TTS[Google Cloud Text-to-Speech]
+    JOB --> GCS[(Cloud Storage<br/>videos, transcripts)]
+    JOB --> NOTIFY[Email / Teams / Slack<br/>link to the new video]
+
+    USERS[Finance leadership] -->|SSO via IAP| API
+    API --> GCS
+    API --> COM[(Commentary table<br/>the why)]
+    COM --> JOB
+    API --> LOG[(Audit log<br/>every question + tool call)]
+```
+
+### How a video gets made (one request)
+
+```mermaid
+sequenceDiagram
+    participant S as Scheduler / User / Chat
+    participant E as KPI Engine
+    participant N as Narrative
+    participant L as Claude (optional)
+    participant V as Slides + TTS + ffmpeg
+    S->>E: period=FY2027-Q1, basis=prior
+    E-->>N: KPIs, drivers, bridge, ranks, anomalies, commentary
+    N->>N: template script (every number from facts)
+    N->>L: polish wording (JSON schema output)
+    L-->>N: rewritten sentences
+    N->>N: guardrail: reject a slide if any new number appears
+    N->>V: 9 slides x sentences
+    V-->>S: MP4 (captions burnt in + subtitle track), SRT, transcript, report.json
+```
+
+---
+
+## Quick start (about 2 minutes)
+
+Requirements: Python 3.10+, `ffmpeg`. Voice-over uses macOS `say`, or `espeak-ng` on Linux, with no API keys.
+
+```bash
+git clone https://github.com/prakhar267/cfo-ai-video-agent.git && cd cfo-ai-video-agent
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m cfo_agent seed                      # builds data/warehouse.db (synthetic, 8.5 years)
+python -m cfo_agent report --period FY2027-Q1 # writes reports/GROUP_FY2027-Q1_prior/*.mp4
+python -m cfo_agent serve                     # http://127.0.0.1:8000  (video studio + chat)
+```
+
+More examples:
+
+```bash
+python -m cfo_agent report --grain month --basis yoy          # latest month vs same month last year
+python -m cfo_agent report --period 2026-11 --company D       # single company
+python -m cfo_agent ask "What drove revenue vs last year by customer?"
+pytest -q                                                     # 20 tests: maths reconciles, guardrail works
+```
+
+### Turn on Claude (optional)
+
+Without credentials everything still works: narration comes from templates and chat uses the offline analyst. With credentials, Claude polishes the video script and runs the chat agent.
+
+```bash
+ant auth login            # or: export ANTHROPIC_API_KEY=...
+# or, on GCP:  export CFO_VERTEX_PROJECT=my-project  (Claude on Vertex AI, pip install "anthropic[vertex]")
+python -m cfo_agent serve
+```
+
+Settings: `CFO_MODEL` (default `claude-opus-5-5`), `CFO_LLM=off|on|auto`, `CFO_TTS=say|espeak|silent`, `CFO_VOICE`, `CFO_NOTIFY_WEBHOOK` (posts a link to Slack, Teams or Google Chat when a video is ready), `CFO_DB`, `CFO_REPORTS`.
+
+---
+
+## Repo map
+
+| Path | What it does |
+|---|---|
+| `cfo_agent/data/synthetic.py` | Builds the synthetic QuickBooks-shaped warehouse (customers, service lines, seasonality, superannuation schedule, injected events) |
+| `cfo_agent/warehouse.py` | The only file that talks to the database (swap SQLite for Cloud SQL or BigQuery here) |
+| `cfo_agent/periods.py` | Australian fiscal calendar (Jul-Jun): months, quarters, FY, YTD, prior and YoY |
+| `cfo_agent/analytics.py` | KPI and variance engine: KPIs, drivers, bridge, history rank, seasonal baseline, anomalies |
+| `cfo_agent/narrative.py` | Turns engine facts into a slide-by-slide script |
+| `cfo_agent/llm.py` | Claude client (API or Vertex), script polish, numbers guardrail |
+| `cfo_agent/video/` | `slides.py` (charts), `tts.py` (voice), `render.py` (ffmpeg: MP4 + SRT) |
+| `cfo_agent/chat.py` | Chat agent: 8 tools, Claude tool-use loop, offline fallback |
+| `cfo_agent/api.py`, `web/index.html` | Web app: video studio, report library, commentary capture, chat |
+| `.github/workflows/` | CI tests plus a **monthly scheduled report job** that renders the video and uploads it as an artifact |
+| `Dockerfile` | Container for Cloud Run |
+| `docs/` | Plain-English explainer and the GitHub Pages showcase with a sample video |
+
+Read [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) for the plain-English walkthrough.

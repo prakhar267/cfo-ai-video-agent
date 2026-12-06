@@ -1,0 +1,146 @@
+"""FastAPI app: web UI, chat endpoint, video-report jobs, management commentary.
+
+Run: python -m cfo_agent serve   ->  http://127.0.0.1:8000
+"""
+from __future__ import annotations
+
+import threading
+import uuid
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from cfo_agent import chat, llm
+from cfo_agent.analytics import get_engine
+from cfo_agent.periods import Period, latest_complete
+from cfo_agent.report import REPORTS_DIR, generate, list_reports, report_id
+
+WEB = Path(__file__).resolve().parent.parent / "web"
+app = FastAPI(title="CFO AI Video & Chat Agent (POC)")
+REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/reports", StaticFiles(directory=REPORTS_DIR), name="reports")
+
+_pool = ThreadPoolExecutor(max_workers=1)  # one render at a time keeps CPU predictable
+_jobs: dict[str, dict] = {}
+_lock = threading.Lock()
+
+
+def start_job(period: str | None, basis: str = "prior", company: str | None = None, source: str = "ui",
+              grain: str = "quarter") -> dict:
+    e = get_engine()
+    p = e.period(period, grain)  # validate early so errors return immediately
+    e.kpis(p, company)
+    rid = report_id(p.label, basis, company)
+    with _lock:
+        for j in _jobs.values():
+            if j["report_id"] == rid and j["status"] in ("queued", "running"):
+                return j
+        jid = uuid.uuid4().hex[:8]
+        job = {"id": jid, "report_id": rid, "status": "queued", "progress": 0.0, "message": "Queued",
+               "period": p.label, "period_display": p.display, "basis": basis, "company": company, "source": source}
+        _jobs[jid] = job
+
+    def prog(f: float, msg: str):
+        job.update(progress=round(f, 3), message=msg)
+
+    def run():
+        job["status"] = "running"
+        try:
+            job["result"] = generate(p.label, p.grain, basis, company, progress=prog)
+            job.update(status="done", progress=1.0, message="Ready")
+        except Exception as ex:  # report failure to UI rather than crash the worker
+            job.update(status="error", message=f"{type(ex).__name__}: {ex}")
+
+    _pool.submit(run)
+    return job
+
+
+chat.VIDEO_HOOK = lambda period, basis, company, source: {
+    k: v for k, v in start_job(period, basis, company, source).items() if k in ("id", "status", "period_display", "report_id")}
+
+
+class ChatIn(BaseModel):
+    messages: list[dict]
+
+
+class ReportIn(BaseModel):
+    period: str | None = None
+    grain: str = "quarter"
+    basis: str = "prior"
+    company: str | None = None
+
+
+class CommentIn(BaseModel):
+    period: str
+    note: str
+    company: str | None = None
+    account_group: str | None = None
+    author: str = "Finance"
+
+
+@app.get("/")
+def index():
+    return FileResponse(WEB / "index.html")
+
+
+@app.get("/api/meta")
+def meta():
+    e = get_engine()
+    lm = e.wh.last_month
+    groups = sorted({m["group"] for m in e.wh.accounts.values() if m["category"] in ("income", "cost_of_sales", "operating_expenses")})
+    periods = {"month": [], "quarter": []}
+    for g in periods:
+        p = latest_complete(g, lm)
+        for _ in range(12 if g == "month" else 8):
+            periods[g].append({"label": p.label, "display": p.display})
+            p = p.prior()
+    return {"companies": e.wh.companies, "latest": {g: latest_complete(g, lm).label for g in ("month", "quarter", "fy", "ytd")},
+            "data_to": Period("month", lm, lm).display, "data_from": Period("month", e.wh.first_month, e.wh.first_month).display,
+            "periods": periods, "account_groups": groups, "llm": llm.llm_enabled(), "model": llm.MODEL if llm.llm_enabled() else None}
+
+
+@app.post("/api/chat")
+def chat_endpoint(body: ChatIn):
+    return chat.answer(body.messages)
+
+
+@app.post("/api/reports")
+def create_report(body: ReportIn):
+    try:
+        return start_job(body.period, body.basis, body.company, "ui", body.grain)
+    except ValueError as ex:
+        raise HTTPException(400, str(ex))
+
+
+@app.get("/api/jobs")
+def jobs():
+    return sorted(_jobs.values(), key=lambda j: j["id"])
+
+
+@app.get("/api/jobs/{jid}")
+def job(jid: str):
+    if jid not in _jobs:
+        raise HTTPException(404, "job not found")
+    return _jobs[jid]
+
+
+@app.get("/api/reports")
+def reports():
+    return list_reports()
+
+
+@app.get("/api/commentary")
+def get_commentary(period: str | None = None):
+    return get_engine().wh.commentary(period)
+
+
+@app.post("/api/commentary")
+def add_commentary(body: CommentIn):
+    e = get_engine()
+    label = e.period(body.period).label
+    cid = e.wh.add_commentary(label, body.note, body.company, body.account_group, body.author)
+    return {"id": cid, "period": label}

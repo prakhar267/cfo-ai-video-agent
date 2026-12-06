@@ -1,0 +1,38 @@
+# The "automated AI agent": after each month closes, render the monthly and quarterly
+# video reports and publish them as build artifacts. In production this is a
+# Cloud Scheduler -> Cloud Run Job reading the live GCP database and uploading to GCS.
+name: Monthly video report
+on:
+  schedule:
+    - cron: "0 22 3 * *"   # 3rd of each month, 22:00 UTC (~9am AEDT on the 4th)
+  workflow_dispatch:
+    inputs:
+      period:
+        description: "Period (e.g. 2026-11, FY2027-Q1). Blank = latest complete."
+        required: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    env:
+      CFO_TTS: espeak
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional: enables Claude narration polish
+      CFO_NOTIFY_WEBHOOK: ${{ secrets.CFO_NOTIFY_WEBHOOK }} # optional: Slack/Teams/Google Chat
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+      - run: pip install -r requirements.txt
+      - run: python -m cfo_agent seed
+      - name: Monthly report (vs last month)
+        run: python -m cfo_agent report --grain month ${{ inputs.period && format('--period {0}', inputs.period) || '' }}
+      - name: Quarterly report (vs last quarter)
+        run: python -m cfo_agent report --grain quarter
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfo-video-reports
+          path: |
+            reports/**/*.mp4
+            reports/**/*.srt
+            reports/**/*_transcript.md

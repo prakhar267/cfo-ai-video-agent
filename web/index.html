@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFO AI Agent · Video reports & chat</title>
+<style>
+  :root { --navy:#0f172a; --slate:#1e293b; --bg:#f1f5f9; --card:#fff; --line:#e2e8f0; --muted:#64748b; --ink:#0f172a;
+          --blue:#1d4ed8; --blue-l:#dbeafe; --green:#15803d; --red:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); display:flex; min-height:100vh; }
+  aside { width:230px; background:var(--navy); color:#cbd5e1; padding:18px 14px; display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
+  .brand { display:flex; gap:10px; align-items:center; margin-bottom:18px; }
+  .logo { width:38px; height:38px; border-radius:9px; background:var(--blue); color:#fff; font-weight:700; display:grid; place-items:center; }
+  .brand b { color:#fff; display:block; } .brand small { color:#94a3b8; }
+  aside a { color:#cbd5e1; text-decoration:none; padding:8px 10px; border-radius:7px; } aside a.on { background:#1e293b; color:#fff; }
+  .status { margin-top:auto; background:#1e293b; border-radius:9px; padding:10px 12px; font-size:12px; }
+  .status b { color:#fff; }
+  main { flex:1; padding:22px 26px; display:grid; grid-template-columns: minmax(520px, 1.25fr) minmax(400px, 1fr); gap:20px; align-items:start; }
+  h1 { font-size:22px; margin:0 0 2px; } .sub { color:var(--muted); font-size:12px; margin-bottom:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:18px; }
+  .card h2 { font-size:15px; margin:0 0 12px; display:flex; justify-content:space-between; align-items:center; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
+  label { font-size:12px; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+  select, input, textarea { font:inherit; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; min-width:120px; }
+  button { font:inherit; font-weight:600; padding:9px 14px; border-radius:8px; border:0; background:var(--blue); color:#fff; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--ink); border:1px solid #cbd5e1; font-weight:500; }
+  button:disabled { opacity:.5; cursor:default; }
+  .bar { height:8px; background:var(--line); border-radius:9px; overflow:hidden; margin-top:12px; display:none; }
+  .bar div { height:100%; width:0; background:var(--blue); transition:width .4s; }
+  .msg { font-size:12px; color:var(--muted); margin-top:6px; min-height:16px; }
+  video { width:100%; border-radius:10px; background:#000; margin-top:6px; }
+  .tabs { display:flex; gap:6px; margin:10px 0 6px; } .tabs button { padding:6px 10px; font-size:12px; }
+  .transcript { max-height:260px; overflow:auto; font-size:13px; border-top:1px solid var(--line); padding-top:8px; }
+  .transcript h4 { margin:10px 0 2px; font-size:13px; }
+  .list .item { display:flex; justify-content:space-between; gap:8px; padding:8px 0; border-top:1px solid var(--line); cursor:pointer; }
+  .list .item:hover b { color:var(--blue); } .pill { font-size:11px; background:var(--blue-l); color:var(--blue); border-radius:99px; padding:2px 8px; white-space:nowrap; }
+  .chat { position:sticky; top:22px; display:flex; flex-direction:column; height:calc(100vh - 44px); margin:0; }
+  .msgs { flex:1; overflow:auto; display:flex; flex-direction:column; gap:10px; padding-right:4px; }
+  .bubble { max-width:94%; padding:10px 12px; border-radius:12px; } .u { align-self:flex-end; background:var(--blue); color:#fff; }
+  .a { align-self:flex-start; background:#f8fafc; border:1px solid var(--line); }
+  .a table { border-collapse:collapse; margin:6px 0; font-size:12.5px; } .a td, .a th { border-bottom:1px solid var(--line); padding:4px 8px; text-align:left; }
+  .a th { color:var(--muted); font-weight:600; } .a ul { margin:4px 0; padding-left:18px; } .a p { margin:4px 0; }
+  .tools { font-size:11px; color:var(--muted); margin-top:6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; } .chips button { background:#fff; color:var(--blue); border:1px solid #bfdbfe; font-weight:500; font-size:12px; padding:5px 10px; }
+  .ask { display:flex; gap:8px; } .ask input { flex:1; }
+  .mode { font-size:11px; font-weight:500; color:var(--muted); }
+  .why { font-size:12px; color:var(--muted); margin:0 0 10px; }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><div class="logo">CT</div><div><b>Clear Tax Group</b><small>CFO AI agent · POC</small></div></div>
+  <a class="on" href="#">Video reports & chat</a>
+  <a href="https://github.com/prakhar267/cfo-ai-video-agent#architecture" target="_blank">Architecture</a>
+  <div class="status" id="status">Loading…</div>
+</aside>
+<main>
+  <section>
+    <h1>Executive video reports</h1>
+    <div class="sub">Narrated KPI briefings for Finance leadership: revenue, cost of sales, overheads and their drivers, vs last month / quarter / year.</div>
+    <div class="card">
+      <h2>Generate a report</h2>
+      <div class="row">
+        <label>Period type<select id="grain"><option value="quarter">Quarter</option><option value="month">Month</option></select></label>
+        <label>Period<select id="period"></select></label>
+        <label>Compare to<select id="basis"><option value="prior">Previous period (MoM / QoQ)</option><option value="yoy">Same period last year</option></select></label>
+        <label>Entity<select id="company"><option value="">All companies (group)</option></select></label>
+        <button id="gen">Generate video</button>
+      </div>
+      <div class="bar" id="bar"><div></div></div>
+      <div class="msg" id="genmsg"></div>
+    </div>
+    <div class="card" id="player" style="display:none">
+      <h2><span id="ptitle"></span><a id="pdl" class="pill" href="#" download>Download MP4</a></h2>
+      <video id="video" controls preload="metadata"></video>
+      <div class="tabs"><button class="ghost" id="tTrans">Transcript</button><button class="ghost" id="tLog">How it was built</button></div>
+      <div class="transcript" id="trans"></div>
+    </div>
+    <div class="card">
+      <h2>Add management commentary <span class="mode">closes the "why" gap</span></h2>
+      <p class="why">The ledger tells us <b>what</b> moved. Record <b>why</b> here (e.g. "Marketing: brand campaign approved by board in July"). It is used in the next video and by the chat agent.</p>
+      <div class="row">
+        <label>Period<select id="cperiod"></select></label>
+        <label>Driver<select id="cgroup"><option value="">General</option></select></label>
+        <label style="flex:1">Note<input id="cnote" placeholder="Business reason for the movement"></label>
+        <button id="csave" class="ghost">Save</button>
+      </div>
+      <div class="msg" id="cmsg"></div>
+    </div>
+    <div class="card list"><h2>Report library</h2><div id="lib"></div></div>
+  </section>
+
+  <section class="card chat">
+    <h2>Ask the CFO agent <span class="mode" id="mode"></span></h2>
+    <div class="msgs" id="msgs"></div>
+    <div class="chips" id="chips"></div>
+    <form class="ask" id="ask"><input id="q" placeholder="e.g. Why did overheads rise last quarter?" autocomplete="off"><button>Ask</button></form>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+let META = null, history = [];
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function md(src) {
+  const lines = esc(src).split('\n'); let html = '', i = 0;
+  const inline = t => t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])_(.+?)_(?=[\s).,]|$)/g,'$1<i>$2</i>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/`(.+?)`/g,'<code>$1</code>');
+  while (i < lines.length) {
+    const l = lines[i];
+    if (l.trim().startsWith('|')) {
+      const rows = []; while (i < lines.length && lines[i].trim().startsWith('|')) rows.push(lines[i++]);
+      const cells = r => r.trim().replace(/^\||\|$/g,'').split('|').map(c => c.trim());
+      html += '<table><tr>' + cells(rows[0]).map(c => `<th>${inline(c)}</th>`).join('') + '</tr>' +
+        rows.slice(2).map(r => '<tr>' + cells(r).map(c => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') + '</table>';
+      continue;
+    }
+    if (/^\s*[-*] /.test(l)) { html += '<ul>'; while (i < lines.length && /^\s*[-*] /.test(lines[i])) html += `<li>${inline(lines[i++].replace(/^\s*[-*] /,''))}</li>`; html += '</ul>'; continue; }
+    if (/^#+ /.test(l)) { html += `<p><b>${inline(l.replace(/^#+ /,''))}</b></p>`; i++; continue; }
+    if (l.trim()) html += `<p>${inline(l)}</p>`; i++;
+  }
+  return html;
+}
+function addMsg(role, text, extra) {
+  const d = document.createElement('div'); d.className = 'bubble ' + (role === 'user' ? 'u' : 'a');
+  d.innerHTML = role === 'user' ? esc(text) : md(text);
+  if (extra) { const t = document.createElement('div'); t.className = 'tools'; t.textContent = extra; d.appendChild(t); }
+  $('#msgs').appendChild(d); $('#msgs').scrollTop = 1e9; return d;
+}
+async function ask(q) {
+  addMsg('user', q); history.push({role:'user', content:q});
+  const wait = addMsg('assistant', '_Analysing…_');
+  try {
+    const r = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({messages: history})}).then(r => r.json());
+    wait.remove(); history.push({role:'assistant', content:r.reply});
+    addMsg('assistant', r.reply, r.tool_calls.length ? 'Tools used: ' + r.tool_calls.map(t => t.name).join(' → ') : '');
+    if (r.tool_calls.some(t => t.name === 'generate_video_report')) pollJobs();
+  } catch (e) { wait.innerHTML = 'Error: ' + e; }
+}
+function fillPeriods() {
+  const g = $('#grain').value;
+  $('#period').innerHTML = META.periods[g].map(p => `<option value="${p.label}">${p.display}</option>`).join('');
+}
+async function init() {
+  META = await fetch('/api/meta').then(r => r.json());
+  $('#status').innerHTML = `<b>Data</b> ${META.data_from} – ${META.data_to}<br>${Object.keys(META.companies).length} companies · QuickBooks (synthetic)<br><b>AI</b> ${META.llm ? META.model : 'offline analyst (no API key)'}`;
+  $('#mode').textContent = META.llm ? 'Claude · ' + META.model : 'offline mode';
+  for (const [k, v] of Object.entries(META.companies)) $('#company').insertAdjacentHTML('beforeend', `<option value="${k}">${v}</option>`);
+  $('#cperiod').innerHTML = [...META.periods.quarter, ...META.periods.month].map(p => `<option value="${p.label}">${p.display}</option>`).join('');
+  $('#cgroup').innerHTML += META.account_groups.map(g => `<option>${g}</option>`).join('');
+  fillPeriods();
+  const chips = ['Why did operating expenses rise last quarter?', 'What drove revenue vs same quarter last year by company?',
+    'Anything unusual in November 2026?', 'How did Company D do last quarter?', 'Which customers drove revenue change last quarter vs last year?',
+    'Make a video for Q1 FY2027 vs last year'];
+  $('#chips').innerHTML = chips.map(c => `<button type="button">${c}</button>`).join('');
+  $('#chips').onclick = e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); };
+  addMsg('assistant', `Hi — I can answer questions on **revenue, cost of sales and overheads** and drill into their drivers (account → company → customer) for any month, quarter or year from ${META.data_from}. Figures come from the KPI engine, not guesswork.`);
+  loadLib();
+}
+async function loadLib() {
+  const reps = await fetch('/api/reports').then(r => r.json());
+  $('#lib').innerHTML = reps.length ? reps.map((r, i) => `<div class="item" data-i="${i}"><div><b>${r.entity}</b> · ${r.period_display} vs ${r.compare_display}<br><span class="msg">${r.generated_at} · ${Math.round(r.duration_s)}s video · ${r.slides.length} slides</span></div><span class="pill">${r.basis === 'yoy' ? 'YoY' : 'vs prior'}</span></div>`).join('') : '<div class="msg">No reports yet — generate one above.</div>';
+  $('#lib').onclick = e => { const it = e.target.closest('.item'); if (it) show(reps[+it.dataset.i]); };
+  if (reps.length && $('#player').style.display === 'none') show(reps[0]);
+}
+async function show(r) {
+  const base = `/reports/${r.id}/`;
+  $('#player').style.display = ''; $('#ptitle').textContent = `${r.entity} · ${r.period_display} vs ${r.compare_display}`;
+  $('#video').src = base + r.video; $('#pdl').href = base + r.video;
+  const rep = await fetch(base + 'report.json').then(x => x.json());
+  const trans = rep.slides.map(s => `<h4>${s.title}</h4>${s.narration.map(esc).join(' ')}`).join('');
+  const log = `<p>Built in ${r.seconds_to_build}s · voice: ${r.tts}</p><ul>${r.narration_log.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` +
+    `<p class="msg">Numbers: deterministic KPI engine → narration (templates, optionally polished by Claude with a numbers guardrail) → slides → TTS → ffmpeg.</p>`;
+  $('#trans').innerHTML = trans; $('#tTrans').onclick = () => $('#trans').innerHTML = trans; $('#tLog').onclick = () => $('#trans').innerHTML = log;
+}
+async function pollJobs() {
+  $('#bar').style.display = 'block';
+  const t = setInterval(async () => {
+    const js = await fetch('/api/jobs').then(r => r.json());
+    const active = js.filter(j => j.status === 'queued' || j.status === 'running');
+    const last = active[0] || js[js.length - 1];
+    if (last) { $('#bar div').style.width = (last.progress * 100) + '%'; $('#genmsg').textContent = `${last.period_display}: ${last.message}`; }
+    if (!active.length) { clearInterval(t); $('#gen').disabled = false; $('#bar').style.display = 'none';
+      if (last && last.status === 'done') { await loadLib(); show(last.result); } }
+  }, 1200);
+}
+$('#grain').onchange = fillPeriods;
+$('#gen').onclick = async () => {
+  $('#gen').disabled = true;
+  const body = {period: $('#period').value, grain: $('#grain').value, basis: $('#basis').value, company: $('#company').value || null};
+  const r = await fetch('/api/reports', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  if (!r.ok) { $('#genmsg').textContent = (await r.json()).detail; $('#gen').disabled = false; return; }
+  pollJobs();
+};
+$('#csave').onclick = async () => {
+  const note = $('#cnote').value.trim(); if (!note) return;
+  const g = $('#cgroup').value;
+  await fetch('/api/commentary', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({period: $('#cperiod').value, note: (g ? g + ': ' : '') + note, account_group: g || null})});
+  $('#cmsg').textContent = 'Saved. It will appear in the next video for this period and in chat answers.'; $('#cnote').value = '';
+};
+$('#ask').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (q) { $('#q').value = ''; ask(q); } };
+init();
+</script>
+</body>
+</html>
