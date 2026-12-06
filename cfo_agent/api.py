@@ -4,12 +4,14 @@ Run: python -m cfo_agent serve   ->  http://127.0.0.1:8000
 """
 from __future__ import annotations
 
+import os
 import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -21,6 +23,11 @@ from cfo_agent.report import REPORTS_DIR, generate, list_reports, report_id
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 app = FastAPI(title="CFO AI Video & Chat Agent (POC)")
+# The GitHub Pages demo calls a hosted copy of this API from the browser.
+app.add_middleware(CORSMiddleware, allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
+                   allow_origins=os.environ.get("CFO_CORS", "https://prakhar267.github.io").split(","))
+# Serverless hosts (Vercel) have no ffmpeg or long-running workers, so rendering can be switched off there.
+RENDER = os.environ.get("CFO_RENDER", "on") != "off"
 REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/reports", StaticFiles(directory=REPORTS_DIR), name="reports")
 
@@ -59,8 +66,16 @@ def start_job(period: str | None, basis: str = "prior", company: str | None = No
     return job
 
 
-chat.VIDEO_HOOK = lambda period, basis, company, source: {
-    k: v for k, v in start_job(period, basis, company, source).items() if k in ("id", "status", "period_display", "report_id")}
+def _video_hook(period, basis, company, source):
+    if not RENDER:
+        return {"status": "not rendered on this host",
+                "message": "Rendering new videos is switched off on this hosted demo, so the closest ready-made briefing "
+                           "opens instead. Run the agent locally to render any period."}
+    return {k: v for k, v in start_job(period, basis, company, source).items()
+            if k in ("id", "status", "period_display", "report_id")}
+
+
+chat.VIDEO_HOOK = _video_hook
 
 
 class ChatIn(BaseModel):
@@ -138,6 +153,8 @@ def chat_endpoint(body: ChatIn):
 
 @app.post("/api/reports")
 def create_report(body: ReportIn):
+    if not RENDER:
+        raise HTTPException(503, "Video rendering is switched off on this host. Run the agent locally to render.")
     try:
         return start_job(body.period, body.basis, body.company, "ui", body.grain)
     except ValueError as ex:

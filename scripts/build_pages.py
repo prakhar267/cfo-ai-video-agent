@@ -84,7 +84,8 @@ def main() -> None:
     dump("chat.json", answers)
 
     html = (ROOT / "web" / "index.html").read_text()
-    html = html.replace("<script>\nconst $ =", "<script>window.CFO_STATIC = true;</script>\n<script>\nconst $ =", 1)
+    live = os.environ.get("CFO_PAGES_API", "https://cfo-ai-video-agent.vercel.app")  # hosted engine; "" = saved answers only
+    html = html.replace("<script>\nconst $ =", f"<script>window.CFO_STATIC = true; window.CFO_API = {json.dumps(live)};</script>\n<script>\nconst $ =", 1)
     assert "CFO_STATIC = true" in html, "web/index.html script tag changed; update build_pages.py"
     (DOCS / "index.html").write_text(html)
     (DOCS / ".nojekyll").write_text("")

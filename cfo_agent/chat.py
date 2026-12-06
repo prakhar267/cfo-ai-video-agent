@@ -256,8 +256,11 @@ def _offline_answer(messages: list[dict]) -> dict:
     lines: list[str] = []
     if p["intent"] == "video":
         r = call("generate_video_report", period=per, basis=p["basis"], company=p["company"])
-        lines.append(f"**Video report started** for {p['period_obj'].display} ({r.get('status', r.get('error', ''))}). "
-                     f"It will appear in the Video reports panel when ready.")
+        if r.get("message"):
+            lines.append(r["message"])
+        else:
+            lines.append(f"**Video report started** for {p['period_obj'].display} ({r.get('status', r.get('error', ''))}). "
+                         f"It will appear in the Video reports panel when ready.")
     elif p["intent"] == "anomalies":
         a = call("find_anomalies", period=per, basis=p["basis"], company=p["company"])
         lines.append(f"**Unusual movements, {a['period_display']} vs {a['compare_display']}**")

@@ -1,0 +1,12 @@
+.venv
+.git
+.github
+docs
+reports
+data/*.db
+tests
+scripts
+.claude
+.playwright-mcp
+__pycache__
+*.pyc
