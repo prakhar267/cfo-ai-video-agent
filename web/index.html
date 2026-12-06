@@ -3,201 +3,375 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CFO AI Agent · Video reports & chat</title>
+<title>Clear Tax Group · CFO Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --navy:#0f172a; --slate:#1e293b; --bg:#f1f5f9; --card:#fff; --line:#e2e8f0; --muted:#64748b; --ink:#0f172a;
-          --blue:#1d4ed8; --blue-l:#dbeafe; --green:#15803d; --red:#b91c1c; }
-  * { box-sizing:border-box; }
-  body { margin:0; font:14px/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); display:flex; min-height:100vh; }
-  aside { width:230px; background:var(--navy); color:#cbd5e1; padding:18px 14px; display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
-  .brand { display:flex; gap:10px; align-items:center; margin-bottom:18px; }
-  .logo { width:38px; height:38px; border-radius:9px; background:var(--blue); color:#fff; font-weight:700; display:grid; place-items:center; }
-  .brand b { color:#fff; display:block; } .brand small { color:#94a3b8; }
-  aside a { color:#cbd5e1; text-decoration:none; padding:8px 10px; border-radius:7px; } aside a.on { background:#1e293b; color:#fff; }
-  .status { margin-top:auto; background:#1e293b; border-radius:9px; padding:10px 12px; font-size:12px; }
-  .status b { color:#fff; }
-  main { flex:1; padding:22px 26px; display:grid; grid-template-columns: minmax(520px, 1.25fr) minmax(400px, 1fr); gap:20px; align-items:start; }
-  h1 { font-size:22px; margin:0 0 2px; } .sub { color:var(--muted); font-size:12px; margin-bottom:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:18px; }
-  .card h2 { font-size:15px; margin:0 0 12px; display:flex; justify-content:space-between; align-items:center; }
-  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
-  label { font-size:12px; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
-  select, input, textarea { font:inherit; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; min-width:120px; }
-  button { font:inherit; font-weight:600; padding:9px 14px; border-radius:8px; border:0; background:var(--blue); color:#fff; cursor:pointer; }
-  button.ghost { background:#fff; color:var(--ink); border:1px solid #cbd5e1; font-weight:500; }
-  button:disabled { opacity:.5; cursor:default; }
-  .bar { height:8px; background:var(--line); border-radius:9px; overflow:hidden; margin-top:12px; display:none; }
-  .bar div { height:100%; width:0; background:var(--blue); transition:width .4s; }
-  .msg { font-size:12px; color:var(--muted); margin-top:6px; min-height:16px; }
-  video { width:100%; border-radius:10px; background:#000; margin-top:6px; }
-  .tabs { display:flex; gap:6px; margin:10px 0 6px; } .tabs button { padding:6px 10px; font-size:12px; }
-  .transcript { max-height:260px; overflow:auto; font-size:13px; border-top:1px solid var(--line); padding-top:8px; }
-  .transcript h4 { margin:10px 0 2px; font-size:13px; }
-  .list .item { display:flex; justify-content:space-between; gap:8px; padding:8px 0; border-top:1px solid var(--line); cursor:pointer; }
-  .list .item:hover b { color:var(--blue); } .pill { font-size:11px; background:var(--blue-l); color:var(--blue); border-radius:99px; padding:2px 8px; white-space:nowrap; }
-  .chat { position:sticky; top:22px; display:flex; flex-direction:column; height:calc(100vh - 44px); margin:0; }
-  .msgs { flex:1; overflow:auto; display:flex; flex-direction:column; gap:10px; padding-right:4px; }
-  .bubble { max-width:94%; padding:10px 12px; border-radius:12px; } .u { align-self:flex-end; background:var(--blue); color:#fff; }
-  .a { align-self:flex-start; background:#f8fafc; border:1px solid var(--line); }
-  .a table { border-collapse:collapse; margin:6px 0; font-size:12.5px; } .a td, .a th { border-bottom:1px solid var(--line); padding:4px 8px; text-align:left; }
-  .a th { color:var(--muted); font-weight:600; } .a ul { margin:4px 0; padding-left:18px; } .a p { margin:4px 0; }
-  .tools { font-size:11px; color:var(--muted); margin-top:6px; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; } .chips button { background:#fff; color:var(--blue); border:1px solid #bfdbfe; font-weight:500; font-size:12px; padding:5px 10px; }
-  .ask { display:flex; gap:8px; } .ask input { flex:1; }
-  .mode { font-size:11px; font-weight:500; color:var(--muted); }
-  .why { font-size:12px; color:var(--muted); margin:0 0 10px; }
+:root{
+  --bg:#f5f6fb; --panel:#ffffff; --ink:#0b1020; --ink2:#334155; --muted:#7b8499; --line:#e7e9f2;
+  --side:#0b1020; --side2:#141a2e; --brand:#5b5bf7; --brand2:#8b5cf6; --brand-soft:#eef0ff;
+  --pos:#059669; --pos-soft:#e7f8f1; --neg:#e11d48; --neg-soft:#fdecf0; --warn:#d97706; --warn-soft:#fff6e6;
+  --r:16px; --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);display:flex;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit}
+aside{width:248px;flex-shrink:0;background:var(--side);color:#aab2c8;padding:22px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;padding:0 8px 22px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:800;letter-spacing:-.5px;box-shadow:0 8px 20px -6px rgba(91,91,247,.6)}
+.brand b{color:#fff;display:block;font-size:15px}.brand small{font-size:12px;color:#7b84a3}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#aab2c8;text-decoration:none;font-weight:500}
+.nav a:hover{background:var(--side2);color:#fff}.nav a.on{background:var(--side2);color:#fff;box-shadow:inset 3px 0 0 var(--brand)}
+.nav svg{width:18px;height:18px;opacity:.85}
+.side-card{margin-top:auto;background:linear-gradient(160deg,#1a2140,#121731);border:1px solid #232b4a;border-radius:14px;padding:14px;font-size:12px;line-height:1.6}
+.side-card b{color:#fff}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:6px;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.app{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 420px}
+.content{padding:26px 28px 60px;min-width:0}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:26px 28px 58px;color:#fff;
+  background:radial-gradient(1200px 400px at 110% -40%,rgba(139,92,246,.55),transparent 60%),radial-gradient(800px 300px at -10% 130%,rgba(56,189,248,.35),transparent 60%),linear-gradient(135deg,#0f1530,#1b1f4b 55%,#2a1f5e)}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.6),transparent);mask-image:linear-gradient(to bottom,rgba(0,0,0,.6),transparent);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a5b4fc;font-weight:700}
+.hero h1{font-size:30px;line-height:1.15;margin:6px 0 6px;letter-spacing:-.02em;font-weight:800}
+.hero p{margin:0;color:#c7cdf0;max-width:640px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;color:#c7cdf0;padding:7px 13px;border-radius:9px;cursor:pointer;font-weight:600;font-size:13px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hsel{appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23c7cdf0' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:9px 34px 9px 13px;font-weight:600;font-size:13px;cursor:pointer}
+.hsel option{color:var(--ink)}
+.cta{border:0;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;color:#0b1020;background:linear-gradient(135deg,#fff,#e0e7ff);box-shadow:0 10px 30px -10px rgba(165,180,252,.9);display:inline-flex;gap:8px;align-items:center;transition:transform .15s}
+.cta:hover{transform:translateY(-1px)}.cta:disabled{opacity:.6;cursor:default;transform:none}
+.cta svg{width:16px;height:16px}
+.job{margin-top:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;display:none}
+.job .t{display:flex;justify-content:space-between;font-size:13px;color:#e0e7ff;margin-bottom:8px}
+.track{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.track div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#a78bfa,#f0abfc,#38bdf8);background-size:200% 100%;animation:shine 2s linear infinite;transition:width .5s}
+@keyframes shine{to{background-position:-200% 0}}
+.sec{display:flex;justify-content:space-between;align-items:end;margin:30px 2px 12px;gap:10px}
+.sec h2{font-size:17px;margin:0;letter-spacing:-.01em}.sec span{color:var(--muted);font-size:12.5px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:-38px;position:relative;z-index:2;padding:0 14px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px 10px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.tile:hover{transform:translateY(-2px);box-shadow:0 14px 34px -14px rgba(16,24,40,.28)}
+.tile .l{font-size:12px;color:var(--muted);font-weight:600}
+.tile .v{font-size:25px;font-weight:800;letter-spacing:-.02em;margin:4px 0 6px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.chip.up{background:var(--pos-soft);color:var(--pos)}.chip.down{background:var(--neg-soft);color:var(--neg)}.chip.flat{background:#f1f5f9;color:var(--muted)}
+.tile .vs{font-size:11.5px;color:var(--muted);margin-left:6px}
+.spark{display:block;width:100%;height:44px;margin-top:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.flags{display:grid;gap:10px;padding:14px}
+.flag{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#fcfcfe)}
+.flag .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px;font-weight:800}
+.flag.adv .ic{background:var(--warn-soft);color:var(--warn)}.flag.fav .ic{background:var(--pos-soft);color:var(--pos)}
+.flag b{display:block;font-size:14px}.flag small{color:var(--muted)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;font-weight:600;font-size:12.5px;cursor:pointer;color:var(--ink2);white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:#c7cbe0;background:#fafbff}.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.empty{padding:22px;color:var(--muted);text-align:center}
+.cos{padding:8px 16px 14px}
+.co{display:grid;grid-template-columns:90px 1fr 62px 58px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.co:last-child{border:0}.co b{font-weight:600}
+.bar{height:8px;border-radius:99px;background:#eef0f6;overflow:hidden}.bar div{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 250px}
+.screen{background:#05070f;position:relative}
+.screen video{width:100%;display:block;aspect-ratio:16/9;background:#05070f}
+.ph{aspect-ratio:16/9;display:grid;place-items:center;color:#8890b0;text-align:center;padding:20px}
+.chapters{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;max-height:100%}
+.chapters h3{margin:0;padding:14px 16px 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.chs{overflow:auto;flex:1;max-height:420px}
+.ch{display:flex;gap:10px;align-items:center;padding:8px 14px;cursor:pointer;border-left:3px solid transparent}
+.ch:hover{background:#f7f8fc}.ch.on{background:var(--brand-soft);border-left-color:var(--brand)}
+.ch img{width:64px;height:36px;border-radius:5px;object-fit:cover;border:1px solid var(--line);flex-shrink:0}
+.ch b{font-size:12.5px;display:block;line-height:1.25}.ch small{color:var(--muted);font-size:11px}
+.meta{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-top:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.meta h3{margin:0;font-size:15px}.meta small{color:var(--muted)}
+.tabs{display:flex;gap:4px;padding:0 16px;border-top:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:11px 10px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--brand)}
+.pane{padding:6px 18px 18px;max-height:300px;overflow:auto;color:var(--ink2);font-size:13.5px}
+.pane h4{margin:14px 0 4px;font-size:13px;color:var(--ink)}
+.cur{background:#fff1b8;border-radius:3px;box-shadow:0 0 0 2px #fff1b8}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.rep{overflow:hidden;cursor:pointer;transition:transform .2s}.rep:hover{transform:translateY(-2px)}
+.rep img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.rep div{padding:10px 12px}.rep b{font-size:13px;display:block}.rep small{color:var(--muted);font-size:11.5px}
+.tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--brand-soft);color:var(--brand);margin-left:6px}
+.chat{position:sticky;top:0;height:100vh;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.chat header{padding:18px 18px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.ava{width:38px;height:38px;border-radius:12px;background:conic-gradient(from 200deg,#38bdf8,#818cf8,#c084fc,#38bdf8);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex-shrink:0}
+.chat header b{display:block}.chat header small{color:var(--muted);font-size:12px}
+.msgs{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,#fbfbfe,#fff)}
+.m{max-width:92%;font-size:13.5px;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.m.u{align-self:flex-end;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px}
+.m.a{align-self:flex-start;background:#fff;border:1px solid var(--line);padding:12px 14px;border-radius:16px 16px 16px 4px;box-shadow:var(--shadow)}
+.m.a p{margin:4px 0}.m.a ul{margin:6px 0;padding-left:18px}.m.a li{margin:2px 0}
+.m.a table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}
+.m.a th{text-align:left;color:var(--muted);font-weight:600;font-size:11.5px;padding:6px;border-bottom:1px solid var(--line)}
+.m.a td{padding:6px;border-bottom:1px solid #f1f2f7;font-variant-numeric:tabular-nums}
+.m.a i{color:var(--muted)}
+.trace{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.trace span{font-size:10.5px;font-family:ui-monospace,Menlo,monospace;background:#f3f4fb;color:#5b6180;border-radius:6px;padding:2px 6px}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#a5b4fc;margin-right:4px;animation:b 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px);opacity:.5}}
+.sugg{display:flex;gap:6px;overflow-x:auto;padding:10px 18px 0;scrollbar-width:none}
+.sugg::-webkit-scrollbar{display:none}
+.sugg button{flex-shrink:0;border:1px solid #dfe2f5;background:#f8f9ff;color:#4446c9;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.sugg button:hover{background:var(--brand-soft)}
+.composer{margin:12px 18px 18px;display:flex;gap:8px;align-items:center;border:1px solid #d9dcec;border-radius:14px;padding:6px 6px 6px 14px;background:#fff;box-shadow:var(--shadow)}
+.composer:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px rgba(91,91,247,.12)}
+.composer input{flex:1;border:0;outline:0;font-size:14px;background:transparent;min-width:0}
+.send{width:38px;height:38px;border-radius:11px;border:0;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+.kbd{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,92vw);box-shadow:0 30px 80px -20px rgba(16,24,40,.45)}
+dialog::backdrop{background:rgba(11,16,32,.45);backdrop-filter:blur(3px)}
+.dlg{padding:22px}.dlg h3{margin:0 0 4px}.dlg p{color:var(--muted);margin:0 0 14px;font-size:13px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-size:12px;font-weight:600;color:var(--ink2)}
+.field select,.field textarea{border:1px solid #d9dcec;border-radius:10px;padding:9px 11px;font-weight:400;font-size:14px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#0b1020;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:50;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.skel{background:linear-gradient(90deg,#eef0f6,#f8f9fc,#eef0f6);background-size:200% 100%;animation:shine 1.4s linear infinite;border-radius:12px;border:0}
+@media (max-width:1280px){.app{grid-template-columns:minmax(0,1fr)}.chat{position:relative;height:720px;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:900px){aside{display:none}.sec{flex-wrap:wrap;align-items:start}.grid2,.studio{grid-template-columns:minmax(0,1fr)}.chapters{border-left:0;border-top:1px solid var(--line)}.chs{max-height:240px}.content{padding:14px}.hero{padding:22px 20px 26px}.hero h1{font-size:23px}.tiles{padding:0;margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.tile .v{font-size:21px}.flag{grid-template-columns:38px 1fr}.flag .btns{grid-column:1/-1}.co{grid-template-columns:80px 1fr 56px 50px}}
 </style>
 </head>
 <body>
 <aside>
-  <div class="brand"><div class="logo">CT</div><div><b>Clear Tax Group</b><small>CFO AI agent · POC</small></div></div>
-  <a class="on" href="#">Video reports & chat</a>
-  <a href="https://github.com/prakhar267/cfo-ai-video-agent#architecture" target="_blank">Architecture</a>
-  <div class="status" id="status">Loading…</div>
+  <div class="brand"><div class="logo">CT</div><div><b>Clear Tax Group</b><small>CFO Intelligence</small></div></div>
+  <nav class="nav">
+    <a class="on" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</a>
+    <a href="#studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg>Video studio</a>
+    <a href="#library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 012-2h12a2 2 0 012 2v14l-4-2-4 2-4-2z"/></svg>Report library</a>
+    <a href="#" id="navAsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>Ask the AI analyst</a>
+    <a href="#" id="navWhy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Record the "why"</a>
+    <a href="https://github.com/prakhar267/cfo-ai-video-agent#architecture" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a3 3 0 003 3h6"/></svg>Architecture</a>
+  </nav>
+  <div class="side-card" id="side">Loading…</div>
 </aside>
-<main>
-  <section>
-    <h1>Executive video reports</h1>
-    <div class="sub">Narrated KPI briefings for Finance leadership: revenue, cost of sales, overheads and their drivers, vs last month / quarter / year.</div>
-    <div class="card">
-      <h2>Generate a report</h2>
-      <div class="row">
-        <label>Period type<select id="grain"><option value="quarter">Quarter</option><option value="month">Month</option></select></label>
-        <label>Period<select id="period"></select></label>
-        <label>Compare to<select id="basis"><option value="prior">Previous period (MoM / QoQ)</option><option value="yoy">Same period last year</option></select></label>
-        <label>Entity<select id="company"><option value="">All companies (group)</option></select></label>
-        <button id="gen">Generate video</button>
-      </div>
-      <div class="bar" id="bar"><div></div></div>
-      <div class="msg" id="genmsg"></div>
+
+<div class="app">
+<main class="content" id="top">
+  <section class="hero">
+    <div class="eyebrow" id="eyebrow">CFO briefing</div>
+    <h1 id="headline">Your finance story, explained in minutes</h1>
+    <p id="subline">Narrated video reports and an AI analyst on revenue, cost of sales and overheads, with every number traced to the ledger.</p>
+    <div class="controls">
+      <div class="seg" id="grainSeg"><button data-v="month">Month</button><button data-v="quarter" class="on">Quarter</button></div>
+      <select class="hsel" id="period" aria-label="Period"></select>
+      <div class="seg" id="basisSeg"><button data-v="prior" class="on">vs previous</button><button data-v="yoy">vs last year</button></div>
+      <select class="hsel" id="company" aria-label="Company"><option value="">All companies</option></select>
+      <button class="cta" id="gen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Generate video briefing</button>
     </div>
-    <div class="card" id="player" style="display:none">
-      <h2><span id="ptitle"></span><a id="pdl" class="pill" href="#" download>Download MP4</a></h2>
-      <video id="video" controls preload="metadata"></video>
-      <div class="tabs"><button class="ghost" id="tTrans">Transcript</button><button class="ghost" id="tLog">How it was built</button></div>
-      <div class="transcript" id="trans"></div>
-    </div>
-    <div class="card">
-      <h2>Add management commentary <span class="mode">closes the "why" gap</span></h2>
-      <p class="why">The ledger tells us <b>what</b> moved. Record <b>why</b> here (e.g. "Marketing: brand campaign approved by board in July"). It is used in the next video and by the chat agent.</p>
-      <div class="row">
-        <label>Period<select id="cperiod"></select></label>
-        <label>Driver<select id="cgroup"><option value="">General</option></select></label>
-        <label style="flex:1">Note<input id="cnote" placeholder="Business reason for the movement"></label>
-        <button id="csave" class="ghost">Save</button>
-      </div>
-      <div class="msg" id="cmsg"></div>
-    </div>
-    <div class="card list"><h2>Report library</h2><div id="lib"></div></div>
+    <div class="job" id="job"><div class="t"><span id="jobMsg">Starting…</span><span id="jobPct">0%</span></div><div class="track"><div id="jobBar"></div></div></div>
   </section>
 
-  <section class="card chat">
-    <h2>Ask the CFO agent <span class="mode" id="mode"></span></h2>
-    <div class="msgs" id="msgs"></div>
-    <div class="chips" id="chips"></div>
-    <form class="ask" id="ask"><input id="q" placeholder="e.g. Why did overheads rise last quarter?" autocomplete="off"><button>Ask</button></form>
-  </section>
+  <div class="tiles" id="tiles">
+    <div class="tile skel" style="height:140px"></div><div class="tile skel" style="height:140px"></div><div class="tile skel" style="height:140px"></div><div class="tile skel" style="height:140px"></div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="sec"><h2>Needs attention</h2><span>Unusual vs the same period in prior years</span></div>
+      <div class="card flags" id="flags"><div class="skel" style="height:60px"></div></div>
+    </div>
+    <div>
+      <div class="sec"><h2>Company performance</h2><span>Revenue · change · net margin</span></div>
+      <div class="card cos" id="cos"><div class="skel" style="height:160px;margin-top:8px"></div></div>
+    </div>
+  </div>
+
+  <div class="sec" id="studio"><h2>Video studio</h2><span>Click a chapter to jump · transcript follows the voice</span></div>
+  <div class="card" style="overflow:hidden">
+    <div class="studio">
+      <div class="screen"><video id="video" controls preload="metadata" style="display:none"></video><div class="ph" id="ph"><div>No briefing yet.<br>Pick a period above and click <b style="color:#fff">Generate video briefing</b>.</div></div></div>
+      <div class="chapters"><h3>Chapters</h3><div class="chs" id="chs"></div></div>
+    </div>
+    <div class="meta"><div><h3 id="vtitle">—</h3><small id="vsub"></small></div><div class="btns"><a class="btn" id="dl" download>Download MP4</a><a class="btn" id="srt" download>Captions (SRT)</a></div></div>
+    <div class="tabs"><button class="on" data-t="trans">Transcript</button><button data-t="how">How it was built</button></div>
+    <div class="pane" id="pane"></div>
+  </div>
+
+  <div class="sec" id="library"><h2>Report library</h2><span id="libSub"></span></div>
+  <div class="lib" id="lib"></div>
 </main>
+
+<section class="chat" id="chat">
+  <header><div class="ava">AI</div><div style="flex:1"><b>AI finance analyst</b><small id="mode">Connecting…</small></div><span class="kbd" title="Press / to ask">/</span></header>
+  <div class="msgs" id="msgs"></div>
+  <div class="sugg" id="sugg"></div>
+  <form class="composer" id="ask"><input id="q" placeholder="Ask about revenue, costs, overheads…" autocomplete="off"><button class="send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</section>
+</div>
+
+<dialog id="dlg"><form method="dialog" class="dlg" id="whyForm">
+  <h3>Record the business reason</h3>
+  <p>The ledger shows <b>what</b> moved. Tell the agent <b>why</b>. Your note is used in the next video and in chat answers, and it clears the "management to confirm" flag.</p>
+  <label class="field">Period<select id="cperiod"></select></label>
+  <label class="field">Driver<select id="cgroup"><option value="">General</option></select></label>
+  <label class="field">Reason<textarea id="cnote" rows="3" placeholder="e.g. Brand campaign for Company B approved by the board in July"></textarea></label>
+  <div class="btns" style="justify-content:flex-end"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn pri" value="save">Save reason</button></div>
+</form></dialog>
+<div class="toast" id="toast"></div>
+
 <script>
-const $ = s => document.querySelector(s);
-let META = null, history = [];
-const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function md(src) {
-  const lines = esc(src).split('\n'); let html = '', i = 0;
-  const inline = t => t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])_(.+?)_(?=[\s).,]|$)/g,'$1<i>$2</i>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/`(.+?)`/g,'<code>$1</code>');
-  while (i < lines.length) {
-    const l = lines[i];
-    if (l.trim().startsWith('|')) {
-      const rows = []; while (i < lines.length && lines[i].trim().startsWith('|')) rows.push(lines[i++]);
-      const cells = r => r.trim().replace(/^\||\|$/g,'').split('|').map(c => c.trim());
-      html += '<table><tr>' + cells(rows[0]).map(c => `<th>${inline(c)}</th>`).join('') + '</tr>' +
-        rows.slice(2).map(r => '<tr>' + cells(r).map(c => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') + '</table>';
-      continue;
-    }
-    if (/^\s*[-*] /.test(l)) { html += '<ul>'; while (i < lines.length && /^\s*[-*] /.test(lines[i])) html += `<li>${inline(lines[i++].replace(/^\s*[-*] /,''))}</li>`; html += '</ul>'; continue; }
-    if (/^#+ /.test(l)) { html += `<p><b>${inline(l.replace(/^#+ /,''))}</b></p>`; i++; continue; }
-    if (l.trim()) html += `<p>${inline(l)}</p>`; i++;
-  }
-  return html;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const S = {grain:'quarter', basis:'prior', meta:null, history:[], cues:[], chapters:[]};
+const NAMES = {revenue:'Revenue', cost_of_sales:'Cost of sales', operating_expenses:'Overheads (opex)', gross_margin:'Gross margin', net_profit:'Net profit', net_margin:'Net margin'};
+const COST = new Set(['cost_of_sales','operating_expenses']);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money = (v, sign) => { const a = Math.abs(v), s = sign ? (v >= 0 ? '+' : '−') : (v < 0 ? '−' : '');
+  return s + (a >= 1e6 ? '$' + (a/1e6).toFixed(2) + 'M' : a >= 1e3 ? '$' + (a/1e3).toFixed(1) + 'K' : '$' + a.toFixed(0)); };
+const pct = v => v == null ? '' : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%';
+const fmtT = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('show'); setTimeout(() => e.classList.remove('show'), 2600); };
+const api = (u, body) => fetch(u, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {})
+  .then(async r => { const j = await r.json(); if (!r.ok) throw new Error(j.detail || r.statusText); return j; });
+
+function md(src){
+  const L = esc(src).split('\n'); let h = '', i = 0;
+  const inl = t => t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])_(.+?)_(?=[\s).,]|$)/g,'$1<i>$2</i>').replace(/\*(.+?)\*/g,'<i>$1</i>')
+    .replace(/(^|[\s(])(\+\$?[\d.,]+[KM%]?(?: pp)?)/g,'$1<span class="pos">$2</span>').replace(/(^|[\s(])(-\$?[\d.,]+[KM%]?(?: pp)?)/g,'$1<span class="neg">$2</span>');
+  while (i < L.length){ const l = L[i];
+    if (l.trim().startsWith('|')){ const R = []; while (i < L.length && L[i].trim().startsWith('|')) R.push(L[i++]);
+      const c = r => r.trim().replace(/^\||\|$/g,'').split('|').map(x => x.trim());
+      h += '<table><tr>' + c(R[0]).map(x => `<th>${inl(x)}</th>`).join('') + '</tr>' + R.slice(2).map(r => '<tr>' + c(r).map(x => `<td>${inl(x)}</td>`).join('') + '</tr>').join('') + '</table>'; continue; }
+    if (/^\s*[-*] /.test(l)){ h += '<ul>'; while (i < L.length && /^\s*[-*] /.test(L[i])) h += `<li>${inl(L[i++].replace(/^\s*[-*] /,''))}</li>`; h += '</ul>'; continue; }
+    if (l.trim()) h += `<p>${inl(l.replace(/^#+ /,''))}</p>`; i++; }
+  return h;
 }
-function addMsg(role, text, extra) {
-  const d = document.createElement('div'); d.className = 'bubble ' + (role === 'user' ? 'u' : 'a');
-  d.innerHTML = role === 'user' ? esc(text) : md(text);
-  if (extra) { const t = document.createElement('div'); t.className = 'tools'; t.textContent = extra; d.appendChild(t); }
-  $('#msgs').appendChild(d); $('#msgs').scrollTop = 1e9; return d;
+function spark(vals, color){
+  if (vals.length < 2) return '';
+  const w = 200, h = 44, mn = Math.min(...vals), mx = Math.max(...vals), r = mx - mn || 1;
+  const pts = vals.map((v,i) => [i*(w/(vals.length-1)), h-5-(v-mn)/r*(h-12)]);
+  const d = pts.map((p,i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const id = 'g' + Math.random().toString(36).slice(2,7), last = pts[pts.length-1];
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+  <path d="${d} L${w} ${h} L0 ${h}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="3" fill="${color}"/></svg>`;
 }
-async function ask(q) {
-  addMsg('user', q); history.push({role:'user', content:q});
-  const wait = addMsg('assistant', '_Analysing…_');
-  try {
-    const r = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({messages: history})}).then(r => r.json());
-    wait.remove(); history.push({role:'assistant', content:r.reply});
-    addMsg('assistant', r.reply, r.tool_calls.length ? 'Tools used: ' + r.tool_calls.map(t => t.name).join(' → ') : '');
+
+async function loadOverview(){
+  const co = $('#company').value;
+  let o; try { o = await api(`/api/overview?grain=${S.grain}&basis=${S.basis}${co ? '&company=' + co : ''}`); } catch (e) { toast(e.message); return; }
+  const rev = o.tiles[0], np = o.tiles[4];
+  $('#eyebrow').textContent = `${co ? S.meta.companies[co] : 'Clear Tax Group'} · ${o.period_display} vs ${o.compare_display}`;
+  $('#headline').textContent = `Revenue ${rev.delta >= 0 ? 'up' : 'down'} ${pct(rev.pct)} to ${money(rev.current)}; net profit ${np.delta >= 0 ? 'up' : 'down'} ${pct(np.pct)}`;
+  $('#subline').textContent = o.flags.length ? `${o.flags.length} movement${o.flags.length > 1 ? 's look' : ' looks'} unusual against 8 years of history and need${o.flags.length > 1 ? '' : 's'} a business explanation. Generate a video briefing or ask the analyst.` : 'Nothing unusual against 8 years of history. Generate a video briefing or ask the analyst.';
+  $('#tiles').innerHTML = o.tiles.map(t => {
+    const good = COST.has(t.key) ? t.delta < 0 : t.delta > 0, cls = Math.abs(t.delta) < 1e-9 ? 'flat' : good ? 'up' : 'down';
+    const val = t.unit === 'pp' ? t.current.toFixed(1) + '%' : money(t.current);
+    const d = t.unit === 'pp' ? (t.delta >= 0 ? '+' : '−') + Math.abs(t.delta).toFixed(1) + ' pp' : pct(t.pct);
+    const q = `What drove ${NAMES[t.key].replace(' (opex)','').toLowerCase()} in ${o.period_display}${S.basis === 'yoy' ? ' vs last year' : ''}${co ? ' for company ' + co : ''}?`;
+    return `<div class="tile" data-q="${esc(q)}" title="Ask the analyst what drove this"><div class="l">${NAMES[t.key]}</div><div class="v">${val}</div>
+      <span class="chip ${cls}">${t.delta >= 0 ? '▲' : '▼'} ${d}</span><span class="vs">vs ${t.unit === 'pp' ? t.previous.toFixed(1) + '%' : money(t.previous)}</span>${spark(t.trend, good ? '#5b5bf7' : '#e11d48')}</div>`; }).join('');
+  $$('.tile[data-q]').forEach(t => t.onclick = () => ask(t.dataset.q));
+  $('#flags').innerHTML = o.flags.length ? o.flags.map(f => `<div class="flag ${f.adverse ? 'adv' : 'fav'}"><div class="ic">${f.adverse ? '!' : '✓'}</div>
+      <div><b>${esc(f.group)} ${pct(f.pct)} <span style="color:var(--muted);font-weight:500">(${money(f.delta, true)})</span></b><small>Usually ${pct(f.typical_pct)} for this period · ${Math.abs(f.z_score).toFixed(1)}σ from normal</small></div>
+      <div class="btns"><button class="btn" data-ask="${esc(`Why did ${f.group} move in ${o.period_display}${S.basis === 'yoy' ? ' vs last year' : ''}? Break it down by account.`)}">Ask why</button><button class="btn" data-why="${esc(f.group)}" data-p="${o.period}">Add reason</button></div></div>`).join('')
+    : '<div class="empty">✓ Nothing unusual compared with the same period in previous years.</div>';
+  $$('[data-ask]').forEach(b => b.onclick = () => ask(b.dataset.ask));
+  $$('[data-why]').forEach(b => b.onclick = () => openWhy(b.dataset.p, b.dataset.why));
+  const mx = Math.max(...o.companies.map(c => c.revenue.current), 1);
+  $('#cos').innerHTML = o.companies.length ? `<div class="co" style="color:var(--muted);font-size:11.5px;font-weight:600"><span>Company</span><span>Revenue</span><span class="num">Change</span><span class="num">Margin</span></div>` + o.companies.map(c => `<div class="co"><b>${esc(c.name.replace(' Pty Ltd',''))}</b>
+      <div><div class="bar"><div style="width:${(c.revenue.current/mx*100).toFixed(1)}%"></div></div><small style="color:var(--muted)">${money(c.revenue.current)}</small></div>
+      <span class="num ${c.revenue.delta >= 0 ? 'pos' : 'neg'}">${pct(c.revenue.pct)}</span><span class="num ${c.net_margin.delta >= 0 ? '' : 'neg'}">${c.net_margin.current.toFixed(1)}%</span></div>`).join('')
+    : '<div class="empty">Showing a single company.</div>';
+}
+
+function seg(id, key, cb){ $$(`#${id} button`).forEach(b => b.onclick = () => { $$(`#${id} button`).forEach(x => x.classList.toggle('on', x === b)); S[key] = b.dataset.v; cb && cb(); }); }
+function fillPeriods(){ $('#period').innerHTML = S.meta.periods[S.grain].map(p => `<option value="${p.label}">${p.display}</option>`).join(''); }
+
+async function show(r){
+  const base = `/reports/${r.id}/`, v = $('#video');
+  $('#ph').style.display = 'none'; v.style.display = 'block'; v.src = base + r.video;
+  $('#vtitle').textContent = `${r.entity} · ${r.period_display} vs ${r.compare_display}`;
+  $('#vsub').textContent = `${fmtT(r.duration_s)} · ${r.slides.length} chapters · built in ${r.seconds_to_build}s · ${r.generated_at}`;
+  $('#dl').href = base + r.video; $('#srt').href = base + r.srt;
+  const [rep, srt] = await Promise.all([fetch(base + 'report.json').then(x => x.json()), fetch(base + r.srt).then(x => x.text())]);
+  const sec = x => { const [h, m, s] = x.trim().replace(',', '.').split(':'); return +h*3600 + +m*60 + +s; };
+  S.cues = srt.trim().split(/\n\s*\n/).map(b => { const ln = b.split('\n'); const [a, z] = ln[1].split(' --> '); return {start:sec(a), end:sec(z), text:ln.slice(2).join(' ')}; });
+  let n = 0;
+  S.chapters = rep.slides.map((s, i) => { const c = {title:s.title, start:S.cues[n] ? S.cues[n].start : 0, img:base + r.slides[i], first:n, count:s.narration.length}; n += s.narration.length; return c; });
+  $('#chs').innerHTML = S.chapters.map((c, i) => `<div class="ch" data-i="${i}"><img src="${c.img}" alt="" loading="lazy"><div><b>${esc(c.title)}</b><small>${fmtT(c.start)}</small></div></div>`).join('');
+  $$('.ch').forEach(e => e.onclick = () => { v.currentTime = S.chapters[+e.dataset.i].start + .05; v.play(); });
+  const trans = S.chapters.map(c => `<h4>${esc(c.title)}</h4>` + S.cues.slice(c.first, c.first + c.count).map((q, j) => `<span data-c="${c.first + j}">${esc(q.text)}</span>`).join(' ')).join('');
+  const polished = r.narration_log.some(l => l.includes('polished'));
+  const how = `<p><b>Pipeline:</b> KPI engine (deterministic maths) → script from facts → ${polished ? 'Claude polish + numbers guardrail' : 'template narration (no LLM key)'} → slides → voice (${esc(r.tts)}) → ffmpeg MP4 + captions.</p><ul>${r.narration_log.map(l => `<li>${esc(l)}</li>`).join('')}</ul>`;
+  const setTab = t => { $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); $('#pane').innerHTML = t === 'trans' ? trans : how; };
+  $$('.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.t)); setTab('trans');
+  v.ontimeupdate = () => { const t = v.currentTime; let ci = 0; S.chapters.forEach((c, i) => { if (c.start <= t) ci = i; });
+    $$('.ch').forEach((e, i) => e.classList.toggle('on', i === ci));
+    const qi = S.cues.findIndex(q => t >= q.start && t <= q.end + .35);
+    $$('#pane [data-c]').forEach(e => e.classList.toggle('cur', +e.dataset.c === qi)); };
+}
+async function loadLib(showFirst){
+  const reps = await api('/api/reports');
+  $('#libSub').textContent = `${reps.length} briefing${reps.length === 1 ? '' : 's'}`;
+  $('#lib').innerHTML = reps.map((r, i) => `<div class="card rep" data-i="${i}"><img src="/reports/${r.id}/${r.slides[0]}" alt="" loading="lazy"><div><b>${esc(r.period_display)} <span style="color:var(--muted);font-weight:500">vs ${esc(r.compare_display)}</span></b><small>${esc(r.entity)} · ${fmtT(r.duration_s)}<span class="tag">${r.basis === 'yoy' ? 'YoY' : r.period.includes('Q') ? 'QoQ' : r.period.includes('-') ? 'MoM' : 'vs prior'}</span></small></div></div>`).join('') || '<div class="empty card">No briefings yet.</div>';
+  $$('.rep').forEach(e => e.onclick = () => { show(reps[+e.dataset.i]); $('#studio').scrollIntoView(); });
+  if (showFirst && reps.length) show(reps[0]);
+}
+let polling = null;
+function pollJobs(){
+  $('#job').style.display = 'block'; $('#gen').disabled = true;
+  if (polling) return;
+  polling = setInterval(async () => {
+    const js = await api('/api/jobs'); const act = js.filter(j => j.status === 'queued' || j.status === 'running'), j = act[0] || js[js.length - 1];
+    if (j){ $('#jobBar').style.width = j.progress*100 + '%'; $('#jobPct').textContent = Math.round(j.progress*100) + '%'; $('#jobMsg').textContent = `${j.period_display}: ${j.message}`; }
+    if (!act.length){ clearInterval(polling); polling = null; $('#gen').disabled = false; setTimeout(() => $('#job').style.display = 'none', 800);
+      if (j && j.status === 'done'){ toast('Video briefing ready'); await loadLib(); show(j.result); $('#studio').scrollIntoView(); }
+      else if (j) toast(j.message); }
+  }, 1000);
+}
+
+function bubble(role, html){ const d = document.createElement('div'); d.className = 'm ' + (role === 'user' ? 'u' : 'a'); d.innerHTML = html; $('#msgs').appendChild(d); $('#msgs').scrollTop = 1e9; return d; }
+async function ask(q){
+  bubble('user', esc(q)); S.history.push({role:'user', content:q});
+  const w = bubble('a', '<div class="typing"><span></span><span></span><span></span></div>');
+  try { const r = await api('/api/chat', {messages:S.history}); S.history.push({role:'assistant', content:r.reply});
+    w.innerHTML = md(r.reply) + (r.tool_calls.length ? `<div class="trace">${r.tool_calls.map(t => `<span>${esc(t.name)}</span>`).join('')}</div>` : '');
     if (r.tool_calls.some(t => t.name === 'generate_video_report')) pollJobs();
-  } catch (e) { wait.innerHTML = 'Error: ' + e; }
+  } catch (e) { w.innerHTML = 'Sorry, something went wrong: ' + esc(e.message); }
+  $('#msgs').scrollTop = 1e9;
 }
-function fillPeriods() {
-  const g = $('#grain').value;
-  $('#period').innerHTML = META.periods[g].map(p => `<option value="${p.label}">${p.display}</option>`).join('');
-}
-async function init() {
-  META = await fetch('/api/meta').then(r => r.json());
-  $('#status').innerHTML = `<b>Data</b> ${META.data_from} – ${META.data_to}<br>${Object.keys(META.companies).length} companies · QuickBooks (synthetic)<br><b>AI</b> ${META.llm ? META.model : 'offline analyst (no API key)'}`;
-  $('#mode').textContent = META.llm ? 'Claude · ' + META.model : 'offline mode';
-  for (const [k, v] of Object.entries(META.companies)) $('#company').insertAdjacentHTML('beforeend', `<option value="${k}">${v}</option>`);
-  $('#cperiod').innerHTML = [...META.periods.quarter, ...META.periods.month].map(p => `<option value="${p.label}">${p.display}</option>`).join('');
-  $('#cgroup').innerHTML += META.account_groups.map(g => `<option>${g}</option>`).join('');
-  fillPeriods();
-  const chips = ['Why did operating expenses rise last quarter?', 'What drove revenue vs same quarter last year by company?',
-    'Anything unusual in November 2026?', 'How did Company D do last quarter?', 'Which customers drove revenue change last quarter vs last year?',
-    'Make a video for Q1 FY2027 vs last year'];
-  $('#chips').innerHTML = chips.map(c => `<button type="button">${c}</button>`).join('');
-  $('#chips').onclick = e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); };
-  addMsg('assistant', `Hi — I can answer questions on **revenue, cost of sales and overheads** and drill into their drivers (account → company → customer) for any month, quarter or year from ${META.data_from}. Figures come from the KPI engine, not guesswork.`);
-  loadLib();
-}
-async function loadLib() {
-  const reps = await fetch('/api/reports').then(r => r.json());
-  $('#lib').innerHTML = reps.length ? reps.map((r, i) => `<div class="item" data-i="${i}"><div><b>${r.entity}</b> · ${r.period_display} vs ${r.compare_display}<br><span class="msg">${r.generated_at} · ${Math.round(r.duration_s)}s video · ${r.slides.length} slides</span></div><span class="pill">${r.basis === 'yoy' ? 'YoY' : 'vs prior'}</span></div>`).join('') : '<div class="msg">No reports yet — generate one above.</div>';
-  $('#lib').onclick = e => { const it = e.target.closest('.item'); if (it) show(reps[+it.dataset.i]); };
-  if (reps.length && $('#player').style.display === 'none') show(reps[0]);
-}
-async function show(r) {
-  const base = `/reports/${r.id}/`;
-  $('#player').style.display = ''; $('#ptitle').textContent = `${r.entity} · ${r.period_display} vs ${r.compare_display}`;
-  $('#video').src = base + r.video; $('#pdl').href = base + r.video;
-  const rep = await fetch(base + 'report.json').then(x => x.json());
-  const trans = rep.slides.map(s => `<h4>${s.title}</h4>${s.narration.map(esc).join(' ')}`).join('');
-  const log = `<p>Built in ${r.seconds_to_build}s · voice: ${r.tts}</p><ul>${r.narration_log.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` +
-    `<p class="msg">Numbers: deterministic KPI engine → narration (templates, optionally polished by Claude with a numbers guardrail) → slides → TTS → ffmpeg.</p>`;
-  $('#trans').innerHTML = trans; $('#tTrans').onclick = () => $('#trans').innerHTML = trans; $('#tLog').onclick = () => $('#trans').innerHTML = log;
-}
-async function pollJobs() {
-  $('#bar').style.display = 'block';
-  const t = setInterval(async () => {
-    const js = await fetch('/api/jobs').then(r => r.json());
-    const active = js.filter(j => j.status === 'queued' || j.status === 'running');
-    const last = active[0] || js[js.length - 1];
-    if (last) { $('#bar div').style.width = (last.progress * 100) + '%'; $('#genmsg').textContent = `${last.period_display}: ${last.message}`; }
-    if (!active.length) { clearInterval(t); $('#gen').disabled = false; $('#bar').style.display = 'none';
-      if (last && last.status === 'done') { await loadLib(); show(last.result); } }
-  }, 1200);
-}
-$('#grain').onchange = fillPeriods;
-$('#gen').onclick = async () => {
-  $('#gen').disabled = true;
-  const body = {period: $('#period').value, grain: $('#grain').value, basis: $('#basis').value, company: $('#company').value || null};
-  const r = await fetch('/api/reports', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
-  if (!r.ok) { $('#genmsg').textContent = (await r.json()).detail; $('#gen').disabled = false; return; }
-  pollJobs();
-};
-$('#csave').onclick = async () => {
-  const note = $('#cnote').value.trim(); if (!note) return;
+
+function openWhy(period, group){ if (period) $('#cperiod').value = period; $('#cgroup').value = group || ''; $('#cnote').value = ''; $('#dlg').showModal(); $('#cnote').focus(); }
+$('#whyForm').addEventListener('submit', async e => {
+  if (!e.submitter || e.submitter.value !== 'save') return;
+  const note = $('#cnote').value.trim(); if (!note) { e.preventDefault(); $('#cnote').focus(); return; }
   const g = $('#cgroup').value;
-  await fetch('/api/commentary', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({period: $('#cperiod').value, note: (g ? g + ': ' : '') + note, account_group: g || null})});
-  $('#cmsg').textContent = 'Saved. It will appear in the next video for this period and in chat answers.'; $('#cnote').value = '';
-};
-$('#ask').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (q) { $('#q').value = ''; ask(q); } };
+  try { await api('/api/commentary', {period:$('#cperiod').value, note:(g ? g + ': ' : '') + note, account_group:g || null}); toast('Reason saved. It will appear in the next briefing.'); }
+  catch (err) { toast(err.message); }
+});
+
+async function init(){
+  S.meta = await api('/api/meta');
+  $('#side').innerHTML = `<div><span class="dot"></span><b>QuickBooks data loaded</b></div>${Object.keys(S.meta.companies).length} companies · ${esc(S.meta.data_from)} – ${esc(S.meta.data_to)}<br><b>AI:</b> ${S.meta.llm ? esc(S.meta.model) : 'offline analyst'}<br><span style="color:#7b84a3">Synthetic demo data</span>`;
+  $('#mode').textContent = S.meta.llm ? `Claude · ${S.meta.model} · answers from the ledger` : 'Offline analyst · answers from the ledger';
+  for (const [k, v] of Object.entries(S.meta.companies)) $('#company').insertAdjacentHTML('beforeend', `<option value="${k}">${esc(v.replace(' Pty Ltd',''))}</option>`);
+  $('#cperiod').innerHTML = [...S.meta.periods.quarter, ...S.meta.periods.month].map(p => `<option value="${p.label}">${p.display}</option>`).join('');
+  $('#cgroup').innerHTML += S.meta.account_groups.map(g => `<option>${esc(g)}</option>`).join('');
+  fillPeriods();
+  seg('grainSeg', 'grain', () => { fillPeriods(); loadOverview(); });
+  seg('basisSeg', 'basis', loadOverview);
+  $('#company').onchange = loadOverview;
+  $('#gen').onclick = async () => { try { await api('/api/reports', {period:$('#period').value, grain:S.grain, basis:S.basis, company:$('#company').value || null}); pollJobs(); } catch (e) { toast(e.message); } };
+  const sug = ['Why did overheads rise last quarter?', 'What drove revenue vs last year by company?', 'Which customers drove revenue vs last year?', 'Anything unusual in November 2026?', 'How did Company D do last quarter?', 'Make a video for Q1 FY2027 vs last year'];
+  $('#sugg').innerHTML = sug.map(s => `<button type="button">${s}</button>`).join('');
+  $$('#sugg button').forEach(b => b.onclick = () => ask(b.textContent));
+  bubble('a', md(`Hi! I'm your AI finance analyst. Ask me about **revenue, cost of sales or overheads** for any month, quarter or year since ${S.meta.data_from}. I'll drill down by account, company and customer.\n\n_Every figure comes from the ledger. I never estimate._`));
+  $('#ask').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (q) { $('#q').value = ''; ask(q); } };
+  $('#navAsk').onclick = e => { e.preventDefault(); $('#chat').scrollIntoView(); $('#q').focus(); };
+  $('#navWhy').onclick = e => { e.preventDefault(); openWhy(); };
+  document.addEventListener('keydown', e => { if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); } });
+  await Promise.all([loadOverview(), loadLib(true)]);
+  if ((await api('/api/jobs')).some(j => j.status === 'running' || j.status === 'queued')) pollJobs();
+}
 init();
 </script>
 </body>

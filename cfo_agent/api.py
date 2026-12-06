@@ -103,6 +103,26 @@ def meta():
             "periods": periods, "account_groups": groups, "llm": llm.llm_enabled(), "model": llm.MODEL if llm.llm_enabled() else None}
 
 
+@app.get("/api/overview")
+def overview(grain: str = "quarter", basis: str = "prior", company: str | None = None):
+    """KPI tiles + sparklines + 'needs attention' items for the home screen."""
+    e = get_engine()
+    p = latest_complete(grain, e.wh.last_month)
+    try:
+        cmp = e.compare(p, basis, company)
+    except ValueError as ex:
+        raise HTTPException(400, str(ex))
+    tiles = []
+    for k in ("revenue", "cost_of_sales", "operating_expenses", "gross_margin", "net_profit", "net_margin"):
+        tr = e.trend(k, grain, 8, p, company)["points"]
+        tiles.append({"key": k, **cmp["metrics"][k], "trend": [pt["value"] for pt in tr], "labels": [pt["label"] for pt in tr]})
+    flags = e.anomalies(p, basis, company)["flags"][:4]
+    comp = e.company_breakdown(p, basis) if not company else []
+    return {"period": p.label, "period_display": p.display, "compare_display": cmp["compare_display"],
+            "compare_name": cmp["compare_name"], "tiles": tiles, "flags": flags,
+            "companies": [{"id": c["company"], "name": c["name"], "revenue": c["revenue"], "net_margin": c["net_margin"]} for c in comp]}
+
+
 @app.post("/api/chat")
 def chat_endpoint(body: ChatIn):
     return chat.answer(body.messages)

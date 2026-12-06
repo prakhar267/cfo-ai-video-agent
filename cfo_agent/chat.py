@@ -228,7 +228,18 @@ def _parse_question(q: str) -> dict:
         intent = "drivers"
     elif re.search(r"record|highest|lowest|rank|best|worst", s):
         intent = "rank"
-    return {"metric": metric, "period": period or "last quarter", "basis": basis, "company": company, "by": by, "intent": intent,
+    # a named driver group ("Marketing", "Employee Costs", "Tax Returns"...) means: drill into that group's accounts
+    group = None
+    cat_metric = {"income": "revenue", "cost_of_sales": "cost_of_sales", "operating_expenses": "operating_expenses"}
+    for acct, info in sorted(e.wh.accounts.items(), key=lambda kv: -len(kv[1]["group"])):
+        if info["category"] in cat_metric and info["group"].lower() in s:
+            group, metric = info["group"], cat_metric[info["category"]]
+            if by == "group":
+                by = "account"
+            if intent == "kpis":
+                intent = "drivers"
+            break
+    return {"metric": metric, "period": period or "last quarter", "basis": basis, "company": company, "by": by, "intent": intent, "group": group,
             "period_obj": e.period(period or "last quarter")}
 
 
@@ -273,14 +284,15 @@ def _offline_answer(messages: list[dict]) -> dict:
         metric = p["metric"] or "revenue"
         if metric in ("gross_margin", "net_margin", "ebitda"):
             metric = "net_profit" if metric != "gross_margin" else "gross_profit"
-        d = call("get_drivers", metric=metric, period=per, basis=p["basis"], by=p["by"], company=p["company"], group=None)
+        d = call("get_drivers", metric=metric, period=per, basis=p["basis"], by=p["by"], company=p["company"], group=p["group"])
         if d.get("by") == "bridge":
             lines.append(f"**{d['metric_name']} moved from {fmt.money(d['start'])} to {fmt.money(d['end'])} "
                          f"({d['period_display']} vs {d['compare_display']})**")
             for s in sorted(d["steps"], key=lambda x: -abs(x["impact"])):
                 lines.append(f"- {s['name']}: {fmt.money(s['impact'], True)}")
         else:
-            lines.append(f"**{d['metric_name']} {fmt.direction(d['total_delta'], 'rose', 'fell')} {fmt.delta_phrase(d['total_delta'], d['total_pct'])} "
+            title = f"{d['group_filter']} ({d['metric_name']})" if d.get("group_filter") else d["metric_name"]
+            lines.append(f"**{title} {fmt.direction(d['total_delta'], 'rose', 'fell')} {fmt.delta_phrase(d['total_delta'], d['total_pct'])} "
                          f"to {fmt.money(d['total_current'])}** ({d['period_display']} vs {d['compare_display']})\n")
             lines.append("| Driver | Change | % | Share of change" + (" | Margin impact |" if metric != "revenue" else " |"))
             lines.append("|---|---|---|---" + ("|---|" if metric != "revenue" else "|"))
@@ -293,6 +305,9 @@ def _offline_answer(messages: list[dict]) -> dict:
                 sub = call("get_drivers", metric=metric, period=per, basis=p["basis"], by="account", company=p["company"], group=top["name"])
                 lines.append(f"\nDrill-down of **{top['name']}**: " + "; ".join(
                     f"{i['name']} {fmt.money(i['delta'], True)}" for i in sub["items"][:3]) + ".")
+            if p["group"] and p["company"] is None:
+                co = call("get_drivers", metric=metric, period=per, basis=p["basis"], by="company", company=None, group=p["group"])
+                lines.append(f"\nWhich company: " + "; ".join(f"{i['name'].replace(' Pty Ltd', '')} {fmt.money(i['delta'], True)}" for i in co["items"][:5]) + ".")
             if p["company"] is None and metric == "revenue" and p["by"] == "group":
                 co = call("get_drivers", metric=metric, period=per, basis=p["basis"], by="company", company=None, group=None)
                 lines.append("\nBy company: " + "; ".join(f"{i['name'].replace(' Pty Ltd', '')} {fmt.money(i['delta'], True)}" for i in co["items"][:5]) + ".")

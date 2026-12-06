@@ -89,3 +89,17 @@ def test_chat_offline(monkeypatch):
 def test_tools_validate_inputs():
     with pytest.raises(ValueError):
         run_tool("get_kpis", {"period": "FY2035-Q1", "basis": "prior", "company": None})
+
+
+def test_chat_offline_drills_into_named_driver(monkeypatch):
+    monkeypatch.setenv("CFO_LLM", "off")
+    r = answer([{"role": "user", "content": "Why did Marketing move in Q1 FY2027?"}])
+    assert "Marketing (Operating Expenses)" in r["reply"] and "Company B" in r["reply"]
+
+
+def test_overview_endpoint():
+    from fastapi.testclient import TestClient
+
+    from cfo_agent.api import app
+    o = TestClient(app).get("/api/overview?grain=month&basis=yoy").json()
+    assert o["period_display"] == "November 2026" and len(o["tiles"]) == 6 and o["companies"]
