@@ -9,6 +9,8 @@ An AI agent that turns the existing QuickBooks to GCP data pipeline into:
 
 ![CFO Intelligence web app](docs/sample/app.png)
 
+**Live demo:** https://prakhar267.github.io/cfo-ai-video-agent/ is the real dashboard running on pre-computed data (videos, all 24 dashboard views, 149 chat answers). Rebuild it with `python scripts/build_pages.py`.
+
 **Leadership deck:** [docs/CFO_AI_Agent_Leadership_Briefing.pptx](docs/CFO_AI_Agent_Leadership_Briefing.pptx) (also as [PDF](docs/CFO_AI_Agent_Leadership_Briefing.pdf)), 12 slides with speaker notes, rebuilt with `node docs/deck/build.js`.
 
 ---
