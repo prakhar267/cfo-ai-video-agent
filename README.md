@@ -7,6 +7,10 @@ An AI agent that turns the existing QuickBooks to GCP data pipeline into:
 
 > All data in this repo is **synthetic** (8.5 years, 5 companies, about 50K ledger rows) and shaped like the QuickBooks ProfitAndLoss and CustomerSales reports. Swap in the real GCP database by editing one file: [`cfo_agent/warehouse.py`](cfo_agent/warehouse.py).
 
+![CFO Intelligence web app](docs/sample/app.png)
+
+**Leadership deck:** [docs/CFO_AI_Agent_Leadership_Briefing.pptx](docs/CFO_AI_Agent_Leadership_Briefing.pptx) (also as [PDF](docs/CFO_AI_Agent_Leadership_Briefing.pdf)), 12 slides with speaker notes, rebuilt with `node docs/deck/build.js`.
+
 ---
 
 ## Why this design
@@ -162,7 +166,7 @@ Settings: `CFO_MODEL` (default `claude-opus-5-5`), `CFO_LLM=off|on|auto`, `CFO_T
 | `cfo_agent/llm.py` | Claude client (API or Vertex), script polish, numbers guardrail |
 | `cfo_agent/video/` | `slides.py` (charts), `tts.py` (voice), `render.py` (ffmpeg: MP4 + SRT) |
 | `cfo_agent/chat.py` | Chat agent: 8 tools, Claude tool-use loop, offline fallback |
-| `cfo_agent/api.py`, `web/index.html` | Web app: video studio, report library, commentary capture, chat |
+| `cfo_agent/api.py`, `web/index.html` | Web app: bento dashboard (KPI bars, net-margin dot matrix, profit bridge, top movers, alerts), video studio with chapters, report library, commentary capture, slide-over AI analyst (press `/`), deep links (`/?ask=...`) |
 | `.github/workflows/` | CI tests plus a **monthly scheduled report job** that renders the video and uploads it as an artifact |
 | `Dockerfile` | Container for Cloud Run |
 | `docs/` | Plain-English explainer and the GitHub Pages showcase with a sample video |

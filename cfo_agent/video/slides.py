@@ -18,11 +18,12 @@ from matplotlib.ticker import FuncFormatter  # noqa: E402
 from cfo_agent import fmt  # noqa: E402
 
 W, H = 1920, 1080
-NAVY, SLATE, BG, CARD = "#0f172a", "#1e293b", "#f1f5f9", "#ffffff"
-BLUE, GREY, GREEN, RED, MUTED, INK = "#1d4ed8", "#a3b1c6", "#15803d", "#b91c1c", "#64748b", "#0f172a"
+NAVY, SLATE, BG, CARD = "#09090b", "#09090b", "#09090b", "#131316"
+BLUE, GREY, GREEN, RED, MUTED, INK = "#d4d4d8", "#34343b", "#c6f24e", "#ff8a4c", "#a1a1aa", "#fafafa"
+ACCENT, PINK = "#c6f24e", "#ff8a4c"
 CAPTION_TOP = 900  # px from top where the caption band starts (drawn later)
 
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 15, "axes.edgecolor": "#cbd5e1",
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 15, "axes.edgecolor": "#2e2e35", "text.color": "#eef1f8", "legend.labelcolor": "#c3c9d9",
                      "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED})
 
 
@@ -37,13 +38,13 @@ def _money_axis(ax, axis="y"):
 
 def _panel(fig, x, y, w, h, color=CARD):
     fig.patches.append(FancyBboxPatch((_fx(x), _fy(y + h)), _fx(w), h / H, boxstyle="round,pad=0,rounding_size=0.006",
-                                      transform=fig.transFigure, facecolor=color, edgecolor="#e2e8f0", lw=1.2, zorder=-2))
+                                      transform=fig.transFigure, facecolor=color, edgecolor="#232328", lw=1.2, zorder=-2))
 
 
 def _card(fig, x, y, w, h, label, value, sub="", delta="", good: bool | None = None):
     _panel(fig, x, y, w, h)
     fig.patches.append(Rectangle((_fx(x), _fy(y + 6)), _fx(w), 6 / H, transform=fig.transFigure,
-                                 facecolor=BLUE, edgecolor="none", zorder=-1))
+                                 facecolor=ACCENT, edgecolor="none", zorder=-1))
     fig.text(_fx(x + 22), _fy(y + 40), label.upper(), fontsize=13, color=MUTED, weight="bold")
     fig.text(_fx(x + 22), _fy(y + 95), value, fontsize=34, color=INK, weight="bold")
     if sub:
@@ -57,7 +58,7 @@ def _frame(report: dict, title: str, idx: int, total: int):
     fig = plt.figure(figsize=(W / 100, H / 100), dpi=100)
     fig.patch.set_facecolor(BG)
     fig.patches.append(Rectangle((0, _fy(110)), 1, 110 / H, transform=fig.transFigure, facecolor=NAVY, zorder=-2))
-    fig.text(_fx(40), _fy(38), report["entity"].upper(), fontsize=13, color="#93c5fd", weight="bold")
+    fig.text(_fx(40), _fy(38), report["entity"].upper(), fontsize=13, color="#c6f24e", weight="bold")
     fig.text(_fx(40), _fy(88), title, fontsize=34, color="white", weight="bold")
     fig.text(_fx(1880), _fy(55), f"{report['period_display']}  vs  {report['compare_display']}", fontsize=24,
              color="white", weight="bold", ha="right")
@@ -135,7 +136,7 @@ def render_slide(report: dict, slide: dict, idx: int, total: int, out: Path) -> 
         labels = ["Revenue", "Cost of Sales", "Gross Profit", "Operating Exp.", "EBITDA*", "Net Profit"]
         xs = range(len(ks))
         ax.bar([x - 0.2 for x in xs], [m[k]["previous"] for k in ks], 0.38, color=GREY, label=report["compare_display"])
-        bars = ax.bar([x + 0.2 for x in xs], [m[k]["current"] for k in ks], 0.38, color=NAVY, label=report["period_display"])
+        bars = ax.bar([x + 0.2 for x in xs], [m[k]["current"] for k in ks], 0.38, color=ACCENT, label=report["period_display"])
         for b, k in zip(bars, ks):
             ax.text(b.get_x() + b.get_width() / 2, b.get_height(), fmt.money(m[k]["current"]), ha="center", va="bottom", fontsize=12)
         ax.set_xticks(list(xs), labels, fontsize=13)
@@ -160,11 +161,11 @@ def render_slide(report: dict, slide: dict, idx: int, total: int, out: Path) -> 
         ax = _axes(fig, 720, 210, 1780, 820)
         pts, mpts = d["gp_trend"]["points"], d["gm_trend"]["points"]
         xs = range(len(pts))
-        ax.bar(xs, [p["value"] for p in pts], color=[GREY] * (len(pts) - 1) + [BLUE], width=0.65)
+        ax.bar(xs, [p["value"] for p in pts], color=[GREY] * (len(pts) - 1) + [ACCENT], width=0.65)
         _money_axis(ax)
         ax.set_xticks(list(xs), [p["label"] for p in pts], rotation=40, fontsize=11)
         ax2 = ax.twinx()
-        ax2.plot(xs, [p["value"] for p in mpts], color=NAVY, marker="o", lw=2.5)
+        ax2.plot(xs, [p["value"] for p in mpts], color=BLUE, marker="o", lw=2.5)
         ax2.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.1f}%"))
         ax.set_title("Gross Profit (bars) and Gross Margin % (line)", loc="left", fontsize=17, color=INK, pad=14, weight="bold")
         for s in ("top",):
@@ -181,13 +182,13 @@ def render_slide(report: dict, slide: dict, idx: int, total: int, out: Path) -> 
         ax = _axes(fig, 720, 210, 1840, 830)
         labels = [report["compare_display"]] + [s["name"] for s in b["steps"]] + [report["period_display"]]
         run = b["start"]
-        ax.bar(0, b["start"], color=NAVY, width=0.6)
+        ax.bar(0, b["start"], color="#3a3a42", width=0.6)
         for j, s in enumerate(b["steps"], start=1):
             v = s["impact"]
             ax.bar(j, v, bottom=run, color=GREEN if v >= 0 else RED, width=0.6)
             ax.text(j, max(run, run + v), fmt.money(v, True), ha="center", va="bottom", fontsize=12)
             run += v
-        ax.bar(len(labels) - 1, b["end"], color=NAVY, width=0.6)
+        ax.bar(len(labels) - 1, b["end"], color="#3a3a42", width=0.6)
         peak = max([b["start"], b["end"]] + [b["start"] + sum(x["impact"] for x in b["steps"][:k]) for k in range(1, len(b["steps"]) + 1)])
         ax.set_ylim(0, peak * 1.15)
         ax.text(0, b["start"], fmt.money(b["start"]), ha="center", va="bottom", fontsize=12)
@@ -223,7 +224,7 @@ def render_slide(report: dict, slide: dict, idx: int, total: int, out: Path) -> 
             lines.append(f"{lab} ranks {r['rank']} of {r['of']}" + (" (record high)" if r["is_record_high"] else ""))
         _bullets(fig, 50, 170, lines + ["Past patterns are context only, not a forecast."], width=44)
         ax = _axes(fig, 720, 210, 1840, 830)
-        for k, col, lab in (("revenue", NAVY, "Revenue"), ("gross_profit", BLUE, "Gross Profit"), ("net_profit", "#0d9488", "Net Profit")):
+        for k, col, lab in (("revenue", ACCENT, "Revenue"), ("gross_profit", BLUE, "Gross Profit"), ("net_profit", PINK, "Net Profit")):
             pts = d[k]["points"]
             ax.plot(range(len(pts)), [p["value"] for p in pts], color=col, lw=2.4, label=lab)
             ax.scatter([len(pts) - 1], [pts[-1]["value"]], color=col, s=70, zorder=5)

@@ -118,8 +118,16 @@ def overview(grain: str = "quarter", basis: str = "prior", company: str | None =
         tiles.append({"key": k, **cmp["metrics"][k], "trend": [pt["value"] for pt in tr], "labels": [pt["label"] for pt in tr]})
     flags = e.anomalies(p, basis, company)["flags"][:4]
     comp = e.company_breakdown(p, basis) if not company else []
+    n_hist = 0 if grain == "quarter" else 36
+    hist = {k: e.trend(k, grain, n_hist, p, company)["points"] for k in ("revenue", "cost_of_sales", "gross_profit", "operating_expenses", "net_profit", "net_margin")}
+    bridge = e.drivers("net_profit", p, basis, company=company)
+    movers = {m: [{k: i[k] for k in ("name", "current", "previous", "delta", "pct", "share_of_change")}
+                  for i in e.drivers(m, p, basis, "group", company)["items"][:6]]
+              for m in ("revenue", "cost_of_sales", "operating_expenses")}
     return {"period": p.label, "period_display": p.display, "compare_display": cmp["compare_display"],
             "compare_name": cmp["compare_name"], "tiles": tiles, "flags": flags,
+            "history": {"labels": [x["label"] for x in hist["revenue"]], **{k: [x["value"] for x in v] for k, v in hist.items()}},
+            "bridge": {"start": bridge["start"], "end": bridge["end"], "steps": bridge["steps"]}, "movers": movers,
             "companies": [{"id": c["company"], "name": c["name"], "revenue": c["revenue"], "net_margin": c["net_margin"]} for c in comp]}
 
 

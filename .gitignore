@@ -7,3 +7,4 @@ reports/
 .DS_Store
 .env
 .claude/settings.local.json
+.playwright-mcp/
