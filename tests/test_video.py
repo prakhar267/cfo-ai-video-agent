@@ -164,3 +164,17 @@ def test_motion_project_builds(tmp_path, monkeypatch):
     starts = [s["start"] for s in p["scenes"]]
     assert starts == sorted(starts) and p["scenes"][-1]["end"] == p["total"]
     assert all(c["s"] < c["e"] and c["w"] == sorted(c["w"]) for c in p["caps"])
+
+
+def test_hindi_narration_keeps_figures():
+    """The Hindi video tells the same story with the same figures, in Devanagari."""
+    from cfo_agent.analytics import get_engine
+    from cfo_agent.narrative import build_report
+    from cfo_agent.narrative_hi import speak, translate
+    e = get_engine()
+    en = build_report(e, e.period("FY2027-YTD"), "yoy", "A", use_llm=False)
+    hi = translate(en)
+    assert [s["key"] for s in hi["slides"]] == [s["key"] for s in en["slides"]]
+    text = " ".join(" ".join(s["narration"]) for s in hi["slides"])
+    assert any("ऀ" <= ch <= "ॿ" for ch in text) and "$2.72M" in text
+    assert speak("Revenue $2.72M, 14.7%") == "Revenue 2.72 मिलियन डॉलर, 14.7 प्रतिशत"

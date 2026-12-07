@@ -85,7 +85,7 @@ def _render_motion(report: dict, out_dir: Path, provider: str | None, progress) 
     srt_path.write_text("\n".join(f"{n}\n{_ts(a)} --> {_ts(b)}\n{text}\n" for n, (a, b, text) in enumerate(plan["cues"], 1)))
     mp4 = out_dir / f"{stem}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-i", str(srt_path), "-map", "0", "-map", "1", "-c", "copy",
-                    "-c:s", "mov_text", "-metadata:s:s:0", "language=eng", "-movflags", "+faststart", str(mp4)], check=True)
+                    "-c:s", "mov_text", "-metadata:s:s:0", f"language={'hin' if report.get('lang') == 'hi' else 'eng'}", "-movflags", "+faststart", str(mp4)], check=True)
     if progress:
         progress(0.97, "Saving chapters")
     thumbs = motion.thumbnails(mp4, plan["scenes"], out_dir / "slides")

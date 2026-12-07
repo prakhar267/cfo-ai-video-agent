@@ -126,11 +126,11 @@ def _card(slide: dict, report: dict):
         items = d.get("items", [])
         li = "".join(f'<div class="card li" data-beat="{i + 1}" data-fx="left"><div class="n">{i + 1}</div><div>{e(x)}</div></div>'
                      for i, x in enumerate(items))
-        return f'<div class="story">{kick}<div class="big" style="font-size:96px" data-beat="0" data-fx="slam">Three things to remember</div><div class="list">{li}</div></div>', len(items) + 1, []
+        return f'<div class="story">{kick}<div class="big" style="font-size:96px" data-beat="0" data-fx="slam">{e(d.get("headline", "Three things to remember"))}</div><div class="list">{li}</div></div>', len(items) + 1, []
     if st == "cta":
         chips = "".join(f'<span data-beat="1" data-fx="pop" data-delay="{i * 0.12:.2f}">{e(x)}</span>' for i, x in enumerate(d.get("followups", [])[:4]))
-        return (f'<div class="story">{kick}<div class="big" style="font-size:104px" data-beat="0" data-fx="slam">Now it\'s your turn</div>'
-                f'<div class="chips">{chips}</div><div class="ask" data-beat="2" data-fx="pop"><div class="orb"></div>Ask the AI assistant</div>'
+        return (f'<div class="story">{kick}<div class="big" style="font-size:104px" data-beat="0" data-fx="slam">{e(d.get("headline", "Now it's your turn"))}</div>'
+                f'<div class="chips">{chips}</div><div class="ask" data-beat="2" data-fx="pop"><div class="orb"></div>{e(d.get("ask", "Ask the AI assistant"))}</div>'
                 f'<div style="display:none"></div></div>'), 3, [{"beat": 2, "sel": ".ask", "z": 1.1}]
     if st == "message":
         quote = " ".join(f'<span data-beat="1" data-fx="up" data-delay="{i * 0.06:.2f}">{e(w)}</span>' for i, w in enumerate(d.get("text", "").split()))
@@ -213,7 +213,7 @@ def _pnl(slide: dict, report: dict):
 
 def _lines(slide: dict, report: dict):
     d = slide["data"]
-    lines = d.get("lines", [])[:7]
+    lines = d.get("lines", [])[:6]
     cost = slide["key"] in ("opex", "cos") or d.get("color") != "green"
     mx = max([x["current"] for x in lines] + [1])
     col = "var(--blue)" if slide["key"] == "opex" else "var(--violet)"
@@ -517,7 +517,7 @@ def build_project(report: dict, out: Path, provider: str | None = None, progress
 <title>{e(report.get('title') or report['entity'])}</title>
 <link rel="stylesheet" href="style.css"><script src="gsap.min.js"></script></head>
 <body>
-<div id="root" data-composition-id="cfo" data-start="0" data-width="{W}" data-height="{H}" data-duration="{total}" data-fps="{FPS}">
+<div id="root" class="{'hi' if report.get('lang') == 'hi' else ''}" data-composition-id="cfo" data-start="0" data-width="{W}" data-height="{H}" data-duration="{total}" data-fps="{FPS}">
 <section id="bg" class="clip" data-start="0" data-duration="{total}" data-track-index="0"><div class="paper"></div>
 <div class="blob b1" id="b1"></div><div class="blob b2" id="b2"></div><div class="blob b3" id="b3"></div></section>
 {scene_html}

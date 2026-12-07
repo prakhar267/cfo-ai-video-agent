@@ -1,5 +1,5 @@
 {
- "id": "A_FY2027-YTD_yoy_hindi_accent",
+ "id": "A_FY2027-YTD_yoy_hindi",
  "entity": "Company A Pty Ltd",
  "period": "FY2027-YTD",
  "period_display": "FY2027 YTD (to Nov 2026)",
@@ -9,17 +9,17 @@
  "title": "Company A: FY2027 YTD (to Nov 2026)",
  "prompt": null,
  "points": null,
- "narrator": "hindi_accent",
- "narrator_label": "Hindi accent",
- "generated_at": "2026-12-08 00:52:21",
- "seconds_to_build": 244.7,
+ "narrator": "hindi",
+ "narrator_label": "\u0939\u093f\u0928\u094d\u0926\u0940",
+ "generated_at": "2026-12-08 01:20:25",
+ "seconds_to_build": 310.6,
  "narration_log": [
   "Narration: deterministic templates (no LLM credentials or CFO_LLM=off)"
  ],
  "video": "Company_A_Pty_Ltd_FY2027-YTD_vs_FY2026-YTD.mp4",
  "srt": "Company_A_Pty_Ltd_FY2027-YTD_vs_FY2026-YTD.srt",
  "transcript": "Company_A_Pty_Ltd_FY2027-YTD_vs_FY2026-YTD_transcript.md",
- "duration_s": 224.6,
+ "duration_s": 207.0,
  "slides": [
   "slides/slide_01.png",
   "slides/slide_02.png",

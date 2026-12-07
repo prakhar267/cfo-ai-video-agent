@@ -44,6 +44,9 @@ def generate(period: str | None = None, grain: str = "quarter", basis: str = "pr
     report = build_report(engine, p, basis, company, prompt=prompt, points=points)
     if narrator:
         report["voice"] = tts.NARRATORS[narrator]["voice"]
+        if tts.NARRATORS[narrator].get("lang") == "hi":  # the same story, told in Hindi
+            from cfo_agent.narrative_hi import translate
+            report = translate(report)
     log: list[str] = []
     use_llm = llm.llm_enabled() if polish is None else polish
     if use_llm:

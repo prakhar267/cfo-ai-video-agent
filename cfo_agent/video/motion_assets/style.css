@@ -3,13 +3,17 @@
 @font-face{font-family:"Inter";font-weight:600;src:url("inter-latin-600-normal.woff2") format("woff2")}
 @font-face{font-family:"Inter";font-weight:700;src:url("inter-latin-700-normal.woff2") format("woff2")}
 @font-face{font-family:"Inter";font-weight:800;src:url("inter-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans Devanagari";font-weight:400;src:url("noto-sans-devanagari-devanagari-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans Devanagari";font-weight:600;src:url("noto-sans-devanagari-devanagari-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans Devanagari";font-weight:700;src:url("noto-sans-devanagari-devanagari-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans Devanagari";font-weight:800;src:url("noto-sans-devanagari-devanagari-800-normal.woff2") format("woff2")}
 :root{
   --bg:#f6f7f9; --card:#fff; --line:#e7e8ec; --ink:#16181d; --ink2:#3b3f48; --muted:#6b7180; --dim:#9aa0ad;
   --blue:#4361ee; --blue-l:#c9d2fd; --sky:#eef1ff; --violet:#8b7cf6; --good:#0e9f6e; --goodbg:#e6f6ef;
   --bad:#e5484d; --badbg:#fdeced; --amber:#c27803; --amberbg:#fff6e5; --grey:#b4bac6;
 }
 html,body{margin:0;background:var(--bg)}
-body{font-family:"Inter",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+body{font-family:"Inter","Noto Sans Devanagari",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 #root{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}
 .tab{font-variant-numeric:tabular-nums}
 
@@ -142,3 +146,8 @@ body{font-family:"Inter",sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 .facts div{display:flex;justify-content:space-between;font-size:28px;font-weight:600;color:var(--muted);padding:14px 0;border-top:1.5px solid var(--line)}
 .facts b{color:var(--ink)}
 .tag{font-size:19px;font-weight:800;padding:3px 10px;border-radius:99px;margin-left:10px;vertical-align:middle}
+
+/* Hindi: no letter-spacing (it breaks Devanagari conjuncts), a little more line height */
+.hi .kick,.hi .sting .num{letter-spacing:0}
+.hi .cap,.hi .sting .tt,.hi .story .big,.hi .quote{line-height:1.38}
+.hi .sting .tt{font-size:104px}

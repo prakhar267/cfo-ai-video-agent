@@ -70,7 +70,7 @@ def _speakable(text: str) -> str:
 # Narrator choices for the video (macOS voices). A Hindi voice reading English gives Hindi-accented English.
 NARRATORS = {
     "indian_english": {"voice": "Aman (English (India))", "label": "Indian English"},
-    "hindi_accent": {"voice": "Lekha", "label": "Hindi accent", "words": True},
+    "hindi": {"voice": "Lekha", "label": "हिन्दी", "lang": "hi"},  # Hindi narration (narrative_hi.translate)
 }
 _ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 _TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -106,8 +106,9 @@ def synth(text: str, out_base: Path, provider: str | None = None, voice: str | N
     if provider == "say":
         path = out_base.with_suffix(".aiff")
         voice = voice or os.environ.get("CFO_VOICE") or _best_voice()
-        if any(n.get("words") and n["voice"] == voice for n in NARRATORS.values()):
-            spoken = _num_words(spoken.replace("%", " percent"))
+        if any(n.get("lang") == "hi" and n["voice"] == voice for n in NARRATORS.values()):
+            from cfo_agent.narrative_hi import speak
+            spoken = speak(text)
         subprocess.run(["say", "-v", voice, "-r", os.environ.get("CFO_VOICE_RATE", "188"), "-o", str(path), spoken], check=True)
         return path
     if provider == "espeak":
