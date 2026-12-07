@@ -122,26 +122,59 @@ sequenceDiagram
 
 ---
 
-## Quick start (about 2 minutes)
+## Run it locally (about 5 minutes)
 
-Requirements: Python 3.10+, `ffmpeg`. Voice-over uses macOS `say`, or `espeak-ng` on Linux, with no API keys.
+Everything runs on your own machine with sample data and no API keys.
+
+**1. Install the tools (once)**
+
+- **Python 3.11+**: https://www.python.org/downloads/
+- **ffmpeg** (to make videos). On a Mac: `brew install ffmpeg`
+- **Node.js 18+** (optional): only needed for the motion-graphics videos. Without it, new videos are made in the simpler slide style.
+
+**2. Set up the project (once)**, from the folder you cloned:
 
 ```bash
-git clone https://github.com/prakhar267/cfo-ai-video-agent.git && cd cfo-ai-video-agent
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m cfo_agent seed                      # builds data/warehouse.db (synthetic, 8.5 years)
-python -m cfo_agent report --period FY2027-Q1 # writes reports/GROUP_FY2027-Q1_prior/*.mp4
-python -m cfo_agent serve                     # http://127.0.0.1:8000  (video studio + chat)
 ```
 
-More examples:
+**3. Copy in the ready-made videos (recommended)**, so the video player isn't empty on first open:
 
 ```bash
+mkdir -p reports && cp -R docs/reports/* reports/
+```
+
+**4. Start the website**
+
+```bash
+python -m cfo_agent serve
+```
+
+Open **http://127.0.0.1:8000**. The sample data (8.5 years, 5 companies) is built automatically the first time, in about a second.
+
+Next time, two commands from the project folder: `source .venv/bin/activate`, then `python -m cfo_agent serve`.
+
+**What works locally**
+
+- The full dashboard, chat in English, Hindi, Punjabi and Bengali, and saving business reasons.
+- **Make a new briefing**, or ask the assistant to make a video from your own points. A new video takes about 3 to 5 minutes on a Mac.
+- Narration uses the macOS voices (English and Hindi). On Windows or Linux, install `espeak-ng` for a basic voice, otherwise videos are silent.
+
+**If something goes wrong**
+
+- *Port already in use*: `python -m cfo_agent serve --port 8001`, then open http://127.0.0.1:8001.
+- *Video rendering fails with "no space left on device"*: free a few GB of disk space (videos are rendered frame by frame).
+
+**More commands**
+
+```bash
+python -m cfo_agent report --period FY2027-Q1                 # one briefing video into reports/
 python -m cfo_agent report --grain month --basis yoy          # latest month vs same month last year
 python -m cfo_agent report --period 2026-11 --company D       # single company
 python -m cfo_agent ask "What drove revenue vs last year by customer?"
-pytest -q                                                     # 20 tests: maths reconciles, guardrail works
+pytest -q                                                     # 54 tests: maths reconciles, guardrail, languages, video
 ```
 
 ### Turn on Claude (optional)
