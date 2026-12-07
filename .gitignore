@@ -3,7 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 data/*.db
-reports/
+/reports/
 .DS_Store
 .env
 .claude/settings.local.json

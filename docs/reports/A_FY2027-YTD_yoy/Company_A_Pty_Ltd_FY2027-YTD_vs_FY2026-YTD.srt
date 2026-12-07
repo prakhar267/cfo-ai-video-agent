@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:06,627
+Here is your FY2027 to date summary for Company A Pty Ltd, compared with the same period last year.
+
+2
+00:00:06,927 --> 00:00:18,685
+Revenue grew 14.7% to $2.72M, and net profit rose 11.0% to $471.8K, a net margin of 17.4%.
+
+3
+00:00:18,985 --> 00:00:26,142
+Gross profit rose to $1.63M, a gross margin of 59.9%, up 1.7 points.
+
+4
+00:00:26,442 --> 00:00:33,671
+Operating expenses rose 24.3% on the same period last year, and now take 33.6% of revenue.
+
+5
+00:00:33,971 --> 00:00:39,191
+August was the strongest month, with revenue of $573.7K.
+
+6
+00:00:39,491 --> 00:00:46,071
+Operating expenses rose $178.9K to $914.4K.
+
+7
+00:00:46,371 --> 00:00:54,687
+The biggest change was Employee Costs, up $155.2K or 31.2%, mostly wages and salaries.
+
+8
+00:00:54,987 --> 00:01:01,456
+Cost of sales rose 10.0% to $1.09M, or 40.1% of revenue.
+
+9
+00:01:01,756 --> 00:01:05,976
+Contractor Costs moved the most, up $57.6K.
+
+10
+00:01:06,276 --> 00:01:17,273
+Customers owe $575.7K at the end of November 2026, and $256.3K, or 45%, is overdue.
+
+11
+00:01:17,573 --> 00:01:21,674
+$57.6K has been waiting for more than 60 days.
+
+12
+00:01:21,974 --> 00:01:27,797
+On average customers take 33 days to pay, slower than 30 days in November 2025.
+
+13
+00:01:28,097 --> 00:01:31,437
+Your top five customers brought in 25% of revenue.
+
+14
+00:01:31,737 --> 00:01:39,362
+Jacaranda Family Trust is the largest at $181.9K, and still owes $46.0K.
+
+15
+00:01:39,662 --> 00:01:47,285
+Operating expenses grew 24.3% while revenue grew 14.7%, so costs are rising faster than sales.
+
+16
+00:01:47,585 --> 00:01:50,822
+Ask the AI analyst below this video if you want to go deeper.

@@ -1,0 +1,3417 @@
+{
+ "org": "Clear Tax Group",
+ "entity": "Clear Tax Group",
+ "company": null,
+ "period": "2026-11",
+ "period_display": "November 2026",
+ "compare_period": "2025-11",
+ "compare_display": "November 2025",
+ "basis": "yoy",
+ "compare_name": "the same period last year",
+ "slides": [
+  {
+   "key": "kpis",
+   "title": "At a glance",
+   "narration": [
+    "Here is your November 2026 summary for Clear Tax Group, compared with the same period last year.",
+    "Revenue grew 11.0% to $1.18M, and net profit fell 9.8% to $136.8K, a net margin of 11.6%."
+   ],
+   "data": {
+    "metrics": {
+     "revenue": {
+      "current": 1176728.58,
+      "previous": 1060462.04,
+      "delta": 116266.54000000004,
+      "pct": 10.96376255014277,
+      "unit": "AUD"
+     },
+     "cost_of_sales": {
+      "current": 505358.63,
+      "previous": 436831.83,
+      "delta": 68526.79999999999,
+      "pct": 15.68722682136052,
+      "unit": "AUD"
+     },
+     "gross_profit": {
+      "current": 671369.9500000001,
+      "previous": 623630.21,
+      "delta": 47739.74000000011,
+      "pct": 7.655135885735894,
+      "unit": "AUD"
+     },
+     "gross_margin": {
+      "current": 57.05393422160274,
+      "previous": 58.80740530797311,
+      "delta": -1.753471086370375,
+      "pct": null,
+      "unit": "pp"
+     },
+     "operating_expenses": {
+      "current": 456022.67,
+      "previous": 389244.73000000004,
+      "delta": 66777.93999999994,
+      "pct": 17.1557724108429,
+      "unit": "AUD"
+     },
+     "ebitda": {
+      "current": 215347.2800000001,
+      "previous": 234385.47999999992,
+      "delta": -19038.199999999837,
+      "pct": -8.122602133886383,
+      "unit": "AUD"
+     },
+     "net_profit": {
+      "current": 136774.3600000001,
+      "previous": 151603.52999999994,
+      "delta": -14829.169999999838,
+      "pct": -9.78154664340589,
+      "unit": "AUD"
+     },
+     "net_margin": {
+      "current": 11.623271697879566,
+      "previous": 14.29598837880137,
+      "delta": -2.6727166809218037,
+      "pct": null,
+      "unit": "pp"
+     },
+     "depreciation": {
+      "current": 15472.55,
+      "previous": 13849.61,
+      "delta": 1622.9399999999987,
+      "pct": 11.71830831337488,
+      "unit": "AUD"
+     },
+     "interest": {
+      "current": 4482.78,
+      "previous": 3959.38,
+      "delta": 523.3999999999996,
+      "pct": 13.219241396380232,
+      "unit": "AUD"
+     },
+     "income_tax": {
+      "current": 58617.59,
+      "previous": 64972.96,
+      "delta": -6355.370000000003,
+      "pct": -9.781561437250208,
+      "unit": "AUD"
+     }
+    },
+    "receivables": {
+     "total": 1379169.557348822,
+     "overdue": 618305.4162596673,
+     "dso": 31.722302753549037
+    },
+    "split": [
+     {
+      "name": "Cost of sales",
+      "value": 505358.63
+     },
+     {
+      "name": "Operating expenses",
+      "value": 456022.67
+     },
+     {
+      "name": "Tax, interest and depreciation",
+      "value": 78572.91999999998
+     },
+     {
+      "name": "Net profit",
+      "value": 136774.3600000001
+     }
+    ]
+   },
+   "image": "slide_01.png"
+  },
+  {
+   "key": "pnl",
+   "title": "Profit and loss",
+   "narration": [
+    "Gross profit rose to $671.4K, a gross margin of 57.1%, down 1.8 points.",
+    "Operating expenses rose 17.2% on the same period last year, and now take 38.8% of revenue."
+   ],
+   "data": {
+    "months": [
+     {
+      "ym": 24317,
+      "label": "Jun 26",
+      "in_period": false,
+      "revenue": 1341850.71,
+      "net_profit": 288110.86
+     },
+     {
+      "ym": 24318,
+      "label": "Jul 26",
+      "in_period": false,
+      "revenue": 1320051.32,
+      "net_profit": 241091.88000000012
+     },
+     {
+      "ym": 24319,
+      "label": "Aug 26",
+      "in_period": false,
+      "revenue": 1349703.62,
+      "net_profit": 231845.21000000014
+     },
+     {
+      "ym": 24320,
+      "label": "Sep 26",
+      "in_period": false,
+      "revenue": 1307269.83,
+      "net_profit": 212291.89000000013
+     },
+     {
+      "ym": 24321,
+      "label": "Oct 26",
+      "in_period": false,
+      "revenue": 1472348.35,
+      "net_profit": 293585.1300000002
+     },
+     {
+      "ym": 24322,
+      "label": "Nov 26",
+      "in_period": true,
+      "revenue": 1176728.58,
+      "net_profit": 136774.3600000001
+     }
+    ],
+    "rows": [
+     [
+      "revenue",
+      {
+       "current": 1176728.58,
+       "previous": 1060462.04,
+       "delta": 116266.54000000004,
+       "pct": 10.96376255014277,
+       "unit": "AUD"
+      }
+     ],
+     [
+      "cost_of_sales",
+      {
+       "current": 505358.63,
+       "previous": 436831.83,
+       "delta": 68526.79999999999,
+       "pct": 15.68722682136052,
+       "unit": "AUD"
+      }
+     ],
+     [
+      "gross_profit",
+      {
+       "current": 671369.9500000001,
+       "previous": 623630.21,
+       "delta": 47739.74000000011,
+       "pct": 7.655135885735894,
+       "unit": "AUD"
+      }
+     ],
+     [
+      "operating_expenses",
+      {
+       "current": 456022.67,
+       "previous": 389244.73000000004,
+       "delta": 66777.93999999994,
+       "pct": 17.1557724108429,
+       "unit": "AUD"
+      }
+     ],
+     [
+      "net_profit",
+      {
+       "current": 136774.3600000001,
+       "previous": 151603.52999999994,
+       "delta": -14829.169999999838,
+       "pct": -9.78154664340589,
+       "unit": "AUD"
+      }
+     ],
+     [
+      "gross_margin",
+      {
+       "current": 57.05393422160274,
+       "previous": 58.80740530797311,
+       "delta": -1.753471086370375,
+       "pct": null,
+       "unit": "pp"
+      }
+     ],
+     [
+      "net_margin",
+      {
+       "current": 11.623271697879566,
+       "previous": 14.29598837880137,
+       "delta": -2.6727166809218037,
+       "pct": null,
+       "unit": "pp"
+      }
+     ]
+    ],
+    "current_label": "Nov 26",
+    "compare_label": "Nov 25"
+   },
+   "image": "slide_02.png"
+  },
+  {
+   "key": "opex",
+   "title": "Operating expenses",
+   "narration": [
+    "Operating expenses rose $66.8K to $456.0K.",
+    "The biggest change was Employee Costs, up $58.2K or 23.4%, mostly wages and salaries at Company A."
+   ],
+   "data": {
+    "metric": {
+     "current": 456022.67,
+     "previous": 389244.73000000004,
+     "delta": 66777.93999999994,
+     "pct": 17.1557724108429,
+     "unit": "AUD"
+    },
+    "drivers": {
+     "metric": "operating_expenses",
+     "metric_name": "Operating Expenses",
+     "by": "group",
+     "group_filter": null,
+     "period": "2026-11",
+     "period_display": "November 2026",
+     "compare_period": "2025-11",
+     "compare_display": "November 2025",
+     "compare_name": "the same period last year",
+     "company": null,
+     "total_current": 456022.67,
+     "total_previous": 389244.73000000004,
+     "total_delta": 66777.93999999994,
+     "total_pct": 17.1557724108429,
+     "items": [
+      {
+       "name": "Employee Costs",
+       "current": 306252.12,
+       "previous": 248083.15000000002,
+       "delta": 58168.96999999997,
+       "pct": 23.4473683521029,
+       "share_of_change": 87.10806293215997,
+       "margin_impact_pp": -2.6318492669809594
+      },
+      {
+       "name": "Technology & Software",
+       "current": 54802.38,
+       "previous": 49842.97,
+       "delta": 4959.409999999996,
+       "pct": 9.950069187289595,
+       "share_of_change": 7.4267190632115945,
+       "margin_impact_pp": 0.04293724885469294
+      },
+      {
+       "name": "Professional Fees",
+       "current": 14653.0,
+       "previous": 11145.42,
+       "delta": 3507.58,
+       "pct": 31.471043711228468,
+       "share_of_change": 5.252602880532108,
+       "margin_impact_pp": -0.19423532791086606
+      },
+      {
+       "name": "Travel",
+       "current": 6519.47,
+       "previous": 9288.4,
+       "delta": -2768.9299999999994,
+       "pct": -29.810624004134183,
+       "share_of_change": -4.146474120046234,
+       "margin_impact_pp": 0.32184891104688385
+      },
+      {
+       "name": "Marketing",
+       "current": 18997.01,
+       "previous": 16518.9,
+       "delta": 2478.109999999997,
+       "pct": 15.001664759760013,
+       "share_of_change": 3.7109710182733986,
+       "margin_impact_pp": -0.05668401698074362
+      },
+      {
+       "name": "Occupancy",
+       "current": 34104.54,
+       "previous": 33107.95,
+       "delta": 996.5900000000038,
+       "pct": 3.0101229463014287,
+       "share_of_change": 1.4923940450993316,
+       "margin_impact_pp": 0.22378032351521443
+      },
+      {
+       "name": "Other Overheads",
+       "current": 20694.15,
+       "previous": 21257.940000000002,
+       "delta": -563.7900000000009,
+       "pct": -2.652138448034009,
+       "share_of_change": -0.8442758192301251,
+       "margin_impact_pp": 0.2459751648635763
+      }
+     ],
+     "items_omitted": 0
+    },
+    "why": {
+     "account": {
+      "name": "Wages and salaries",
+      "current": 270617.36,
+      "previous": 219133.95,
+      "delta": 51483.409999999974,
+      "pct": 23.494036410150034,
+      "share_of_change": 88.50665569632743,
+      "margin_impact_pp": -2.3334254408311743
+     },
+     "company": {
+      "name": "Company A Pty Ltd",
+      "current": 134994.98,
+      "previous": 103112.79999999999,
+      "delta": 31882.180000000022,
+      "pct": 30.91971122886783,
+      "share_of_change": 54.809600376283136,
+      "margin_impact_pp": -1.7486732113871502
+     }
+    },
+    "share_of_revenue": 38.75342859438325
+   },
+   "image": "slide_03.png"
+  },
+  {
+   "key": "cos",
+   "title": "Cost of sales",
+   "narration": [
+    "Cost of sales rose 15.7% to $505.4K, or 42.9% of revenue.",
+    "Contractor Costs moved the most, up $51.3K."
+   ],
+   "data": {
+    "metric": {
+     "current": 505358.63,
+     "previous": 436831.83,
+     "delta": 68526.79999999999,
+     "pct": 15.68722682136052,
+     "unit": "AUD"
+    },
+    "drivers": {
+     "metric": "cost_of_sales",
+     "metric_name": "Cost of Sales",
+     "by": "group",
+     "group_filter": null,
+     "period": "2026-11",
+     "period_display": "November 2026",
+     "compare_period": "2025-11",
+     "compare_display": "November 2025",
+     "compare_name": "the same period last year",
+     "company": null,
+     "total_current": 505358.63,
+     "total_previous": 436831.83,
+     "total_delta": 68526.79999999999,
+     "total_pct": 15.68722682136052,
+     "items": [
+      {
+       "name": "Contractor Costs",
+       "current": 363666.07,
+       "previous": 312384.87,
+       "delta": 51281.20000000001,
+       "pct": 16.41603192881909,
+       "share_of_change": 74.8337876568,
+       "margin_impact_pp": -1.4474080854420868
+      },
+      {
+       "name": "Materials & Delivery",
+       "current": 52150.84,
+       "previous": 42754.79,
+       "delta": 9396.049999999996,
+       "pct": 21.97660191992522,
+       "share_of_change": 13.711496815844308,
+       "margin_impact_pp": -0.4001361423199054
+      },
+      {
+       "name": "Direct Technology Costs",
+       "current": 89541.72,
+       "previous": 81692.17,
+       "delta": 7849.550000000003,
+       "pct": 9.608693219925486,
+       "share_of_change": 11.454715527355726,
+       "margin_impact_pp": 0.09407314139161793
+      }
+     ],
+     "items_omitted": 0
+    },
+    "share_of_revenue": 42.946065778397255
+   },
+   "image": "slide_04.png"
+  },
+  {
+   "key": "receivables",
+   "title": "Money owed to us",
+   "narration": [
+    "Customers owe $1.38M at the end of November 2026, and $618.3K, or 45%, is overdue.",
+    "$123.2K has been waiting for more than 60 days.",
+    "On average customers take 32 days to pay, slower than 31 days in November 2025."
+   ],
+   "data": {
+    "receivables": {
+     "as_of": 24322,
+     "company": null,
+     "total": 1379169.557348822,
+     "overdue": 618305.4162596673,
+     "buckets": [
+      {
+       "name": "Current",
+       "amount": 760864.1410891548,
+       "pct": 55.16828130630755
+      },
+      {
+       "name": "1-30 days",
+       "amount": 367842.17258404876,
+       "pct": 26.671279874474017
+      },
+      {
+       "name": "31-60 days",
+       "amount": 127221.34857148112,
+       "pct": 9.224489323563576
+      },
+      {
+       "name": "61-90 days",
+       "amount": 67187.05040497766,
+       "pct": 4.871558398818732
+      },
+      {
+       "name": "Over 90 days",
+       "amount": 56054.84469915961,
+       "pct": 4.064391096836117
+      }
+     ],
+     "customers": [
+      {
+       "customer": "Brightwater Holdings (C)",
+       "company": "C",
+       "balance": 58423.659310249444,
+       "overdue": 32245.584499014763,
+       "buckets": {
+        "Current": 26178.07481123468,
+        "1-30 days": 25201.41243597702,
+        "31-60 days": 4377.635502801363,
+        "61-90 days": 2666.5365602363786,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Jacaranda Family Trust (A)",
+       "company": "A",
+       "balance": 45962.76666661419,
+       "overdue": 18778.210281723554,
+       "buckets": {
+        "Current": 27184.556384890635,
+        "1-30 days": 11794.936244377106,
+        "31-60 days": 4044.219271033446,
+        "61-90 days": 2939.054766313005,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Clarke Investments (B)",
+       "company": "B",
+       "balance": 31793.512550325482,
+       "overdue": 10060.342199736187,
+       "buckets": {
+        "Current": 21733.170350589295,
+        "1-30 days": 7857.812103793338,
+        "31-60 days": 627.7473489928402,
+        "61-90 days": 1574.78274695001,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Nguyen Holdings (A)",
+       "company": "A",
+       "balance": 30606.95935637517,
+       "overdue": 14777.750222918881,
+       "buckets": {
+        "Current": 15829.209133456288,
+        "1-30 days": 9348.464646747772,
+        "31-60 days": 2721.202105106909,
+        "61-90 days": 2708.083471064198,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Papadopoulos Investments (A)",
+       "company": "A",
+       "balance": 29721.3812371897,
+       "overdue": 16108.58950671739,
+       "buckets": {
+        "Current": 13612.79173047231,
+        "1-30 days": 2688.9721730225497,
+        "31-60 days": 4144.659236195393,
+        "61-90 days": 680.6353701024887,
+        "Over 90 days": 8594.32272739696
+       }
+      },
+      {
+       "customer": "Kowalski Investments (A)",
+       "company": "A",
+       "balance": 29542.785974506376,
+       "overdue": 11859.000997651914,
+       "buckets": {
+        "Current": 17683.784976854462,
+        "1-30 days": 3765.3340539775277,
+        "31-60 days": 4683.256428717385,
+        "61-90 days": 1047.088498226286,
+        "Over 90 days": 2363.322016730714
+       }
+      },
+      {
+       "customer": "Opal Group (C)",
+       "company": "C",
+       "balance": 27909.781972852335,
+       "overdue": 12140.500022094768,
+       "buckets": {
+        "Current": 15769.281950757568,
+        "1-30 days": 4600.395646287043,
+        "31-60 days": 1026.6621617343558,
+        "61-90 days": 1055.700605198438,
+        "Over 90 days": 5457.7416088749305
+       }
+      },
+      {
+       "customer": "Clarke Family Trust (A)",
+       "company": "A",
+       "balance": 26590.124128473864,
+       "overdue": 14463.157094470003,
+       "buckets": {
+        "Current": 12126.967034003861,
+        "1-30 days": 4555.843072803704,
+        "31-60 days": 1496.7890683797848,
+        "61-90 days": 840.2715218562926,
+        "Over 90 days": 7570.253431430222
+       }
+      },
+      {
+       "customer": "Southern Cross Partners (C)",
+       "company": "C",
+       "balance": 22999.96095462354,
+       "overdue": 18664.51364434708,
+       "buckets": {
+        "Current": 4335.4473102764605,
+        "1-30 days": 17798.06445506155,
+        "31-60 days": 410.32567592718044,
+        "61-90 days": 456.12351335835035,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Kaur Holdings (A)",
+       "company": "A",
+       "balance": 21196.8253804596,
+       "overdue": 7203.886102703449,
+       "buckets": {
+        "Current": 13992.93927775615,
+        "1-30 days": 4281.486809453525,
+        "31-60 days": 2124.6130221181243,
+        "61-90 days": 797.786271131799,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Walker Family Trust (A)",
+       "company": "A",
+       "balance": 20559.881932407872,
+       "overdue": 12413.113607968986,
+       "buckets": {
+        "Current": 8146.768324438887,
+        "1-30 days": 7325.652908633197,
+        "31-60 days": 3005.4011642264586,
+        "61-90 days": 2082.0595351093307,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Banksia Unit Trust (A)",
+       "company": "A",
+       "balance": 20446.454499286796,
+       "overdue": 9011.201710789404,
+       "buckets": {
+        "Current": 11435.252788497392,
+        "1-30 days": 4984.936331156107,
+        "31-60 days": 3633.5152417324425,
+        "61-90 days": 392.7501379008545,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Anderson Investments (C)",
+       "company": "C",
+       "balance": 20285.851051107165,
+       "overdue": 16290.511410280955,
+       "buckets": {
+        "Current": 3995.33964082621,
+        "1-30 days": 14986.09007042047,
+        "31-60 days": 935.7269833596929,
+        "61-90 days": 368.69435650079214,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Waratah Holdings (A)",
+       "company": "A",
+       "balance": 19093.761765503023,
+       "overdue": 8459.779563015212,
+       "buckets": {
+        "Current": 10633.98220248781,
+        "1-30 days": 6517.403335133149,
+        "31-60 days": 1650.0010424575494,
+        "61-90 days": 292.37518542451386,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Gupta Family Trust (D)",
+       "company": "D",
+       "balance": 18014.49338123235,
+       "overdue": 7126.6088030422525,
+       "buckets": {
+        "Current": 10887.884578190098,
+        "1-30 days": 4874.855740283402,
+        "31-60 days": 1010.4428745236158,
+        "61-90 days": 1241.3101882352362,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Lee Holdings (B)",
+       "company": "B",
+       "balance": 16182.800890115534,
+       "overdue": 6347.01676311005,
+       "buckets": {
+        "Current": 9835.784127005483,
+        "1-30 days": 5193.676140903658,
+        "31-60 days": 727.4749359071404,
+        "61-90 days": 425.8656862992514,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Eucalypt Family Trust (A)",
+       "company": "A",
+       "balance": 15278.110683359264,
+       "overdue": 7665.429683744778,
+       "buckets": {
+        "Current": 7612.680999614486,
+        "1-30 days": 5106.239050628021,
+        "31-60 days": 2285.876346940139,
+        "61-90 days": 273.3142861766187,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Harbourview Pty Ltd (A)",
+       "company": "A",
+       "balance": 15073.86498095869,
+       "overdue": 4544.979019880988,
+       "buckets": {
+        "Current": 10528.885961077702,
+        "1-30 days": 1559.7692252922727,
+        "31-60 days": 1829.7104540661014,
+        "61-90 days": 1155.4993405226128,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Silver Gull Group (C)",
+       "company": "C",
+       "balance": 14775.711344185665,
+       "overdue": 9564.619427244836,
+       "buckets": {
+        "Current": 5211.09191694083,
+        "1-30 days": 8374.939618609898,
+        "31-60 days": 444.3010179922532,
+        "61-90 days": 745.3787906426843,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Granite Super Fund (A)",
+       "company": "A",
+       "balance": 14651.94219873771,
+       "overdue": 6359.063153148762,
+       "buckets": {
+        "Current": 8292.879045588948,
+        "1-30 days": 4666.031063163941,
+        "31-60 days": 1159.2269312350322,
+        "61-90 days": 533.8051587497872,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Chen Investments (B)",
+       "company": "B",
+       "balance": 14139.166275993886,
+       "overdue": 8461.142486749399,
+       "buckets": {
+        "Current": 5678.023789244488,
+        "1-30 days": 2617.2167744728476,
+        "31-60 days": 1120.0904577569695,
+        "61-90 days": 438.87565160210085,
+        "Over 90 days": 4284.959602917479
+       }
+      },
+      {
+       "customer": "Tran Super Fund (A)",
+       "company": "A",
+       "balance": 13999.259030886444,
+       "overdue": 8426.12594943382,
+       "buckets": {
+        "Current": 5573.133081452624,
+        "1-30 days": 4001.3199890650435,
+        "31-60 days": 1670.7795053958368,
+        "61-90 days": 681.5895199088417,
+        "Over 90 days": 2072.436935064098
+       }
+      },
+      {
+       "customer": "Cobalt Holdings (A)",
+       "company": "A",
+       "balance": 13575.458808730435,
+       "overdue": 6639.819440900157,
+       "buckets": {
+        "Current": 6935.6393678302775,
+        "1-30 days": 4158.438037529725,
+        "31-60 days": 1406.9761561059775,
+        "61-90 days": 1074.4052472644553,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Granite Holdings (E)",
+       "company": "E",
+       "balance": 13055.078902999214,
+       "overdue": 5585.309545564619,
+       "buckets": {
+        "Current": 7469.769357434595,
+        "1-30 days": 3908.300346093414,
+        "31-60 days": 982.4360105908837,
+        "61-90 days": 694.5731888803202,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Wright Investments (C)",
+       "company": "C",
+       "balance": 12665.567562029972,
+       "overdue": 6028.279704818664,
+       "buckets": {
+        "Current": 6637.287857211308,
+        "1-30 days": 5002.689816214337,
+        "31-60 days": 931.4281599295881,
+        "61-90 days": 94.16172867473797,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Lighthouse Super Fund (B)",
+       "company": "B",
+       "balance": 12081.235022425684,
+       "overdue": 4661.603372530573,
+       "buckets": {
+        "Current": 7419.631649895111,
+        "1-30 days": 2006.5868392678478,
+        "31-60 days": 1330.191583293423,
+        "61-90 days": 1324.8249499693022,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Bansal Super Fund (A)",
+       "company": "A",
+       "balance": 11097.61538824611,
+       "overdue": 4494.07227989491,
+       "buckets": {
+        "Current": 6603.543108351199,
+        "1-30 days": 2645.546476692595,
+        "31-60 days": 1248.1560695401206,
+        "61-90 days": 600.3697336621934,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Magpie Unit Trust (B)",
+       "company": "B",
+       "balance": 11042.070505540238,
+       "overdue": 6292.356515911703,
+       "buckets": {
+        "Current": 4749.713989628534,
+        "1-30 days": 2902.832992198808,
+        "31-60 days": 296.3781021323122,
+        "61-90 days": 384.9642992284207,
+        "Over 90 days": 2708.1811223521627
+       }
+      },
+      {
+       "customer": "Redback Super Fund (A)",
+       "company": "A",
+       "balance": 10874.57245790888,
+       "overdue": 4523.087105202183,
+       "buckets": {
+        "Current": 6351.485352706697,
+        "1-30 days": 3156.4044901076054,
+        "31-60 days": 1276.5138860953243,
+        "61-90 days": 90.16872899925359,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Outback Group (A)",
+       "company": "A",
+       "balance": 10721.390576939682,
+       "overdue": 4059.9569972989875,
+       "buckets": {
+        "Current": 6661.433579640695,
+        "1-30 days": 3173.685424968944,
+        "31-60 days": 345.24902093289904,
+        "61-90 days": 541.0225513971442,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "O'Brien Family Trust (B)",
+       "company": "B",
+       "balance": 10530.234040009509,
+       "overdue": 5982.328882280511,
+       "buckets": {
+        "Current": 4547.905157728998,
+        "1-30 days": 2694.8063054291397,
+        "31-60 days": 1432.5168212967192,
+        "61-90 days": 189.426178068765,
+        "Over 90 days": 1665.5795774858877
+       }
+      },
+      {
+       "customer": "Outback Family Trust (A)",
+       "company": "A",
+       "balance": 10414.265882339136,
+       "overdue": 3938.5667074641333,
+       "buckets": {
+        "Current": 6475.699174875002,
+        "1-30 days": 2083.5425827089816,
+        "31-60 days": 1050.3049896724933,
+        "61-90 days": 804.7191350826587,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Jones Super Fund (A)",
+       "company": "A",
+       "balance": 10146.438916422278,
+       "overdue": 4559.410293251619,
+       "buckets": {
+        "Current": 5587.028623170659,
+        "1-30 days": 3294.1318108476494,
+        "31-60 days": 309.36586678893866,
+        "61-90 days": 955.9126156150306,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Hughes Holdings (A)",
+       "company": "A",
+       "balance": 9618.261110706531,
+       "overdue": 5293.239857283812,
+       "buckets": {
+        "Current": 4325.021253422719,
+        "1-30 days": 2089.241792473728,
+        "31-60 days": 980.1673750892263,
+        "61-90 days": 366.8800751191762,
+        "Over 90 days": 1856.950614601682
+       }
+      },
+      {
+       "customer": "Chen Family Trust (C)",
+       "company": "C",
+       "balance": 9405.86934153099,
+       "overdue": 5059.49892044862,
+       "buckets": {
+        "Current": 4346.37042108237,
+        "1-30 days": 3640.805062651975,
+        "31-60 days": 228.48082884482517,
+        "61-90 days": 1190.21302895182,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Waratah Partners (D)",
+       "company": "D",
+       "balance": 9260.173433144242,
+       "overdue": 4002.6942950618413,
+       "buckets": {
+        "Current": 5257.479138082401,
+        "1-30 days": 2818.6593307848716,
+        "31-60 days": 416.8494262656674,
+        "61-90 days": 767.185538011303,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Redback Pty Ltd (B)",
+       "company": "B",
+       "balance": 9043.667617748477,
+       "overdue": 3688.9930500966457,
+       "buckets": {
+        "Current": 5354.674567651831,
+        "1-30 days": 2409.360038090364,
+        "31-60 days": 700.6526438103676,
+        "61-90 days": 578.9803681959133,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Kaur Super Fund (B)",
+       "company": "B",
+       "balance": 8864.276282951494,
+       "overdue": 2842.7956606361467,
+       "buckets": {
+        "Current": 6021.480622315347,
+        "1-30 days": 1508.3192013494286,
+        "31-60 days": 768.04198284399,
+        "61-90 days": 566.4344764427282,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Eucalypt Super Fund (A)",
+       "company": "A",
+       "balance": 8859.760691860101,
+       "overdue": 4554.163339156268,
+       "buckets": {
+        "Current": 4305.597352703833,
+        "1-30 days": 2485.964756998399,
+        "31-60 days": 1408.0905379016058,
+        "61-90 days": 660.1080442562638,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Smith Family Trust (C)",
+       "company": "C",
+       "balance": 8751.048574843031,
+       "overdue": 4264.937365601382,
+       "buckets": {
+        "Current": 4486.111209241649,
+        "1-30 days": 2725.6017506158346,
+        "31-60 days": 1168.4769926091099,
+        "61-90 days": 370.85862237643823,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Ironbark Group (A)",
+       "company": "A",
+       "balance": 8680.813824134351,
+       "overdue": 2658.2352309011503,
+       "buckets": {
+        "Current": 6022.578593233201,
+        "1-30 days": 1946.1424498655224,
+        "31-60 days": 608.5351424814687,
+        "61-90 days": 103.55763855415955,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Jacaranda Pty Ltd (C)",
+       "company": "C",
+       "balance": 8676.334319024096,
+       "overdue": 3068.8097653660825,
+       "buckets": {
+        "Current": 5607.524553658013,
+        "1-30 days": 1536.9878327697388,
+        "31-60 days": 652.7320622417384,
+        "61-90 days": 879.0898703546052,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Harris Investments (B)",
+       "company": "B",
+       "balance": 8246.13183279768,
+       "overdue": 2901.8337823125958,
+       "buckets": {
+        "Current": 5344.298050485085,
+        "1-30 days": 1399.160253379786,
+        "31-60 days": 1376.3171790120164,
+        "61-90 days": 126.35634992079437,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Gupta Holdings (B)",
+       "company": "B",
+       "balance": 7864.28816960907,
+       "overdue": 3098.9068570605896,
+       "buckets": {
+        "Current": 4765.38131254848,
+        "1-30 days": 2502.547400984901,
+        "31-60 days": 575.9358401792106,
+        "61-90 days": 20.423615896478527,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Brown Investments (E)",
+       "company": "E",
+       "balance": 7801.731587214734,
+       "overdue": 2847.282284004721,
+       "buckets": {
+        "Current": 4954.449303210013,
+        "1-30 days": 1777.7940767789369,
+        "31-60 days": 842.0072608876974,
+        "61-90 days": 227.4809463380866,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Brown Family Trust (C)",
+       "company": "C",
+       "balance": 7707.725800531604,
+       "overdue": 2711.402240424609,
+       "buckets": {
+        "Current": 4996.3235601069955,
+        "1-30 days": 1378.1531909649216,
+        "31-60 days": 1076.658222887023,
+        "61-90 days": 256.59082657266407,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Wilson Family Trust (B)",
+       "company": "B",
+       "balance": 7471.756821533733,
+       "overdue": 3146.301685376661,
+       "buckets": {
+        "Current": 4325.455136157072,
+        "1-30 days": 1707.7240738079834,
+        "31-60 days": 723.4201879071877,
+        "61-90 days": 715.1574236614905,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Pinnacle Family Trust (A)",
+       "company": "A",
+       "balance": 7350.530539724698,
+       "overdue": 3983.2542650600394,
+       "buckets": {
+        "Current": 3367.276274664659,
+        "1-30 days": 1135.2253829994079,
+        "31-60 days": 641.3649681155965,
+        "61-90 days": 23.021858039927206,
+        "Over 90 days": 2183.6420559051076
+       }
+      },
+      {
+       "customer": "Thomas Holdings (B)",
+       "company": "B",
+       "balance": 7291.847706392236,
+       "overdue": 2737.646020716702,
+       "buckets": {
+        "Current": 4554.2016856755345,
+        "1-30 days": 1843.9712375679885,
+        "31-60 days": 794.1333351250203,
+        "61-90 days": 99.54144802369342,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Lee Investments (B)",
+       "company": "B",
+       "balance": 7246.511381614416,
+       "overdue": 3831.096596520263,
+       "buckets": {
+        "Current": 3415.4147850941526,
+        "1-30 days": 2697.5512342689185,
+        "31-60 days": 814.7088972216935,
+        "61-90 days": 318.8364650296513,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Jones Holdings (B)",
+       "company": "B",
+       "balance": 7219.57516204737,
+       "overdue": 4116.973162954442,
+       "buckets": {
+        "Current": 3102.6019990929285,
+        "1-30 days": 2309.8153122190083,
+        "31-60 days": 551.4832666481495,
+        "61-90 days": 59.74588114114385,
+        "Over 90 days": 1195.92870294614
+       }
+      },
+      {
+       "customer": "Papadopoulos Holdings (C)",
+       "company": "C",
+       "balance": 7058.545199900445,
+       "overdue": 2244.638185705984,
+       "buckets": {
+        "Current": 4813.907014194461,
+        "1-30 days": 1003.4901255147812,
+        "31-60 days": 535.9012485257257,
+        "61-90 days": 705.2468116654777,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Murphy Family Trust (A)",
+       "company": "A",
+       "balance": 6840.26170635551,
+       "overdue": 2967.7046860852192,
+       "buckets": {
+        "Current": 3872.5570202702906,
+        "1-30 days": 1614.7878299974966,
+        "31-60 days": 887.4605677662786,
+        "61-90 days": 465.45628832144433,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Eastside Holdings (B)",
+       "company": "B",
+       "balance": 6757.482736360207,
+       "overdue": 3367.8120492901794,
+       "buckets": {
+        "Current": 3389.6706870700277,
+        "1-30 days": 1919.2896065935438,
+        "31-60 days": 1236.1317862320516,
+        "61-90 days": 212.39065646458442,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Ryan Investments (B)",
+       "company": "B",
+       "balance": 6741.24260608454,
+       "overdue": 2623.5199708403798,
+       "buckets": {
+        "Current": 4117.72263524416,
+        "1-30 days": 1971.8823522007676,
+        "31-60 days": 245.16083229461165,
+        "61-90 days": 406.4767863450004,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Southern Cross Group (A)",
+       "company": "A",
+       "balance": 6676.3164189752715,
+       "overdue": 3400.7747166630024,
+       "buckets": {
+        "Current": 3275.541702312269,
+        "1-30 days": 1961.209802210591,
+        "31-60 days": 987.2652391942902,
+        "61-90 days": 265.81213413551103,
+        "Over 90 days": 186.48754112261
+       }
+      },
+      {
+       "customer": "Wattle Creek Holdings (B)",
+       "company": "B",
+       "balance": 6549.843692178808,
+       "overdue": 3750.779042086753,
+       "buckets": {
+        "Current": 2799.0646500920548,
+        "1-30 days": 1895.1772252650132,
+        "31-60 days": 733.3538766405879,
+        "61-90 days": 471.95279139580214,
+        "Over 90 days": 650.2951487853495
+       }
+      },
+      {
+       "customer": "Arrow Heights Family Trust (D)",
+       "company": "D",
+       "balance": 6502.510267400599,
+       "overdue": 2073.369025178403,
+       "buckets": {
+        "Current": 4429.1412422221965,
+        "1-30 days": 1308.8153307707803,
+        "31-60 days": 731.5140230559513,
+        "61-90 days": 33.03967135167168,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Magpie Family Trust (E)",
+       "company": "E",
+       "balance": 6348.4771627657465,
+       "overdue": 2789.5772089339453,
+       "buckets": {
+        "Current": 3558.899953831801,
+        "1-30 days": 1289.7752599587234,
+        "31-60 days": 990.8134971191197,
+        "61-90 days": 508.98845185610185,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Walker Holdings (B)",
+       "company": "B",
+       "balance": 6333.375454736769,
+       "overdue": 2921.2379354577038,
+       "buckets": {
+        "Current": 3412.137519279065,
+        "1-30 days": 1526.88935942571,
+        "31-60 days": 600.7664031229109,
+        "61-90 days": 174.57090252563174,
+        "Over 90 days": 619.0112703834515
+       }
+      },
+      {
+       "customer": "Banksia Holdings (E)",
+       "company": "E",
+       "balance": 6245.013202320998,
+       "overdue": 1403.8381104858672,
+       "buckets": {
+        "Current": 4841.175091835131,
+        "1-30 days": 923.8235564333569,
+        "31-60 days": 190.15294377332705,
+        "61-90 days": 289.86161027918337,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Kangaroo Logistics Group (E)",
+       "company": "E",
+       "balance": 6091.790357196316,
+       "overdue": 2894.3723697463356,
+       "buckets": {
+        "Current": 3197.4179874499805,
+        "1-30 days": 2449.2816056527467,
+        "31-60 days": 305.476905759561,
+        "61-90 days": 139.6138583340277,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Russo Investments (A)",
+       "company": "A",
+       "balance": 6060.747190436568,
+       "overdue": 2028.3320650370265,
+       "buckets": {
+        "Current": 4032.415125399542,
+        "1-30 days": 991.0220446014366,
+        "31-60 days": 447.5526487925187,
+        "61-90 days": 589.7573716430712,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Kangaroo Logistics Family Trust (A)",
+       "company": "A",
+       "balance": 5919.047573443237,
+       "overdue": 1658.895130167627,
+       "buckets": {
+        "Current": 4260.15244327561,
+        "1-30 days": 950.7297472288055,
+        "31-60 days": 179.06201378343852,
+        "61-90 days": 529.1033691553828,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Wattle Creek Partners (B)",
+       "company": "B",
+       "balance": 5871.152391002715,
+       "overdue": 2048.0632813730053,
+       "buckets": {
+        "Current": 3823.08910962971,
+        "1-30 days": 1509.8468941561746,
+        "31-60 days": 240.68770283074826,
+        "61-90 days": 297.52868438608243,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Campbell Super Fund (C)",
+       "company": "C",
+       "balance": 5831.436910522689,
+       "overdue": 1633.6169658258414,
+       "buckets": {
+        "Current": 4197.819944696847,
+        "1-30 days": 1050.1887383960125,
+        "31-60 days": 269.2269929325667,
+        "61-90 days": 314.20123449726213,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Opal Partners (A)",
+       "company": "A",
+       "balance": 5820.275872799712,
+       "overdue": 2628.6071977735887,
+       "buckets": {
+        "Current": 3191.668675026123,
+        "1-30 days": 2297.6689366323985,
+        "31-60 days": 275.58924527336626,
+        "61-90 days": 55.34901586782373,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Anderson Super Fund (A)",
+       "company": "A",
+       "balance": 5679.336585721806,
+       "overdue": 2225.4324162534795,
+       "buckets": {
+        "Current": 3453.9041694683265,
+        "1-30 days": 1200.0456802050574,
+        "31-60 days": 604.8108055542916,
+        "61-90 days": 420.5759304941306,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Shaw Holdings (A)",
+       "company": "A",
+       "balance": 5620.038193560183,
+       "overdue": 2401.717752533884,
+       "buckets": {
+        "Current": 3218.320441026299,
+        "1-30 days": 1378.5902940427752,
+        "31-60 days": 745.0484453622655,
+        "61-90 days": 278.0790131288432,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Bondi Super Fund (A)",
+       "company": "A",
+       "balance": 5608.0807913373665,
+       "overdue": 3073.46143666787,
+       "buckets": {
+        "Current": 2534.6193546694963,
+        "1-30 days": 1101.0765557236127,
+        "31-60 days": 472.5180847180538,
+        "61-90 days": 40.11558000363805,
+        "Over 90 days": 1459.7512162225657
+       }
+      },
+      {
+       "customer": "Yarra Unit Trust (E)",
+       "company": "E",
+       "balance": 5435.111599275467,
+       "overdue": 2385.0791492510443,
+       "buckets": {
+        "Current": 3050.0324500244224,
+        "1-30 days": 1612.3491051711976,
+        "31-60 days": 368.9678784304619,
+        "61-90 days": 403.7621656493845,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Morris Investments (B)",
+       "company": "B",
+       "balance": 5353.351115430638,
+       "overdue": 1604.2289711290496,
+       "buckets": {
+        "Current": 3749.1221443015884,
+        "1-30 days": 479.08295676204705,
+        "31-60 days": 755.6133098999373,
+        "61-90 days": 369.53270446706523,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Opal Super Fund (C)",
+       "company": "C",
+       "balance": 5237.063688994816,
+       "overdue": 2298.2814938191327,
+       "buckets": {
+        "Current": 2938.7821951756837,
+        "1-30 days": 1419.2461830267694,
+        "31-60 days": 487.7063551682287,
+        "61-90 days": 391.32895562413455,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Bansal Family Trust (A)",
+       "company": "A",
+       "balance": 5161.7053858622185,
+       "overdue": 2227.2609871835125,
+       "buckets": {
+        "Current": 2934.444398678706,
+        "1-30 days": 1040.6186947902709,
+        "31-60 days": 897.9525722650695,
+        "61-90 days": 288.6897201281721,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Coastal Holdings (C)",
+       "company": "C",
+       "balance": 5092.345815179002,
+       "overdue": 1802.8352898210073,
+       "buckets": {
+        "Current": 3289.5105253579945,
+        "1-30 days": 972.776757458367,
+        "31-60 days": 435.40720786218907,
+        "61-90 days": 394.65132450045087,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Rossi Family Trust (B)",
+       "company": "B",
+       "balance": 5078.639710067939,
+       "overdue": 1857.8791903012911,
+       "buckets": {
+        "Current": 3220.7605197666476,
+        "1-30 days": 1463.8186954027776,
+        "31-60 days": 124.59548103037476,
+        "61-90 days": 269.4650138681392,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Mulga Group (B)",
+       "company": "B",
+       "balance": 5050.622759578234,
+       "overdue": 1197.797840877261,
+       "buckets": {
+        "Current": 3852.824918700973,
+        "1-30 days": 742.9411497456049,
+        "31-60 days": 166.56936410978435,
+        "61-90 days": 288.2873270218717,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Eucalypt Holdings (E)",
+       "company": "E",
+       "balance": 4973.109605213266,
+       "overdue": 2298.3836891725405,
+       "buckets": {
+        "Current": 2674.7259160407257,
+        "1-30 days": 875.7570809031544,
+        "31-60 days": 208.82993303802607,
+        "61-90 days": 228.91675562216346,
+        "Over 90 days": 984.8799196091967
+       }
+      },
+      {
+       "customer": "Bansal Investments (A)",
+       "company": "A",
+       "balance": 4935.106399276588,
+       "overdue": 1254.2497789720474,
+       "buckets": {
+        "Current": 3680.8566203045402,
+        "1-30 days": 593.6433440160295,
+        "31-60 days": 547.4127603934553,
+        "61-90 days": 113.19367456256225,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Cobalt Group (A)",
+       "company": "A",
+       "balance": 4929.6514198700415,
+       "overdue": 2765.7227723581873,
+       "buckets": {
+        "Current": 2163.9286475118543,
+        "1-30 days": 1535.8328048794067,
+        "31-60 days": 765.9613929124228,
+        "61-90 days": 463.92857456635784,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Riverina Super Fund (B)",
+       "company": "B",
+       "balance": 4846.462993514941,
+       "overdue": 2042.0381674658865,
+       "buckets": {
+        "Current": 2804.424826049055,
+        "1-30 days": 1487.7364738481087,
+        "31-60 days": 368.8044364465415,
+        "61-90 days": 185.49725717123601,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Outback Pty Ltd (C)",
+       "company": "C",
+       "balance": 4814.888231681494,
+       "overdue": 1013.690176911773,
+       "buckets": {
+        "Current": 3801.1980547697212,
+        "1-30 days": 517.7351362804914,
+        "31-60 days": 294.38184638076086,
+        "61-90 days": 201.5731942505208,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Banksia Group (A)",
+       "company": "A",
+       "balance": 4748.842210551239,
+       "overdue": 2254.3190860954433,
+       "buckets": {
+        "Current": 2494.523124455796,
+        "1-30 days": 1771.9213173465803,
+        "31-60 days": 169.28682277554273,
+        "61-90 days": 313.11094597332044,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Harbourview Holdings (C)",
+       "company": "C",
+       "balance": 4725.565544882191,
+       "overdue": 1767.4436280116838,
+       "buckets": {
+        "Current": 2958.121916870507,
+        "1-30 days": 835.0956070829058,
+        "31-60 days": 536.0641712284051,
+        "61-90 days": 396.28384970037297,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Brown Holdings (C)",
+       "company": "C",
+       "balance": 4680.984992511188,
+       "overdue": 1871.2846119257565,
+       "buckets": {
+        "Current": 2809.700380585431,
+        "1-30 days": 934.9796215840174,
+        "31-60 days": 676.7451638138396,
+        "61-90 days": 259.55982652789913,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Shaw Family Trust (C)",
+       "company": "C",
+       "balance": 4649.717344791458,
+       "overdue": 2318.7323173792356,
+       "buckets": {
+        "Current": 2330.9850274122227,
+        "1-30 days": 1028.7992426298456,
+        "31-60 days": 388.3568379486143,
+        "61-90 days": 271.06156544073576,
+        "Over 90 days": 630.51467136004
+       }
+      },
+      {
+       "customer": "Tran Investments (C)",
+       "company": "C",
+       "balance": 4640.458904645654,
+       "overdue": 1257.8192483293305,
+       "buckets": {
+        "Current": 3382.6396563163235,
+        "1-30 days": 582.9940230796165,
+        "31-60 days": 456.6647824655556,
+        "61-90 days": 218.16044278415873,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "O'Brien Holdings (B)",
+       "company": "B",
+       "balance": 4547.331047062959,
+       "overdue": 1684.8478620541582,
+       "buckets": {
+        "Current": 2862.4831850088012,
+        "1-30 days": 984.4217738316894,
+        "31-60 days": 661.0512581385925,
+        "61-90 days": 39.37483008387638,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Yarra Partners (A)",
+       "company": "A",
+       "balance": 4475.689137690245,
+       "overdue": 1365.6874744396914,
+       "buckets": {
+        "Current": 3110.0016632505535,
+        "1-30 days": 461.3048243627285,
+        "31-60 days": 474.01061781936437,
+        "61-90 days": 430.37203225759845,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Bondi Group (D)",
+       "company": "D",
+       "balance": 4452.008726041462,
+       "overdue": 1684.0517664727108,
+       "buckets": {
+        "Current": 2767.9569595687512,
+        "1-30 days": 1170.865181181991,
+        "31-60 days": 498.3676442620263,
+        "61-90 days": 14.818941028693457,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Evans Super Fund (C)",
+       "company": "C",
+       "balance": 4433.986665173606,
+       "overdue": 2165.9320710259417,
+       "buckets": {
+        "Current": 2268.054594147664,
+        "1-30 days": 1303.451846191881,
+        "31-60 days": 513.2161376017793,
+        "61-90 days": 349.2640872322815,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Wright Super Fund (C)",
+       "company": "C",
+       "balance": 4430.960223172935,
+       "overdue": 2228.4355673839264,
+       "buckets": {
+        "Current": 2202.5246557890086,
+        "1-30 days": 999.979409304543,
+        "31-60 days": 96.76445207744837,
+        "61-90 days": 11.334305326342584,
+        "Over 90 days": 1120.357400675592
+       }
+      },
+      {
+       "customer": "Martin Investments (A)",
+       "company": "A",
+       "balance": 4407.889061938518,
+       "overdue": 1792.0757281064102,
+       "buckets": {
+        "Current": 2615.813333832108,
+        "1-30 days": 1341.7486877763283,
+        "31-60 days": 396.91849337932916,
+        "61-90 days": 53.40854695075262,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Gupta Investments (B)",
+       "company": "B",
+       "balance": 4360.80564299774,
+       "overdue": 1355.6148594016413,
+       "buckets": {
+        "Current": 3005.1907835960983,
+        "1-30 days": 724.9691994326687,
+        "31-60 days": 232.80814458967748,
+        "61-90 days": 397.83751537929476,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Summit Super Fund (A)",
+       "company": "A",
+       "balance": 4279.934774575005,
+       "overdue": 2152.2251773814996,
+       "buckets": {
+        "Current": 2127.709597193505,
+        "1-30 days": 1724.7852328963243,
+        "31-60 days": 401.97584988679887,
+        "61-90 days": 25.464094598376427,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Murphy Super Fund (B)",
+       "company": "B",
+       "balance": 4214.674515661324,
+       "overdue": 1700.0262971590755,
+       "buckets": {
+        "Current": 2514.6482185022487,
+        "1-30 days": 740.8587776901016,
+        "31-60 days": 418.6865288618446,
+        "61-90 days": 540.4809906071295,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Banksia Family Trust (A)",
+       "company": "A",
+       "balance": 4206.295577306274,
+       "overdue": 2514.9224256457333,
+       "buckets": {
+        "Current": 1691.3731516605408,
+        "1-30 days": 537.5949632044076,
+        "31-60 days": 105.36165955606252,
+        "61-90 days": 283.00817490596694,
+        "Over 90 days": 1588.9576279792964
+       }
+      },
+      {
+       "customer": "Taylor Investments (C)",
+       "company": "C",
+       "balance": 4193.538739305639,
+       "overdue": 2637.7895909109757,
+       "buckets": {
+        "Current": 1555.7491483946633,
+        "1-30 days": 1060.4511086921234,
+        "31-60 days": 452.8428612262562,
+        "61-90 days": 94.57096959452704,
+        "Over 90 days": 1029.9246513980693
+       }
+      },
+      {
+       "customer": "Kowalski Holdings (B)",
+       "company": "B",
+       "balance": 4184.874549248377,
+       "overdue": 2178.3489565218692,
+       "buckets": {
+        "Current": 2006.5255927265075,
+        "1-30 days": 1548.9342356838613,
+        "31-60 days": 309.3362259903431,
+        "61-90 days": 320.07849484766484,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Brightwater Unit Trust (C)",
+       "company": "C",
+       "balance": 4183.079732701797,
+       "overdue": 1639.979975244335,
+       "buckets": {
+        "Current": 2543.099757457462,
+        "1-30 days": 458.04997322585433,
+        "31-60 days": 771.0824623648323,
+        "61-90 days": 410.8475396536487,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Clarke Holdings (B)",
+       "company": "B",
+       "balance": 4180.400813689185,
+       "overdue": 1967.7900903714017,
+       "buckets": {
+        "Current": 2212.6107233177836,
+        "1-30 days": 1287.9636575190334,
+        "31-60 days": 573.3059894732315,
+        "61-90 days": 106.52044337913674,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Russo Super Fund (A)",
+       "company": "A",
+       "balance": 4180.386077440143,
+       "overdue": 1742.7259446230541,
+       "buckets": {
+        "Current": 2437.6601328170887,
+        "1-30 days": 731.7987594377842,
+        "31-60 days": 745.0202809884246,
+        "61-90 days": 265.90690419684535,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Yarra Group (A)",
+       "company": "A",
+       "balance": 4122.655613946585,
+       "overdue": 2266.654836242671,
+       "buckets": {
+        "Current": 1856.0007777039136,
+        "1-30 days": 1590.76954875457,
+        "31-60 days": 366.2424685848531,
+        "61-90 days": 309.64281890324787,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Southern Cross Super Fund (C)",
+       "company": "C",
+       "balance": 4060.5707288514604,
+       "overdue": 1948.8937947154927,
+       "buckets": {
+        "Current": 2111.6769341359677,
+        "1-30 days": 1538.5292369075955,
+        "31-60 days": 383.42724492681174,
+        "61-90 days": 26.93731288108556,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Yarra Pty Ltd (C)",
+       "company": "C",
+       "balance": 4049.9848168271283,
+       "overdue": 1019.8470586658327,
+       "buckets": {
+        "Current": 3030.1377581612956,
+        "1-30 days": 550.6625629588518,
+        "31-60 days": 97.34214297184236,
+        "61-90 days": 371.8423527351385,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Patel Investments (B)",
+       "company": "B",
+       "balance": 4001.0754816988406,
+       "overdue": 1128.1452031374129,
+       "buckets": {
+        "Current": 2872.9302785614277,
+        "1-30 days": 737.4288253616802,
+        "31-60 days": 147.96173127812034,
+        "61-90 days": 242.75464649761236,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Lighthouse Partners (B)",
+       "company": "B",
+       "balance": 3995.480557139793,
+       "overdue": 1940.4210613554765,
+       "buckets": {
+        "Current": 2055.0594957843164,
+        "1-30 days": 1253.506579609932,
+        "31-60 days": 405.453287820369,
+        "61-90 days": 281.4611939251756,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Magpie Group (B)",
+       "company": "B",
+       "balance": 3929.558640423732,
+       "overdue": 1621.2686622992142,
+       "buckets": {
+        "Current": 2308.289978124518,
+        "1-30 days": 913.6361827702195,
+        "31-60 days": 605.1655968760002,
+        "61-90 days": 102.46688265299449,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Opal Holdings (A)",
+       "company": "A",
+       "balance": 3899.5954911257472,
+       "overdue": 1926.6939199899716,
+       "buckets": {
+        "Current": 1972.9015711357756,
+        "1-30 days": 1362.7019825588327,
+        "31-60 days": 93.94485644546002,
+        "61-90 days": 75.95397410358908,
+        "Over 90 days": 394.09310688208996
+       }
+      },
+      {
+       "customer": "Outback Super Fund (B)",
+       "company": "B",
+       "balance": 3898.4397398834667,
+       "overdue": 1360.1121728781186,
+       "buckets": {
+        "Current": 2538.327567005348,
+        "1-30 days": 679.8347066183934,
+        "31-60 days": 345.95792327716316,
+        "61-90 days": 334.319542982562,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Pinnacle Partners (C)",
+       "company": "C",
+       "balance": 3898.3653183270435,
+       "overdue": 1617.8248423463292,
+       "buckets": {
+        "Current": 2280.5404759807143,
+        "1-30 days": 1289.8901630299986,
+        "31-60 days": 260.87167600100037,
+        "61-90 days": 67.06300331533026,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Eastside Unit Trust (E)",
+       "company": "E",
+       "balance": 3871.3509498084377,
+       "overdue": 1785.0858260207133,
+       "buckets": {
+        "Current": 2086.2651237877244,
+        "1-30 days": 955.4771375491447,
+        "31-60 days": 675.3447719240469,
+        "61-90 days": 154.26391654752194,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Granite Unit Trust (A)",
+       "company": "A",
+       "balance": 3852.9427296907015,
+       "overdue": 1820.4915994759056,
+       "buckets": {
+        "Current": 2032.451130214796,
+        "1-30 days": 1064.6180090411158,
+        "31-60 days": 465.008019762817,
+        "61-90 days": 290.8655706719726,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Saltbush Unit Trust (E)",
+       "company": "E",
+       "balance": 3827.7980492652023,
+       "overdue": 1376.5294020799606,
+       "buckets": {
+        "Current": 2451.2686471852417,
+        "1-30 days": 390.8024742152436,
+        "31-60 days": 640.5076166119367,
+        "61-90 days": 345.2193112527805,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Kelly Super Fund (E)",
+       "company": "E",
+       "balance": 3797.982507369845,
+       "overdue": 1321.651153872066,
+       "buckets": {
+        "Current": 2476.3313534977788,
+        "1-30 days": 996.368937341835,
+        "31-60 days": 259.6680442374468,
+        "61-90 days": 65.61417229278433,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Hughes Super Fund (C)",
+       "company": "C",
+       "balance": 3723.7720730056694,
+       "overdue": 1540.9519517453946,
+       "buckets": {
+        "Current": 2182.820121260275,
+        "1-30 days": 1000.1192558582703,
+        "31-60 days": 413.85391297888384,
+        "61-90 days": 126.97878290824035,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Hughes Family Trust (B)",
+       "company": "B",
+       "balance": 3704.8239138896606,
+       "overdue": 937.6668551080061,
+       "buckets": {
+        "Current": 2767.1570587816545,
+        "1-30 days": 789.7421420759987,
+        "31-60 days": 95.0983821044937,
+        "61-90 days": 52.82633092751354,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Summit Family Trust (B)",
+       "company": "B",
+       "balance": 3633.2990122399233,
+       "overdue": 1299.0306422771928,
+       "buckets": {
+        "Current": 2334.2683699627305,
+        "1-30 days": 445.3868500943151,
+        "31-60 days": 632.786705837965,
+        "61-90 days": 220.85708634491266,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Ironbark Unit Trust (A)",
+       "company": "A",
+       "balance": 3613.5849332403723,
+       "overdue": 1017.6827532547768,
+       "buckets": {
+        "Current": 2595.9021799855955,
+        "1-30 days": 682.5562293869738,
+        "31-60 days": 171.1957185464859,
+        "61-90 days": 163.93080532131717,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Saltbush Pty Ltd (A)",
+       "company": "A",
+       "balance": 3611.4780126320243,
+       "overdue": 1720.5033724613347,
+       "buckets": {
+        "Current": 1890.9746401706896,
+        "1-30 days": 1066.9719126235107,
+        "31-60 days": 470.2805424171761,
+        "61-90 days": 183.25091742064805,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Wilson Investments (C)",
+       "company": "C",
+       "balance": 3575.869389816946,
+       "overdue": 1560.3627936420824,
+       "buckets": {
+        "Current": 2015.5065961748635,
+        "1-30 days": 1060.0687793953573,
+        "31-60 days": 342.7139632600218,
+        "61-90 days": 157.5800509867035,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Ironbark Holdings (B)",
+       "company": "B",
+       "balance": 3565.9541377937608,
+       "overdue": 1052.9326870513592,
+       "buckets": {
+        "Current": 2513.0214507424016,
+        "1-30 days": 391.38685139129376,
+        "31-60 days": 324.802936019969,
+        "61-90 days": 336.74289964009637,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Arrow Heights Pty Ltd (E)",
+       "company": "E",
+       "balance": 3564.7601130061544,
+       "overdue": 1440.9341945181827,
+       "buckets": {
+        "Current": 2123.8259184879716,
+        "1-30 days": 898.7457097639234,
+        "31-60 days": 387.5080766658783,
+        "61-90 days": 154.68040808838117,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Coastal Group (A)",
+       "company": "A",
+       "balance": 3542.76303451823,
+       "overdue": 1243.571105816795,
+       "buckets": {
+        "Current": 2299.1919287014352,
+        "1-30 days": 441.40852019577306,
+        "31-60 days": 599.7712854535654,
+        "61-90 days": 202.39130016745628,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Saltbush Holdings (C)",
+       "company": "C",
+       "balance": 3540.010327819412,
+       "overdue": 1959.4704382424204,
+       "buckets": {
+        "Current": 1580.5398895769915,
+        "1-30 days": 1139.8453044822068,
+        "31-60 days": 530.8883541952212,
+        "61-90 days": 288.7367795649925,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Mitchell Super Fund (B)",
+       "company": "B",
+       "balance": 3524.9895647521594,
+       "overdue": 921.2879373382802,
+       "buckets": {
+        "Current": 2603.701627413879,
+        "1-30 days": 354.2609759456018,
+        "31-60 days": 179.60694497632832,
+        "61-90 days": 387.42001641634994,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Tran Holdings (D)",
+       "company": "D",
+       "balance": 3518.085393552036,
+       "overdue": 2103.220733962506,
+       "buckets": {
+        "Current": 1414.8646595895298,
+        "1-30 days": 498.7756991741271,
+        "31-60 days": 396.15800983526003,
+        "61-90 days": 51.44985325485467,
+        "Over 90 days": 1156.8371716982642
+       }
+      },
+      {
+       "customer": "Tran Family Trust (C)",
+       "company": "C",
+       "balance": 3501.4280837358147,
+       "overdue": 1319.034552951663,
+       "buckets": {
+        "Current": 2182.3935307841516,
+        "1-30 days": 608.8278049932185,
+        "31-60 days": 476.0221703909643,
+        "61-90 days": 234.18457756748032,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Morris Family Trust (A)",
+       "company": "A",
+       "balance": 3477.9081471267227,
+       "overdue": 1705.8916804523174,
+       "buckets": {
+        "Current": 1772.0164666744054,
+        "1-30 days": 981.1369138457306,
+        "31-60 days": 409.10617872649806,
+        "61-90 days": 315.6485878800885,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Banksia Partners (B)",
+       "company": "B",
+       "balance": 3454.645496468153,
+       "overdue": 1450.3719422463098,
+       "buckets": {
+        "Current": 2004.2735542218431,
+        "1-30 days": 752.8102300033906,
+        "31-60 days": 581.3613186663114,
+        "61-90 days": 116.20039357660781,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Brightwater Pty Ltd (B)",
+       "company": "B",
+       "balance": 3439.131556394984,
+       "overdue": 1757.795376868273,
+       "buckets": {
+        "Current": 1681.3361795267108,
+        "1-30 days": 1080.5472032578605,
+        "31-60 days": 457.8138168292522,
+        "61-90 days": 219.4343567811605,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Wilson Super Fund (C)",
+       "company": "C",
+       "balance": 3430.1615797926934,
+       "overdue": 1198.455342253485,
+       "buckets": {
+        "Current": 2231.7062375392084,
+        "1-30 days": 981.2759884902596,
+        "31-60 days": 181.23547823108734,
+        "61-90 days": 35.943875532138165,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Evans Investments (A)",
+       "company": "A",
+       "balance": 3414.4406442843842,
+       "overdue": 882.542129907441,
+       "buckets": {
+        "Current": 2531.8985143769432,
+        "1-30 days": 591.2387197719046,
+        "31-60 days": 131.28345296844094,
+        "61-90 days": 160.01995716709527,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Walker Super Fund (B)",
+       "company": "B",
+       "balance": 3382.6116351112732,
+       "overdue": 1173.2650932826646,
+       "buckets": {
+        "Current": 2209.3465418286087,
+        "1-30 days": 550.6323259055156,
+        "31-60 days": 494.50377961611895,
+        "61-90 days": 128.12898776103,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Williams Holdings (C)",
+       "company": "C",
+       "balance": 3304.4070447015015,
+       "overdue": 1309.2101479984185,
+       "buckets": {
+        "Current": 1995.196896703083,
+        "1-30 days": 994.8059960088116,
+        "31-60 days": 202.0828593754448,
+        "61-90 days": 112.32129261416222,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Mitchell Holdings (A)",
+       "company": "A",
+       "balance": 3286.230198672446,
+       "overdue": 1406.8641910961787,
+       "buckets": {
+        "Current": 1879.3660075762673,
+        "1-30 days": 783.8082896368256,
+        "31-60 days": 270.77368001806065,
+        "61-90 days": 352.2822214412922,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Martin Super Fund (E)",
+       "company": "E",
+       "balance": 3284.2420370612112,
+       "overdue": 1481.2855144414273,
+       "buckets": {
+        "Current": 1802.956522619784,
+        "1-30 days": 840.7530032384788,
+        "31-60 days": 424.83139822246915,
+        "61-90 days": 215.70111298047937,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Ryan Super Fund (A)",
+       "company": "A",
+       "balance": 3227.467519576492,
+       "overdue": 1161.629776243084,
+       "buckets": {
+        "Current": 2065.837743333408,
+        "1-30 days": 359.32130596567936,
+        "31-60 days": 502.9080549141772,
+        "61-90 days": 299.40041536322747,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Sharma Investments (D)",
+       "company": "D",
+       "balance": 3204.660433535007,
+       "overdue": 1254.5131477573868,
+       "buckets": {
+        "Current": 1950.1472857776203,
+        "1-30 days": 422.02724710481294,
+        "31-60 days": 497.8474209772885,
+        "61-90 days": 334.63847967528557,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Hughes Investments (C)",
+       "company": "C",
+       "balance": 3194.327097473883,
+       "overdue": 1334.8080747188797,
+       "buckets": {
+        "Current": 1859.5190227550033,
+        "1-30 days": 453.94049110480034,
+        "31-60 days": 570.9253940347273,
+        "61-90 days": 142.00968459815022,
+        "Over 90 days": 167.93250498120176
+       }
+      },
+      {
+       "customer": "Cooper Family Trust (A)",
+       "company": "A",
+       "balance": 3171.280056963072,
+       "overdue": 1203.6702601407405,
+       "buckets": {
+        "Current": 1967.6097968223316,
+        "1-30 days": 768.4583266419763,
+        "31-60 days": 178.15743051595018,
+        "61-90 days": 257.05450298281386,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Williams Family Trust (C)",
+       "company": "C",
+       "balance": 3138.8244772210983,
+       "overdue": 1262.8498758374792,
+       "buckets": {
+        "Current": 1875.974601383619,
+        "1-30 days": 658.4402841121866,
+        "31-60 days": 597.2109214881111,
+        "61-90 days": 7.198670237181243,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Waratah Super Fund (C)",
+       "company": "C",
+       "balance": 3137.691407557635,
+       "overdue": 1549.0828468257007,
+       "buckets": {
+        "Current": 1588.6085607319344,
+        "1-30 days": 601.9347261166688,
+        "31-60 days": 701.9818012899361,
+        "61-90 days": 245.1663194190958,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Chen Holdings (A)",
+       "company": "A",
+       "balance": 3135.941634443961,
+       "overdue": 1193.9173979231489,
+       "buckets": {
+        "Current": 1942.024236520812,
+        "1-30 days": 791.493669901101,
+        "31-60 days": 344.13725652709604,
+        "61-90 days": 58.28647149495199,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Taylor Super Fund (D)",
+       "company": "D",
+       "balance": 3098.798454933602,
+       "overdue": 1514.3554241655802,
+       "buckets": {
+        "Current": 1584.4430307680218,
+        "1-30 days": 756.6578191801093,
+        "31-60 days": 218.24558958033845,
+        "61-90 days": 198.27459521804005,
+        "Over 90 days": 341.1774201870922
+       }
+      },
+      {
+       "customer": "Silver Gull Partners (C)",
+       "company": "C",
+       "balance": 3068.184098894428,
+       "overdue": 1392.6432045028225,
+       "buckets": {
+        "Current": 1675.5408943916057,
+        "1-30 days": 943.8855709448001,
+        "31-60 days": 367.3922436636597,
+        "61-90 days": 81.36538989436254,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Bansal Holdings (A)",
+       "company": "A",
+       "balance": 3064.182829419432,
+       "overdue": 1422.7944407112614,
+       "buckets": {
+        "Current": 1641.3883887081706,
+        "1-30 days": 934.5618358131886,
+        "31-60 days": 474.5687081029981,
+        "61-90 days": 13.663896795074454,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Outback Unit Trust (C)",
+       "company": "C",
+       "balance": 3043.3459809329206,
+       "overdue": 1433.1429129161904,
+       "buckets": {
+        "Current": 1610.2030680167302,
+        "1-30 days": 1058.8727693209005,
+        "31-60 days": 359.4227016027093,
+        "61-90 days": 14.847441992580425,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Smith Holdings (A)",
+       "company": "A",
+       "balance": 3034.978186549254,
+       "overdue": 1207.6593091679208,
+       "buckets": {
+        "Current": 1827.3188773813333,
+        "1-30 days": 745.6791476667183,
+        "31-60 days": 391.43763253192003,
+        "61-90 days": 70.54252896928229,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Pinnacle Unit Trust (A)",
+       "company": "A",
+       "balance": 3034.640175662382,
+       "overdue": 1287.2035379865397,
+       "buckets": {
+        "Current": 1747.4366376758421,
+        "1-30 days": 656.2888361054173,
+        "31-60 days": 527.4164300600945,
+        "61-90 days": 103.49827182102763,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Granite Group (D)",
+       "company": "D",
+       "balance": 2967.1584446770084,
+       "overdue": 1102.9156489223662,
+       "buckets": {
+        "Current": 1864.2427957546422,
+        "1-30 days": 525.5688859976392,
+        "31-60 days": 314.06699404830937,
+        "61-90 days": 263.2797688764178,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Russo Family Trust (D)",
+       "company": "D",
+       "balance": 2961.944448374569,
+       "overdue": 1523.44342151099,
+       "buckets": {
+        "Current": 1438.5010268635792,
+        "1-30 days": 699.2983665483918,
+        "31-60 days": 313.35761978595815,
+        "61-90 days": 128.24670965635917,
+        "Over 90 days": 382.5407255202811
+       }
+      },
+      {
+       "customer": "Sharma Holdings (C)",
+       "company": "C",
+       "balance": 2957.266401041507,
+       "overdue": 1808.8945445323116,
+       "buckets": {
+        "Current": 1148.3718565091954,
+        "1-30 days": 824.954069488405,
+        "31-60 days": 183.14891064663195,
+        "61-90 days": 231.28928337115516,
+        "Over 90 days": 569.5022810261196
+       }
+      },
+      {
+       "customer": "Coastal Super Fund (A)",
+       "company": "A",
+       "balance": 2925.688124256809,
+       "overdue": 744.0819964997468,
+       "buckets": {
+        "Current": 2181.606127757062,
+        "1-30 days": 305.15493199059847,
+        "31-60 days": 229.37485075563046,
+        "61-90 days": 209.55221375351775,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Rossi Investments (A)",
+       "company": "A",
+       "balance": 2914.4497510079204,
+       "overdue": 1051.939966412481,
+       "buckets": {
+        "Current": 1862.5097845954394,
+        "1-30 days": 800.7381061726398,
+        "31-60 days": 119.36404211984909,
+        "61-90 days": 131.83781811999205,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Outback Holdings (B)",
+       "company": "B",
+       "balance": 2836.201086611212,
+       "overdue": 897.8611943195103,
+       "buckets": {
+        "Current": 1938.3398922917015,
+        "1-30 days": 495.8706713031523,
+        "31-60 days": 316.9476759916604,
+        "61-90 days": 85.0428470246978,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Sharma Family Trust (B)",
+       "company": "B",
+       "balance": 2831.9079872934726,
+       "overdue": 1341.6158237805384,
+       "buckets": {
+        "Current": 1490.2921635129342,
+        "1-30 days": 898.705500071241,
+        "31-60 days": 409.3491100675419,
+        "61-90 days": 33.56121364175575,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Mitchell Family Trust (A)",
+       "company": "A",
+       "balance": 2828.8995736903407,
+       "overdue": 1478.2550499964655,
+       "buckets": {
+        "Current": 1350.6445236938753,
+        "1-30 days": 1138.3758674884696,
+        "31-60 days": 324.71921536387543,
+        "61-90 days": 15.159967144120486,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Reid Family Trust (C)",
+       "company": "C",
+       "balance": 2792.97300296489,
+       "overdue": 1314.7899924691403,
+       "buckets": {
+        "Current": 1478.1830104957496,
+        "1-30 days": 789.9733842669058,
+        "31-60 days": 424.0646117088832,
+        "61-90 days": 100.75199649335117,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Silver Gull Family Trust (D)",
+       "company": "D",
+       "balance": 2778.868104661441,
+       "overdue": 1665.585932988942,
+       "buckets": {
+        "Current": 1113.282171672499,
+        "1-30 days": 561.5115976737488,
+        "31-60 days": 298.0735239185438,
+        "61-90 days": 158.14047794663304,
+        "Over 90 days": 647.8603334500164
+       }
+      },
+      {
+       "customer": "Cobalt Pty Ltd (D)",
+       "company": "D",
+       "balance": 2766.5259479331785,
+       "overdue": 1630.533055394656,
+       "buckets": {
+        "Current": 1135.9928925385225,
+        "1-30 days": 270.5457782077749,
+        "31-60 days": 326.02704477324824,
+        "61-90 days": 149.26275178988513,
+        "Over 90 days": 884.6974806237478
+       }
+      },
+      {
+       "customer": "Silver Gull Unit Trust (E)",
+       "company": "E",
+       "balance": 2759.67832765011,
+       "overdue": 1059.099268439548,
+       "buckets": {
+        "Current": 1700.579059210562,
+        "1-30 days": 434.45394015562533,
+        "31-60 days": 476.4266708313693,
+        "61-90 days": 148.21865745255351,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Pinnacle Holdings (A)",
+       "company": "A",
+       "balance": 2741.65300219579,
+       "overdue": 1065.6931878499925,
+       "buckets": {
+        "Current": 1675.9598143457977,
+        "1-30 days": 830.852519723662,
+        "31-60 days": 213.32537168601306,
+        "61-90 days": 21.515296440317297,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Jacaranda Unit Trust (B)",
+       "company": "B",
+       "balance": 2735.2005485914947,
+       "overdue": 1438.387161759959,
+       "buckets": {
+        "Current": 1296.8133868315356,
+        "1-30 days": 1063.7455930276203,
+        "31-60 days": 214.09392668839956,
+        "61-90 days": 160.54764204393933,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Granite Partners (A)",
+       "company": "A",
+       "balance": 2709.402014221682,
+       "overdue": 873.4438420487486,
+       "buckets": {
+        "Current": 1835.9581721729332,
+        "1-30 days": 505.68326370382385,
+        "31-60 days": 114.72804859462084,
+        "61-90 days": 253.03252975030387,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Bondi Holdings (A)",
+       "company": "A",
+       "balance": 2698.9388964122563,
+       "overdue": 827.8220236558286,
+       "buckets": {
+        "Current": 1871.1168727564277,
+        "1-30 days": 350.07558357106535,
+        "31-60 days": 311.58562811105026,
+        "61-90 days": 166.1608119737129,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Nguyen Super Fund (C)",
+       "company": "C",
+       "balance": 2607.524915022471,
+       "overdue": 1033.9296065926019,
+       "buckets": {
+        "Current": 1573.595308429869,
+        "1-30 days": 743.9856300782342,
+        "31-60 days": 137.05953499302865,
+        "61-90 days": 152.88444152133914,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Evans Family Trust (B)",
+       "company": "B",
+       "balance": 2576.284038534539,
+       "overdue": 847.0229803203624,
+       "buckets": {
+        "Current": 1729.2610582141765,
+        "1-30 days": 249.08446340087,
+        "31-60 days": 353.7322550386522,
+        "61-90 days": 244.20626188084017,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Bondi Family Trust (C)",
+       "company": "C",
+       "balance": 2516.817734707605,
+       "overdue": 1093.0162317184252,
+       "buckets": {
+        "Current": 1423.8015029891797,
+        "1-30 days": 839.5013234417484,
+        "31-60 days": 62.966545195084066,
+        "61-90 days": 190.54836308159284,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Williams Investments (C)",
+       "company": "C",
+       "balance": 2499.8930302707563,
+       "overdue": 1078.6021475627986,
+       "buckets": {
+        "Current": 1421.2908827079577,
+        "1-30 days": 548.8957769927214,
+        "31-60 days": 446.5645699192441,
+        "61-90 days": 83.14180065083318,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Ironbark Super Fund (A)",
+       "company": "A",
+       "balance": 2490.185647668417,
+       "overdue": 1108.2685615774847,
+       "buckets": {
+        "Current": 1381.9170860909323,
+        "1-30 days": 652.8935116204722,
+        "31-60 days": 324.31299581024575,
+        "61-90 days": 131.06205414676668,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Walker Investments (B)",
+       "company": "B",
+       "balance": 2487.7469868503763,
+       "overdue": 936.8816036721894,
+       "buckets": {
+        "Current": 1550.865383178187,
+        "1-30 days": 682.2542838528684,
+        "31-60 days": 170.3758876960028,
+        "61-90 days": 84.25143212331832,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Wright Family Trust (A)",
+       "company": "A",
+       "balance": 2481.821716947479,
+       "overdue": 943.0502414403311,
+       "buckets": {
+        "Current": 1538.7714755071481,
+        "1-30 days": 451.42312784623505,
+        "31-60 days": 317.42250810747373,
+        "61-90 days": 174.20460548662209,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Campbell Investments (C)",
+       "company": "C",
+       "balance": 2473.87557063164,
+       "overdue": 873.1469865576778,
+       "buckets": {
+        "Current": 1600.7285840739623,
+        "1-30 days": 624.3321521711564,
+        "31-60 days": 60.59109402433188,
+        "61-90 days": 188.22374036218972,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Thomas Super Fund (E)",
+       "company": "E",
+       "balance": 2466.66968621516,
+       "overdue": 706.4957679661029,
+       "buckets": {
+        "Current": 1760.173918249057,
+        "1-30 days": 357.4605849559831,
+        "31-60 days": 319.21222349970196,
+        "61-90 days": 29.822959510417657,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Shaw Super Fund (A)",
+       "company": "A",
+       "balance": 2460.5862480536916,
+       "overdue": 891.2553961606791,
+       "buckets": {
+        "Current": 1569.3308518930126,
+        "1-30 days": 248.31554847495062,
+        "31-60 days": 120.91879263035506,
+        "61-90 days": 143.47934438134544,
+        "Over 90 days": 378.54171067402814
+       }
+      },
+      {
+       "customer": "Lighthouse Pty Ltd (D)",
+       "company": "D",
+       "balance": 2454.1754610404414,
+       "overdue": 1186.524737752499,
+       "buckets": {
+        "Current": 1267.6507232879424,
+        "1-30 days": 1029.1840278590628,
+        "31-60 days": 124.15000430154873,
+        "61-90 days": 33.19070559188747,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Harris Holdings (B)",
+       "company": "B",
+       "balance": 2432.2432721603886,
+       "overdue": 1366.0005300089665,
+       "buckets": {
+        "Current": 1066.2427421514221,
+        "1-30 days": 409.62337558203205,
+        "31-60 days": 243.10503402304647,
+        "61-90 days": 194.6390460173045,
+        "Over 90 days": 518.6330743865834
+       }
+      },
+      {
+       "customer": "Harris Family Trust (D)",
+       "company": "D",
+       "balance": 2410.251218716462,
+       "overdue": 734.4325879254905,
+       "buckets": {
+        "Current": 1675.8186307909716,
+        "1-30 days": 537.4408638156042,
+        "31-60 days": 128.0331736687571,
+        "61-90 days": 68.95855044112913,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Opal Unit Trust (E)",
+       "company": "E",
+       "balance": 2397.7390807482757,
+       "overdue": 1282.834449954796,
+       "buckets": {
+        "Current": 1114.9046307934798,
+        "1-30 days": 418.31318493874414,
+        "31-60 days": 189.11443460126443,
+        "61-90 days": 60.500320627916146,
+        "Over 90 days": 614.9065097868711
+       }
+      },
+      {
+       "customer": "Eucalypt Unit Trust (B)",
+       "company": "B",
+       "balance": 2379.693602273457,
+       "overdue": 1071.7424600051634,
+       "buckets": {
+        "Current": 1307.9511422682938,
+        "1-30 days": 614.813215989167,
+        "31-60 days": 348.4736113229736,
+        "61-90 days": 108.45563269302251,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Outback Partners (A)",
+       "company": "A",
+       "balance": 2349.5216490590747,
+       "overdue": 848.3054765916054,
+       "buckets": {
+        "Current": 1501.2161724674693,
+        "1-30 days": 356.5183539812375,
+        "31-60 days": 259.946906712851,
+        "61-90 days": 231.84021589751706,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Bondi Unit Trust (D)",
+       "company": "D",
+       "balance": 2276.1454633871303,
+       "overdue": 1103.976200141417,
+       "buckets": {
+        "Current": 1172.1692632457134,
+        "1-30 days": 812.7543592290053,
+        "31-60 days": 162.03074591184412,
+        "61-90 days": 129.19109500056763,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Wattle Creek Pty Ltd (D)",
+       "company": "D",
+       "balance": 2223.4375178896253,
+       "overdue": 1431.6099649921234,
+       "buckets": {
+        "Current": 791.8275528975017,
+        "1-30 days": 465.62595787509645,
+        "31-60 days": 109.83134648473933,
+        "61-90 days": 88.77249982418725,
+        "Over 90 days": 767.3801608081005
+       }
+      },
+      {
+       "customer": "Patel Holdings (B)",
+       "company": "B",
+       "balance": 2207.5792335778287,
+       "overdue": 868.6002864892332,
+       "buckets": {
+        "Current": 1338.9789470885955,
+        "1-30 days": 736.2361760549193,
+        "31-60 days": 80.10051207863727,
+        "61-90 days": 52.26359835567652,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Ali Family Trust (D)",
+       "company": "D",
+       "balance": 2207.2335669469708,
+       "overdue": 967.9572508268548,
+       "buckets": {
+        "Current": 1239.276316120116,
+        "1-30 days": 591.8595652050096,
+        "31-60 days": 369.3672573038645,
+        "61-90 days": 6.7304283179808415,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "O'Brien Investments (D)",
+       "company": "D",
+       "balance": 2198.221944061974,
+       "overdue": 1012.786790809434,
+       "buckets": {
+        "Current": 1185.4351532525402,
+        "1-30 days": 611.845293617332,
+        "31-60 days": 250.61643149311618,
+        "61-90 days": 150.32506569898595,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Lee Family Trust (D)",
+       "company": "D",
+       "balance": 2173.6430277925033,
+       "overdue": 727.9749649509135,
+       "buckets": {
+        "Current": 1445.6680628415897,
+        "1-30 days": 549.203325009718,
+        "31-60 days": 171.5619195104979,
+        "61-90 days": 7.2097204306977805,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Granite Family Trust (B)",
+       "company": "B",
+       "balance": 2169.1947295191094,
+       "overdue": 1124.9705169998367,
+       "buckets": {
+        "Current": 1044.2242125192727,
+        "1-30 days": 456.43534522219375,
+        "31-60 days": 130.84068836514655,
+        "61-90 days": 76.05689083292383,
+        "Over 90 days": 461.6375925795725
+       }
+      },
+      {
+       "customer": "Shaw Investments (E)",
+       "company": "E",
+       "balance": 2104.018700783,
+       "overdue": 789.2730381277224,
+       "buckets": {
+        "Current": 1314.7456626552776,
+        "1-30 days": 454.3076887394823,
+        "31-60 days": 282.8339309950523,
+        "61-90 days": 52.13141839318793,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Banksia Pty Ltd (E)",
+       "company": "E",
+       "balance": 2043.510149996762,
+       "overdue": 684.3777911000013,
+       "buckets": {
+        "Current": 1359.1323588967607,
+        "1-30 days": 378.40912618743374,
+        "31-60 days": 238.21843423381452,
+        "61-90 days": 67.750230678753,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Williams Super Fund (E)",
+       "company": "E",
+       "balance": 2025.4676711423122,
+       "overdue": 777.3791713107737,
+       "buckets": {
+        "Current": 1248.0884998315385,
+        "1-30 days": 530.4818610256898,
+        "31-60 days": 156.09669227390552,
+        "61-90 days": 90.80061801117847,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Redback Holdings (A)",
+       "company": "A",
+       "balance": 2022.7359164408815,
+       "overdue": 795.1319933006091,
+       "buckets": {
+        "Current": 1227.6039231402724,
+        "1-30 days": 646.1720727931264,
+        "31-60 days": 138.98884233789335,
+        "61-90 days": 9.971078169589397,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Ali Holdings (B)",
+       "company": "B",
+       "balance": 2002.2563908035268,
+       "overdue": 551.7234300575597,
+       "buckets": {
+        "Current": 1450.532960745967,
+        "1-30 days": 284.39047931353747,
+        "31-60 days": 194.02984435942432,
+        "61-90 days": 73.30310638459797,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Singh Holdings (A)",
+       "company": "A",
+       "balance": 1947.3964157255512,
+       "overdue": 979.1396490235139,
+       "buckets": {
+        "Current": 968.2567667020372,
+        "1-30 days": 718.3888406694408,
+        "31-60 days": 209.90989684666692,
+        "61-90 days": 50.84091150740627,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Riverina Holdings (D)",
+       "company": "D",
+       "balance": 1900.7343374158747,
+       "overdue": 406.4933839689447,
+       "buckets": {
+        "Current": 1494.24095344693,
+        "1-30 days": 235.94125606922555,
+        "31-60 days": 150.0074890978139,
+        "61-90 days": 20.544638801905325,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Campbell Family Trust (E)",
+       "company": "E",
+       "balance": 1899.6258634551682,
+       "overdue": 571.9629530227794,
+       "buckets": {
+        "Current": 1327.6629104323888,
+        "1-30 days": 349.1253900505513,
+        "31-60 days": 113.95116281360238,
+        "61-90 days": 108.8864001586258,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Yarra Family Trust (D)",
+       "company": "D",
+       "balance": 1802.1587943048878,
+       "overdue": 707.6742903765405,
+       "buckets": {
+        "Current": 1094.4845039283473,
+        "1-30 days": 422.30523324389213,
+        "31-60 days": 236.9181400338374,
+        "61-90 days": 48.4509170988109,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Nguyen Family Trust (D)",
+       "company": "D",
+       "balance": 1786.9948871212996,
+       "overdue": 830.185530635741,
+       "buckets": {
+        "Current": 956.8093564855586,
+        "1-30 days": 623.914941019259,
+        "31-60 days": 75.29690011162013,
+        "61-90 days": 130.97368950486185,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Waratah Family Trust (D)",
+       "company": "D",
+       "balance": 1770.7516978812648,
+       "overdue": 846.8254196129923,
+       "buckets": {
+        "Current": 923.9262782682725,
+        "1-30 days": 569.689761622684,
+        "31-60 days": 274.37281230847987,
+        "61-90 days": 2.7628456818284475,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Kowalski Super Fund (E)",
+       "company": "E",
+       "balance": 1684.4003955476994,
+       "overdue": 563.8232699163673,
+       "buckets": {
+        "Current": 1120.5771256313321,
+        "1-30 days": 433.18753774720983,
+        "31-60 days": 36.34930539330617,
+        "61-90 days": 94.2864267758513,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Eastside Family Trust (E)",
+       "company": "E",
+       "balance": 1641.2078388855764,
+       "overdue": 528.8774093510021,
+       "buckets": {
+        "Current": 1112.3304295345743,
+        "1-30 days": 206.51446864947155,
+        "31-60 days": 293.95495592763393,
+        "61-90 days": 28.407984773896633,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Kelly Holdings (D)",
+       "company": "D",
+       "balance": 1569.0990540587372,
+       "overdue": 677.156640213137,
+       "buckets": {
+        "Current": 891.9424138456002,
+        "1-30 days": 349.86960269447223,
+        "31-60 days": 268.4269989064183,
+        "61-90 days": 58.86003861224652,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Smith Super Fund (D)",
+       "company": "D",
+       "balance": 1557.2261039546927,
+       "overdue": 660.6056832283351,
+       "buckets": {
+        "Current": 896.6204207263576,
+        "1-30 days": 276.8670232661649,
+        "31-60 days": 347.24316069229167,
+        "61-90 days": 36.49549926987849,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Ali Investments (D)",
+       "company": "D",
+       "balance": 1512.5458931691796,
+       "overdue": 439.613564515028,
+       "buckets": {
+        "Current": 1072.9323286541517,
+        "1-30 days": 371.34805648362664,
+        "31-60 days": 33.91344104001634,
+        "61-90 days": 34.35206699138507,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Jacaranda Super Fund (D)",
+       "company": "D",
+       "balance": 1512.4863553048726,
+       "overdue": 874.5043404757779,
+       "buckets": {
+        "Current": 637.9820148290947,
+        "1-30 days": 207.1517996026295,
+        "31-60 days": 136.51580795776397,
+        "61-90 days": 106.00731002635439,
+        "Over 90 days": 424.82942288902996
+       }
+      },
+      {
+       "customer": "Blue Gum Pty Ltd (E)",
+       "company": "E",
+       "balance": 1497.2658012125223,
+       "overdue": 631.047189827598,
+       "buckets": {
+        "Current": 866.2186113849243,
+        "1-30 days": 187.54804720241606,
+        "31-60 days": 218.64444069602118,
+        "61-90 days": 104.07734150412121,
+        "Over 90 days": 120.77736042503966
+       }
+      },
+      {
+       "customer": "Kaur Family Trust (D)",
+       "company": "D",
+       "balance": 1442.6997101203413,
+       "overdue": 397.9957191017834,
+       "buckets": {
+        "Current": 1044.7039910185579,
+        "1-30 days": 133.19438517598323,
+        "31-60 days": 139.66250125951768,
+        "61-90 days": 125.13883266628255,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Brightwater Family Trust (D)",
+       "company": "D",
+       "balance": 1423.3978184409289,
+       "overdue": 417.842513107033,
+       "buckets": {
+        "Current": 1005.5553053338958,
+        "1-30 days": 236.34163015949295,
+        "31-60 days": 92.99404823959397,
+        "61-90 days": 88.50683470794606,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Taylor Holdings (D)",
+       "company": "D",
+       "balance": 1254.7400414431609,
+       "overdue": 443.83954905527867,
+       "buckets": {
+        "Current": 810.9004923878822,
+        "1-30 days": 290.31194736823034,
+        "31-60 days": 106.72989882119076,
+        "61-90 days": 46.79770286585764,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Wattle Creek Unit Trust (D)",
+       "company": "D",
+       "balance": 1167.6044349821739,
+       "overdue": 357.4191905586014,
+       "buckets": {
+        "Current": 810.1852444235725,
+        "1-30 days": 203.41812207705846,
+        "31-60 days": 112.5099802758336,
+        "61-90 days": 41.49108820570936,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Wattle Creek Super Fund (D)",
+       "company": "D",
+       "balance": 1155.0673995823076,
+       "overdue": 416.78142551271947,
+       "buckets": {
+        "Current": 738.2859740695882,
+        "1-30 days": 335.74120572658734,
+        "31-60 days": 47.830984645624454,
+        "61-90 days": 33.20923514050758,
+        "Over 90 days": 0.0
+       }
+      },
+      {
+       "customer": "Ironbark Partners (D)",
+       "company": "D",
+       "balance": 990.4602213780705,
+       "overdue": 350.5429780361261,
+       "buckets": {
+        "Current": 639.9172433419444,
+        "1-30 days": 146.21335897880292,
+        "31-60 days": 148.94947491993605,
+        "61-90 days": 55.38014413738717,
+        "Over 90 days": 0.0
+       }
+      }
+     ],
+     "dso": 31.722302753549037,
+     "as_of_display": "November 2026",
+     "previous": {
+      "total": 1152146.4591888294,
+      "overdue": 478134.30392508616,
+      "dso": 30.802538388631127,
+      "as_of_display": "November 2025"
+     }
+    }
+   },
+   "image": "slide_05.png"
+  },
+  {
+   "key": "customers",
+   "title": "Top customers",
+   "narration": [
+    "Your top five customers brought in 14% of revenue.",
+    "Brightwater Holdings is the largest at $42.1K, and still owes $58.4K.",
+    "Customers who stopped buying took $24.2K of revenue away compared with the same period last year."
+   ],
+   "data": {
+    "top": {
+     "total_revenue": 1176728.58,
+     "customers": 213,
+     "items": [
+      {
+       "name": "Brightwater Holdings (C)",
+       "revenue": 42063.39,
+       "previous": 37047.93,
+       "delta": 5015.459999999999,
+       "share": 3.5746042643070672,
+       "open_balance": 58423.659310249444
+      },
+      {
+       "name": "Jacaranda Family Trust (A)",
+       "revenue": 37033.41,
+       "previous": 34445.85,
+       "delta": 2587.560000000005,
+       "share": 3.1471497021003776,
+       "open_balance": 45962.76666661419
+      },
+      {
+       "name": "Clarke Investments (B)",
+       "revenue": 31835.229999999996,
+       "previous": 27925.46,
+       "delta": 3909.769999999997,
+       "share": 2.7054012744383242,
+       "open_balance": 31793.512550325482
+      },
+      {
+       "name": "Nguyen Holdings (A)",
+       "revenue": 24771.57,
+       "previous": 19185.66,
+       "delta": 5585.91,
+       "share": 2.1051218115225856,
+       "open_balance": 30606.95935637517
+      },
+      {
+       "name": "Papadopoulos Investments (A)",
+       "revenue": 23884.34,
+       "previous": 0.0,
+       "delta": 23884.34,
+       "share": 2.029723795779652,
+       "open_balance": 29721.3812371897
+      }
+     ],
+     "top_share": 13.562000848148006
+    },
+    "lost_customer_revenue": 24177.87
+   },
+   "image": "slide_06.png"
+  },
+  {
+   "key": "watch",
+   "title": "What to watch",
+   "narration": [
+    "Advisory & Consulting is up 3.2% and Employee Costs is up 23.4%, well outside the usual pattern for this time of year, so management should confirm why.",
+    "Ask the AI analyst below this video if you want to go deeper."
+   ],
+   "data": {
+    "watch": [
+     {
+      "title": "Advisory & Consulting up 3.2%",
+      "text": "Usually +12.4% at this time of year. Management to confirm why.",
+      "bad": true,
+      "flag": {
+       "category": "income",
+       "group": "Advisory & Consulting",
+       "current": 181269.51,
+       "previous": 175723.59,
+       "delta": 5545.920000000013,
+       "pct": 3.1560475175814546,
+       "typical_pct": 12.391166791666123,
+       "z_score": -4.039478932362675,
+       "adverse": true,
+       "history_samples": 7
+      },
+      "say": "Advisory & Consulting is up 3.2%, when it usually rises about 12.4% at this time of year, so management should confirm why."
+     },
+     {
+      "title": "Employee Costs up 23.4%",
+      "text": "Usually +9.7% at this time of year. Management to confirm why.",
+      "bad": true,
+      "flag": {
+       "category": "operating_expenses",
+       "group": "Employee Costs",
+       "current": 306252.12,
+       "previous": 248083.15000000002,
+       "delta": 58168.96999999997,
+       "pct": 23.4473683521029,
+       "typical_pct": 9.737548215947848,
+       "z_score": 3.035752138694613,
+       "adverse": true,
+       "history_samples": 7
+      },
+      "say": "Employee Costs is up 23.4%, when it usually rises about 9.7% at this time of year, so management should confirm why."
+     }
+    ],
+    "followups": [
+     "Why did Employee Costs go up?",
+     "What drove net profit?",
+     "Which customers drove revenue?",
+     "What drove cost of sales?",
+     "Which companies drove revenue?",
+     "Anything unusual?"
+    ]
+   },
+   "image": "slide_07.png"
+  }
+ ],
+ "anomalies": [
+  {
+   "category": "income",
+   "group": "Advisory & Consulting",
+   "current": 181269.51,
+   "previous": 175723.59,
+   "delta": 5545.920000000013,
+   "pct": 3.1560475175814546,
+   "typical_pct": 12.391166791666123,
+   "z_score": -4.039478932362675,
+   "adverse": true,
+   "history_samples": 7
+  },
+  {
+   "category": "operating_expenses",
+   "group": "Employee Costs",
+   "current": 306252.12,
+   "previous": 248083.15000000002,
+   "delta": 58168.96999999997,
+   "pct": 23.4473683521029,
+   "typical_pct": 9.737548215947848,
+   "z_score": 3.035752138694613,
+   "adverse": true,
+   "history_samples": 7
+  }
+ ],
+ "source": "synthetic QuickBooks-shaped data (seed 20260706)",
+ "followups": [
+  "Why did Employee Costs go up?",
+  "What drove net profit?",
+  "Which customers drove revenue?",
+  "What drove cost of sales?",
+  "Which companies drove revenue?",
+  "Anything unusual?"
+ ]
+}

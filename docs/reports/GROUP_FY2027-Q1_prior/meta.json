@@ -1,0 +1,28 @@
+{
+ "id": "GROUP_FY2027-Q1_prior",
+ "entity": "Clear Tax Group",
+ "period": "FY2027-Q1",
+ "period_display": "Q1 FY2027",
+ "compare_display": "Q4 FY2026",
+ "basis": "prior",
+ "company": null,
+ "generated_at": "2026-12-07 22:51:44",
+ "seconds_to_build": 28.0,
+ "narration_log": [
+  "Narration: deterministic templates (no LLM credentials or CFO_LLM=off)"
+ ],
+ "video": "Clear_Tax_Group_FY2027-Q1_vs_FY2026-Q4.mp4",
+ "srt": "Clear_Tax_Group_FY2027-Q1_vs_FY2026-Q4.srt",
+ "transcript": "Clear_Tax_Group_FY2027-Q1_vs_FY2026-Q4_transcript.md",
+ "duration_s": 112.4,
+ "slides": [
+  "slides/slide_01.png",
+  "slides/slide_02.png",
+  "slides/slide_03.png",
+  "slides/slide_04.png",
+  "slides/slide_05.png",
+  "slides/slide_06.png",
+  "slides/slide_07.png"
+ ],
+ "tts": "say"
+}
