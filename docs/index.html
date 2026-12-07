@@ -606,7 +606,7 @@ const P = {sb:null, i:0, j:0, playing:false, total:0, done:0};
 function pickVoice(){ const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
   const pref = ['Google UK English Female', 'Microsoft Aria', 'Samantha', 'Karen', 'Google US English', 'Daniel'];
   return pref.map(n => vs.find(v => v.name.includes(n))).find(Boolean) || vs[0] || null; }
-function stopPres(){ P.playing = false; if (window.speechSynthesis) speechSynthesis.cancel(); const b = $('#pPlay'); if (b) b.textContent = '▶'; }
+function stopPres(){ P.playing = false; clearTimeout(P.timer); if (window.speechSynthesis) speechSynthesis.cancel(); const b = $('#pPlay'); if (b) b.textContent = '▶'; }
 function present(sb){
   const v = $('#video'); v.pause(); v.style.display = 'none'; $('#ph').style.display = 'none'; $('#pres').style.display = 'block';
   $$('.pick').forEach(p => p.classList.remove('on'));
@@ -630,16 +630,20 @@ function sayLine(){
   const s = P.sb.slides[P.i], t = s.narration[P.j] || ''; $('#pCap').textContent = t;
   const idx = P.done + P.j; $$('#trans [data-c]').forEach(e => { const on = +e.dataset.c === idx; if (on) e.scrollIntoView({block:'nearest'}); e.classList.toggle('cur', on); });
   $('#pBar').style.width = (idx / Math.max(1, P.total) * 100) + '%';
-  if (!P.playing || !window.speechSynthesis) return;
-  const u = new SpeechSynthesisUtterance(t); const vo = pickVoice(); if (vo) u.voice = vo; u.rate = 1.02;
-  u.onend = () => { if (!P.playing) return; P.j++;
+  clearTimeout(P.timer); if (!P.playing) return;
+  const tok = P.tok = (P.tok || 0) + 1, slide = P.i;
+  const next = () => { if (!P.playing || tok !== P.tok || slide !== P.i) return; clearTimeout(P.timer); P.j++;
     if (P.j < s.narration.length) sayLine();
     else if (P.i < P.sb.slides.length - 1) goSlide(P.i + 1);
     else { stopPres(); $('#pBar').style.width = '100%'; toast('End of presentation. Ask a follow-up question.'); } };
+  // captions keep moving even if the browser has no voice or never reports the end of a sentence
+  P.timer = setTimeout(next, 1800 + t.split(/\s+/).length * 430);
+  if (!window.speechSynthesis || !pickVoice()) return;
+  const u = new SpeechSynthesisUtterance(t); u.voice = pickVoice(); u.rate = 1.02; u.onend = next;
   speechSynthesis.speak(u);
 }
-function playPres(){ if (!window.speechSynthesis) { toast('This browser cannot read aloud; follow the captions.'); return; }
-  speechSynthesis.cancel(); P.playing = true; $('#pPlay').textContent = '❚❚'; sayLine(); }
+function playPres(){ if (!window.speechSynthesis || !pickVoice()) toast('This browser has no voice installed, so follow the captions.');
+  if (window.speechSynthesis) speechSynthesis.cancel(); P.playing = true; $('#pPlay').textContent = '❚❚'; sayLine(); }
 const VID_TEMPLATE = 'Make a video for the board on Q1 FY2027 with these points:\n- Revenue growth came from new advisory clients\n- Wages went up after the July hiring\n- We must chase overdue invoices';
 
 function setupMic(){
