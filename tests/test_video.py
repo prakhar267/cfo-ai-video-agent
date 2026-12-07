@@ -142,6 +142,7 @@ def test_guardrail_still_accepts_template_numbers(e):
 
 
 # ------------------------------------------------------------------ motion-graphics engine (HyperFrames project)
+@pytest.mark.skipif(not __import__("shutil").which("ffmpeg"), reason="needs ffmpeg")
 def test_motion_project_builds(tmp_path, monkeypatch):
     """The explainer-style composition: one timed scene per slide, word-by-word captions, a mixed audio track."""
     import json as _json
