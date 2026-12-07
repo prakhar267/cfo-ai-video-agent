@@ -8,6 +8,7 @@ cue per sentence. Segments are concatenated losslessly with ffmpeg's concat demu
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import textwrap
@@ -55,8 +56,51 @@ def _ts(t: float) -> str:
     return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int(round((s % 1) * 1000)) % 1000:03d}"
 
 
+def engine() -> str:
+    """'motion' (explainer-style motion graphics via HyperFrames; needs Node) or 'slides' (matplotlib, Python only)."""
+    from cfo_agent.video import motion
+    return os.environ.get("CFO_VIDEO_ENGINE") or ("motion" if motion.available() else "slides")
+
+
 def render_video(report: dict, out_dir: Path, provider: str | None = None, progress=None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
+    if engine() == "motion":
+        try:
+            return _render_motion(report, out_dir, provider, progress)
+        except (RuntimeError, OSError, subprocess.CalledProcessError) as ex:  # fall back to the Python-only renderer
+            print(f"motion render failed, using slides: {ex}"[:500])
+            shutil.rmtree(out_dir / "_motion", ignore_errors=True)
+    return _render_slides(report, out_dir, provider, progress)
+
+
+def _render_motion(report: dict, out_dir: Path, provider: str | None, progress) -> dict:
+    from cfo_agent.video import motion
+    provider = provider or tts.pick_provider()
+    proj = out_dir / "_motion"
+    plan = motion.build_project(report, proj, provider, progress)
+    raw = proj / "render.mp4"
+    motion.render(proj, raw, progress)
+    stem = _stem(report)
+    srt_path = out_dir / f"{stem}.srt"
+    srt_path.write_text("\n".join(f"{n}\n{_ts(a)} --> {_ts(b)}\n{text}\n" for n, (a, b, text) in enumerate(plan["cues"], 1)))
+    mp4 = out_dir / f"{stem}.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-i", str(srt_path), "-map", "0", "-map", "1", "-c", "copy",
+                    "-c:s", "mov_text", "-metadata:s:s:0", "language=eng", "-movflags", "+faststart", str(mp4)], check=True)
+    if progress:
+        progress(0.97, "Saving chapters")
+    thumbs = motion.thumbnails(mp4, plan["scenes"], out_dir / "slides")
+    for s, th in zip(report["slides"], thumbs):
+        s["image"] = Path(th).name
+    shutil.rmtree(proj, ignore_errors=True)
+    transcript = out_dir / f"{stem}_transcript.md"
+    head = report.get("title") if report.get("custom") else f"{report['entity']} - {report['period_display']} vs {report['compare_display']}"
+    transcript.write_text(f"# {head}\n\n" + "\n".join(f"## {s['title']}\n\n" + " ".join(s["narration"]) + "\n" for s in report["slides"]))
+    (out_dir / "report.json").write_text(json.dumps(report, indent=1, default=str))
+    return {"video": mp4.name, "srt": srt_path.name, "transcript": transcript.name, "duration_s": round(plan["total"], 1),
+            "slides": thumbs, "tts": provider, "engine": "motion"}
+
+
+def _render_slides(report: dict, out_dir: Path, provider: str | None = None, progress=None) -> dict:
     work = out_dir / "_work"
     work.mkdir(exist_ok=True)
     provider = provider or tts.pick_provider()

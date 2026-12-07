@@ -139,3 +139,27 @@ def test_guardrail_still_accepts_template_numbers(e):
         rep = build_report(e, e.period("FY2027-Q1"), points=pts)
         for s in rep["slides"]:
             assert check_numbers(" ".join(s["narration"]), " ".join(s["narration"])) == []
+
+
+# ------------------------------------------------------------------ motion-graphics engine (HyperFrames project)
+def test_motion_project_builds(tmp_path, monkeypatch):
+    """The explainer-style composition: one timed scene per slide, word-by-word captions, a mixed audio track."""
+    import json as _json
+    import re as _re
+
+    from cfo_agent.analytics import get_engine
+    from cfo_agent.narrative import build_report
+    from cfo_agent.video import motion
+
+    monkeypatch.setenv("CFO_TTS", "silent")
+    e = get_engine()
+    rep = build_report(e, e.period("FY2027-Q1"), "prior", None, use_llm=False)
+    plan = motion.build_project(rep, tmp_path, provider="silent")
+    page = (tmp_path / "index.html").read_text()
+    assert len(plan["scenes"]) == len(rep["slides"]) and page.count('class="scene clip"') == len(rep["slides"])
+    assert len(plan["cues"]) == sum(len(s["narration"]) for s in rep["slides"])  # one cue per sentence, in order
+    assert (tmp_path / "mix.wav").stat().st_size > 1000 and (tmp_path / "scenes.js").exists()
+    p = _json.loads(_re.search(r"window.PLAN = (\{.*?\});</script>", page).group(1))
+    starts = [s["start"] for s in p["scenes"]]
+    assert starts == sorted(starts) and p["scenes"][-1]["end"] == p["total"]
+    assert all(c["s"] < c["e"] and c["w"] == sorted(c["w"]) for c in p["caps"])

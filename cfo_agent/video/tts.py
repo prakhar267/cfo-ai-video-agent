@@ -28,7 +28,8 @@ def pick_provider() -> str:
     return "silent"
 
 
-_PREFERRED = ("Ava (Premium)", "Zoe (Premium)", "Evan (Premium)", "Matilda (Premium)", "Ava (Enhanced)",
+_PREFERRED = ("Aman (English (India))",  # natural Indian-English narrator voice on recent macOS
+              "Ava (Premium)", "Zoe (Premium)", "Evan (Premium)", "Matilda (Premium)", "Ava (Enhanced)",
               "Zoe (Enhanced)", "Evan (Enhanced)", "Matilda (Enhanced)", "Karen (Enhanced)", "Samantha (Enhanced)")
 _VOICE: str | None = None
 
@@ -41,7 +42,7 @@ def _best_voice() -> str:
             out = subprocess.run(["say", "-v", "?"], capture_output=True, text=True, timeout=10).stdout
         except (OSError, subprocess.SubprocessError):
             out = ""
-        names = {ln.split("  ")[0].strip() for ln in out.splitlines()}
+        names = {m.group(1).strip() for ln in out.splitlines() if (m := re.match(r"^(.+?)\s+[a-z]{2,3}_[A-Z0-9]{2,3}\s", ln))}
         _VOICE = next((v for v in _PREFERRED if v in names), "Samantha")
     return _VOICE
 
@@ -72,7 +73,7 @@ def synth(text: str, out_base: Path, provider: str | None = None) -> Path:
     if provider == "say":
         path = out_base.with_suffix(".aiff")
         voice = os.environ.get("CFO_VOICE") or _best_voice()
-        subprocess.run(["say", "-v", voice, "-r", os.environ.get("CFO_VOICE_RATE", "195"), "-o", str(path), spoken], check=True)
+        subprocess.run(["say", "-v", voice, "-r", os.environ.get("CFO_VOICE_RATE", "188"), "-o", str(path), spoken], check=True)
         return path
     if provider == "espeak":
         path = out_base.with_suffix(".wav")
