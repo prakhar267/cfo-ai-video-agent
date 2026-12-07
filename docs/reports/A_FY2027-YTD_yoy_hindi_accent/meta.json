@@ -1,0 +1,37 @@
+{
+ "id": "A_FY2027-YTD_yoy_hindi_accent",
+ "entity": "Company A Pty Ltd",
+ "period": "FY2027-YTD",
+ "period_display": "FY2027 YTD (to Nov 2026)",
+ "compare_display": "FY2026 YTD (to Nov 2025)",
+ "basis": "yoy",
+ "company": "A",
+ "title": "Company A: FY2027 YTD (to Nov 2026)",
+ "prompt": null,
+ "points": null,
+ "narrator": "hindi_accent",
+ "narrator_label": "Hindi accent",
+ "generated_at": "2026-12-08 00:52:21",
+ "seconds_to_build": 244.7,
+ "narration_log": [
+  "Narration: deterministic templates (no LLM credentials or CFO_LLM=off)"
+ ],
+ "video": "Company_A_Pty_Ltd_FY2027-YTD_vs_FY2026-YTD.mp4",
+ "srt": "Company_A_Pty_Ltd_FY2027-YTD_vs_FY2026-YTD.srt",
+ "transcript": "Company_A_Pty_Ltd_FY2027-YTD_vs_FY2026-YTD_transcript.md",
+ "duration_s": 224.6,
+ "slides": [
+  "slides/slide_01.png",
+  "slides/slide_02.png",
+  "slides/slide_03.png",
+  "slides/slide_04.png",
+  "slides/slide_05.png",
+  "slides/slide_06.png",
+  "slides/slide_07.png",
+  "slides/slide_08.png",
+  "slides/slide_09.png",
+  "slides/slide_10.png"
+ ],
+ "tts": "say",
+ "engine": "motion"
+}

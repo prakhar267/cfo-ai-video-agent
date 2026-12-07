@@ -236,7 +236,7 @@ dialog::backdrop{background:rgba(22,24,29,.2);backdrop-filter:blur(3px)}
     <div class="c vcard" id="studio">
       <div class="vtop">
         <div><span class="kick"><i></i>Video briefing · explained like a story</span><h2 id="vtitle">Loading…</h2></div>
-        <div class="picks" id="picks"></div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end"><div class="picks" id="picks"></div><div class="picks" id="narr" style="display:none" aria-label="Narrator"></div></div>
       </div>
       <div class="screen"><video id="video" preload="metadata" playsinline style="display:none"></video><button class="bigplay" id="bigplay" aria-label="Play" style="display:none"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
         <div class="pres" id="pres"><div class="pctl"><button id="pPlay" aria-label="Play or pause">▶</button><button id="pNext" aria-label="Next chapter">⏭</button></div><span class="ptag">Live presentation · narrated by your browser</span><div id="pImgs"></div><div class="cap" id="pCap"></div><div class="pbar"><div id="pBar"></div></div></div>
@@ -531,7 +531,12 @@ const repCtx = r => `${r.period_display}${r.basis === 'yoy' ? ' vs last year' : 
 async function show(r, play){
   stopPres(); $('#pres').style.display = 'none';
   S.rep = r; const base = `${RBASE}${r.id}/`, v = $('#video');
-  $$('.pick').forEach(p => p.classList.toggle('on', p.dataset.id === r.id));
+  const sib = S.reps.filter(x => x.period === r.period && x.basis === r.basis && (x.company || null) === (r.company || null) && !!x.points === !!r.points && (x.title || '') === (r.title || ''));
+  $('#narr').style.display = sib.length > 1 ? 'flex' : 'none';
+  $('#narr').innerHTML = sib.length > 1 ? '<span style="font-size:12px;color:var(--muted);padding:6px 4px 6px 8px;font-weight:600">Narrator</span>' + sib.map(x => `<button class="pick${x.id === r.id ? ' on' : ''}" data-id="${x.id}">${esc(x.narrator_label || 'Indian English')}</button>`).join('') : '';
+  $$('#narr .pick').forEach(b => b.onclick = () => show(S.reps.find(x => x.id === b.dataset.id), true));
+  const main = sib.find(x => !x.narrator || x.narrator === 'indian_english') || r;
+  $$('#picks .pick').forEach(p => p.classList.toggle('on', p.dataset.id === main.id));
   $('#ph').style.display = 'none'; v.style.display = 'block'; $('#vctl').style.display = 'flex'; if (v.paused) $('#bigplay').style.display = 'grid'; if (!v.src.endsWith(r.video)) { v.poster = base + r.slides[0]; v.src = base + r.video; }
   $('#vtitle').textContent = r.points ? (r.title || 'Your custom briefing') : `${r.entity.replace(' Pty Ltd', '')}: ${r.period_display} vs ${r.compare_display}`;
   $('#vsub').textContent = `${fmtT(r.duration_s)} · ${r.slides.length} chapters · made ${r.generated_at.slice(0, 10)}`;
@@ -554,11 +559,12 @@ async function show(r, play){
 }
 async function loadLib(){
   const reps = await api('/api/reports');
-  S.reps = reps.slice().sort((a, b) => (b.company ? 1 : 0) - (a.company ? 1 : 0));  // the company page-4 briefing first
+  const alt = r => r.narrator && r.narrator !== 'indian_english' ? 1 : 0;
+  S.reps = reps.slice().sort((a, b) => ((b.company ? 1 : 0) - (a.company ? 1 : 0)) || (alt(a) - alt(b)));  // the company page-4 briefing first, default narrator first
   $('#libSub').textContent = `${reps.length} briefing${reps.length === 1 ? '' : 's'} · click to watch`;
-  $('#picks').innerHTML = S.reps.slice(0, 4).map(r => `<button class="pick" data-id="${r.id}">${esc(repName(r))}</button>`).join('');
+  $('#picks').innerHTML = S.reps.filter(r => !r.narrator || r.narrator === 'indian_english').slice(0, 4).map(r => `<button class="pick" data-id="${r.id}">${esc(repName(r))}</button>`).join('');
   $$('.pick').forEach(b => b.onclick = () => show(S.reps.find(r => r.id === b.dataset.id), true));
-  $('#lib').innerHTML = S.reps.map((r, i) => `<div class="c rep" data-i="${i}"><img src="${RBASE}${r.id}/${r.slides[0]}" alt="" loading="lazy"><div><b>${esc(r.points ? (r.title || 'Custom briefing') : r.entity.replace(' Pty Ltd', ''))}</b><small>${esc(r.period_display)} vs ${esc(r.compare_display)} · ${fmtT(r.duration_s)}</small></div></div>`).join('') || '<div class="empty">No briefings yet.</div>';
+  $('#lib').innerHTML = S.reps.map((r, i) => `<div class="c rep" data-i="${i}"><img src="${RBASE}${r.id}/${r.slides[0]}" alt="" loading="lazy"><div><b>${esc(r.points ? (r.title || 'Custom briefing') : r.entity.replace(' Pty Ltd', ''))}</b><small>${esc(r.period_display)} vs ${esc(r.compare_display)} · ${fmtT(r.duration_s)}${r.narrator_label ? ' · ' + esc(r.narrator_label) : ''}</small></div></div>`).join('') || '<div class="empty">No briefings yet.</div>';
   $$('.rep').forEach(e => e.onclick = () => show(S.reps[+e.dataset.i], true));
   if (S.reps.length) show(S.reps[0]); else $('#ph').textContent = 'No briefing yet. Click "Make a new briefing".';
 }

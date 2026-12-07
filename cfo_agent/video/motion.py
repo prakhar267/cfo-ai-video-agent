@@ -338,8 +338,8 @@ def _read_wav(path: Path) -> np.ndarray:
     return a
 
 
-def _voice(sentence: str, work: Path, name: str, provider: str) -> np.ndarray:
-    raw = tts.synth(sentence, work / name, provider)
+def _voice(sentence: str, work: Path, name: str, provider: str, voice: str | None = None) -> np.ndarray:
+    raw = tts.synth(sentence, work / name, provider, voice)
     out = work / f"{name}_44k.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(out)], check=True)
     a = _read_wav(out)
@@ -457,7 +457,7 @@ def build_project(report: dict, out: Path, provider: str | None = None, progress
             done += 1
             if progress:
                 progress(0.05 + 0.4 * done / max(1, total_s), f"Recording the voice: chapter {i + 1} of {len(slides)}")
-            a = _voice(sent, work, f"s{i:02d}_{j:02d}", provider)
+            a = _voice(sent, work, f"s{i:02d}_{j:02d}", provider, report.get("voice"))
             d = max(0.6, len(a) / SR)
             voice.append((tt, a))
             times.append((tt, tt + d))

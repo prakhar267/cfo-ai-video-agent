@@ -11,14 +11,17 @@ from pathlib import Path
 from cfo_agent import llm
 from cfo_agent.analytics import get_engine
 from cfo_agent.narrative import build_report
+from cfo_agent.video import tts
 from cfo_agent.video.render import render_video
 
 REPORTS_DIR = Path(os.environ.get("CFO_REPORTS", Path(__file__).resolve().parent.parent / "reports"))
 
 
 def report_id(period: str, basis: str, company: str | None, points: list[str] | None = None,
-              prompt: str | None = None) -> str:
+              prompt: str | None = None, narrator: str | None = None) -> str:
     rid = f"{company or 'GROUP'}_{period}_{basis}"
+    if narrator and narrator != "indian_english":  # the same briefing read by another narrator
+        rid += f"_{narrator}"
     if points:  # a custom video from a prompt and points gets its own folder
         rid += "_custom_" + hashlib.sha1(json.dumps([prompt or "", list(points)]).encode()).hexdigest()[:6]
     return rid
@@ -26,17 +29,21 @@ def report_id(period: str, basis: str, company: str | None, points: list[str] | 
 
 def generate(period: str | None = None, grain: str = "quarter", basis: str = "prior", company: str | None = None,
              polish: bool | None = None, tts_provider: str | None = None, progress=None, *,
-             prompt: str | None = None, points: list[str] | None = None) -> dict:
+             prompt: str | None = None, points: list[str] | None = None, narrator: str | None = None) -> dict:
     """Render one video. With ``points`` (and an optional ``prompt``) it is a custom story, one chapter per point."""
     engine = get_engine()
     p = engine.period(period, grain)
     points = [x for x in (points or []) if x and x.strip()] or None
-    rid = report_id(p.label, basis, company, points, prompt)
+    if narrator and narrator not in tts.NARRATORS:
+        raise ValueError(f"Unknown narrator '{narrator}'. Use one of: {', '.join(tts.NARRATORS)}")
+    rid = report_id(p.label, basis, company, points, prompt, narrator)
     out = REPORTS_DIR / rid
     started = time.time()
     if progress:
         progress(0.02, "Computing KPIs and drivers")
     report = build_report(engine, p, basis, company, prompt=prompt, points=points)
+    if narrator:
+        report["voice"] = tts.NARRATORS[narrator]["voice"]
     log: list[str] = []
     use_llm = llm.llm_enabled() if polish is None else polish
     if use_llm:
@@ -49,6 +56,7 @@ def generate(period: str | None = None, grain: str = "quarter", basis: str = "pr
     meta = {"id": rid, "entity": report["entity"], "period": p.label, "period_display": p.display,
             "compare_display": report["compare_display"], "basis": basis, "company": company,
             "title": report["title"], "prompt": report["prompt"], "points": report["points"],
+            "narrator": narrator or "indian_english", "narrator_label": tts.NARRATORS[narrator or "indian_english"]["label"],
             "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "seconds_to_build": round(time.time() - started, 1),
             "narration_log": log, **result}
     (out / "meta.json").write_text(json.dumps(meta, indent=1))

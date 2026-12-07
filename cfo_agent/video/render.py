@@ -117,7 +117,7 @@ def _render_slides(report: dict, out_dir: Path, provider: str | None = None, pro
             n += 1
             if progress:
                 progress(n / total_sentences, f"Slide {i}/{len(slides)}: {slide['title']}")
-            audio = tts.synth(sentence, work / f"a_{i:02d}_{j:02d}", provider)
+            audio = tts.synth(sentence, work / f"a_{i:02d}_{j:02d}", provider, report.get("voice"))
             dur = _duration(audio) + PAD
             seg = work / f"s_{i:02d}_{j:02d}.mp4"
             audio_f = f"[1:a]aresample=44100,apad=pad_dur={PAD}[a]"

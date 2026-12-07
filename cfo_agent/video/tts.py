@@ -67,12 +67,47 @@ def _speakable(text: str) -> str:
     return t.replace("EBITDA", "ee-bit-dah").replace(" vs ", " versus ")
 
 
-def synth(text: str, out_base: Path, provider: str | None = None) -> Path:
+# Narrator choices for the video (macOS voices). A Hindi voice reading English gives Hindi-accented English.
+NARRATORS = {
+    "indian_english": {"voice": "Aman (English (India))", "label": "Indian English"},
+    "hindi_accent": {"voice": "Lekha", "label": "Hindi accent", "words": True},
+}
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def _int_words(n: int) -> str:
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + ("" if n % 10 == 0 else " " + _ONES[n % 10])
+    if n < 1000:
+        return _ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " and " + _int_words(n % 100))
+    for size, name in ((10**9, "billion"), (10**6, "million"), (1000, "thousand")):
+        if n >= size:
+            rest = n % size
+            return _int_words(n // size) + " " + name + ("" if rest == 0 else (" and " if rest < 100 else " ") + _int_words(rest))
+    return str(n)
+
+
+def _num_words(text: str) -> str:
+    """'14.7' -> 'fourteen point seven', '2026' -> 'twenty twenty-six' (years), so a non-English voice says English numbers."""
+    def one(m):
+        whole, frac = m.group(1).replace(",", ""), m.group(2)
+        n = int(whole)
+        w = (_int_words(n // 100) + " " + _int_words(n % 100)) if 1990 <= n <= 2099 and not frac else _int_words(n)
+        return w + (" point " + " ".join(_ONES[int(d)] for d in frac) if frac else "")
+    return re.sub(r"(\d+(?:,\d{3})*)(?:\.(\d+))?", one, text)
+
+
+def synth(text: str, out_base: Path, provider: str | None = None, voice: str | None = None) -> Path:
     provider = provider or pick_provider()
     spoken = _speakable(text)
     if provider == "say":
         path = out_base.with_suffix(".aiff")
-        voice = os.environ.get("CFO_VOICE") or _best_voice()
+        voice = voice or os.environ.get("CFO_VOICE") or _best_voice()
+        if any(n.get("words") and n["voice"] == voice for n in NARRATORS.values()):
+            spoken = _num_words(spoken.replace("%", " percent"))
         subprocess.run(["say", "-v", voice, "-r", os.environ.get("CFO_VOICE_RATE", "188"), "-o", str(path), spoken], check=True)
         return path
     if provider == "espeak":
