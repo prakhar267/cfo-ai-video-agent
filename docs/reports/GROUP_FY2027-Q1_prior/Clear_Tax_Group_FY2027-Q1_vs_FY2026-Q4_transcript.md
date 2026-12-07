@@ -1,29 +1,41 @@
 # Clear Tax Group - Q1 FY2027 vs Q4 FY2026
 
-## At a glance
+## The big question
 
-Here is your Q1 FY2027 summary for Clear Tax Group, compared with last quarter. Revenue grew 8.2% to $3.98M, and net profit fell 4.4% to $685.2K, a net margin of 17.2%.
+Revenue grew 8.2%. So profit grew 8.2% too, right? Not quite. Net profit fell 4.4%. Where did the money go? Let's find out.
 
-## Profit and loss
+## The scorecard
 
-Gross profit rose to $2.32M, a gross margin of 58.5%, down 0.4 points. Operating expenses rose 18.5% on last quarter, and now take 32.3% of revenue. August was the strongest month, with revenue of $1.35M.
+Here's the scorecard for Clear Tax Group. Revenue: $3.98M, up 8.2%. Gross profit: $2.32M, a 58.5% margin. Operating expenses: $1.29M, up 18.5%. Net profit: $685.2K, a 17.2% margin, down 2.3 points. Put simply: out of every $100 a client paid, you kept $17.
 
-## Operating expenses
+## Month by month
 
-Operating expenses rose $200.5K to $1.29M. The biggest change was Employee Costs, up $131.5K or 17.3%, mostly wages and salaries at Company A. Marketing was next, up $28.2K.
+Was it steady, or one lucky month? August was the best month, with income of $1.35M. Income held steady, from $1.32M in July to $1.31M in September. And net margin slipped from 18.3% to 16.2%. Add it all up, and net profit for Q1 FY2027 is $685.2K.
 
-## Cost of sales
+## Where the money went
 
-Cost of sales rose 9.1% to $1.65M, or 41.5% of revenue. Contractor Costs moved the most, up $107.1K.
+So what did you spend it on? Operating expenses took $32 of every $100 of revenue, and $22 of that was wages and super. The biggest change? Employee Costs, up $131.5K, or 17.3%, mostly wages and salaries at Company A. Marketing came next, up $28.2K.
 
-## Money owed to us
+## The cost of delivering
 
-Customers owe $1.40M at the end of September 2026, and $556.3K, or 40%, is overdue. $122.1K has been waiting for more than 60 days. On average customers take 32 days to pay, faster than 35 days in June 2026.
+What did it cost to deliver the work? Cost of sales was $1.65M, 42% of revenue, up 9.1%. Subcontractors is the biggest piece, $1.19M, and moved the most, up $107.1K.
 
-## Top customers
+## Money owed to you
 
-Your top five customers brought in 13% of revenue. Brightwater Holdings is the largest at $153.2K, and still owes $52.5K.
+Now, have you actually been paid? Not all of it. Customers owe you $1.40M, and $556.3K of it, 40%, is overdue. $122.1K is more than 60 days late. Customers take 32 days to pay, on average, faster than 35 days before. Jacaranda Family Trust, at Company A, owes the most, $56.6K.
 
-## What to watch
+## Who pays the bills
 
-Marketing is up 58.5% and Employee Costs is up 17.3%, well outside the usual pattern for this time of year, so management should confirm why. Ask the AI analyst below this video if you want to go deeper.
+So who pays the bills? Your top five customers brought in 13% of all revenue. Brightwater Holdings leads with $153.2K, 3.9% of revenue, and still owes you $52.5K. Revenue is well spread, so no single customer can make or break the year.
+
+## The twist
+
+Here's the twist. Revenue grew 8.2%, but operating expenses grew 18.5%. The biggest part was Employee Costs, up $131.5K. That's why profit went backwards. One more thing: Marketing is up 58.5%, against a usual 8.2%. Someone should explain why.
+
+## Three things to remember
+
+Three things to remember. One: revenue up 8.2% to $3.98M. Two: operating expenses up 18.5%, led by Employee Costs. Three: $556.3K overdue, and 32 days to get paid.
+
+## Your next step
+
+Your next step? Ask the AI assistant, right below this video, why Employee Costs moved. Know the reason? Add it, so next month's video explains the why.

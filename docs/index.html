@@ -53,6 +53,16 @@ h1.hl{margin:0 0 20px;font-size:32px;line-height:1.2;letter-spacing:-.025em;font
 .screen{background:#0b1222;position:relative}
 .screen video{width:100%;aspect-ratio:16/9;display:block;background:#0b1222}
 .ph{aspect-ratio:16/9;display:grid;place-items:center;color:#9fb0cf}
+.pres{position:relative;aspect-ratio:16/9;background:#f4f6fb;overflow:hidden;display:none}
+.pres img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.pres img.on{opacity:1;animation:kb 14s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.045)}}
+.pres .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);color:var(--ink);font-size:clamp(13px,1.6vw,19px);line-height:1.4;padding:12px 22px;text-align:center;border-top:1px solid var(--line);min-height:20%;display:grid;place-items:center}
+.pres .cap b{color:var(--blue)}
+.pctl{position:absolute;left:12px;top:12px;display:flex;gap:6px;z-index:2}
+.pctl button{width:36px;height:36px;border-radius:50%;border:0;background:rgba(15,26,51,.85);color:#fff;cursor:pointer;display:grid;place-items:center}
+.pbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:transparent;z-index:2}.pbar div{height:100%;width:0;background:var(--blue);transition:width .4s}
+.ptag{position:absolute;right:12px;top:12px;z-index:2;background:rgba(15,26,51,.85);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px}
 .chs{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;border-top:1px solid var(--line);scrollbar-width:thin}
 .chp{flex:0 0 150px;cursor:pointer;border-radius:12px;padding:6px;border:1px solid transparent;transition:.15s}
 .chp:hover{background:var(--card2)}.chp.on{border-color:var(--blue);background:var(--sky)}
@@ -95,8 +105,10 @@ h1.hl{margin:0 0 20px;font-size:32px;line-height:1.2;letter-spacing:-.025em;font
 .chips.v button{border-color:#c7d7fe;background:var(--sky);color:var(--blue);font-weight:500}
 .composer{margin:8px 18px 18px;display:flex;gap:6px;align-items:center;border:1.5px solid var(--line2);border-radius:16px;padding:5px 5px 5px 14px;background:#fff;transition:.15s}
 .composer:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--sky)}
-.composer input{flex:1;border:0;outline:0;background:none;min-width:0;font-size:15px}
-.composer input::placeholder{color:var(--dim)}
+.composer textarea{flex:1;border:0;outline:0;background:none;min-width:0;font-size:15px;resize:none;max-height:150px;padding:9px 0;line-height:1.4}
+.composer textarea::placeholder{color:var(--dim)}
+.mkvid{display:flex;align-items:center;gap:8px;margin:0 18px 2px;font-size:12.5px;color:var(--muted)}
+.mkvid button{border:1px dashed #9db4f5;background:var(--sky);color:var(--blue);border-radius:10px;padding:5px 10px;font-weight:600;font-size:12.5px;cursor:pointer}
 .ib{width:40px;height:40px;border-radius:12px;border:0;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
 .send{background:var(--blue);color:#fff}
 .mic{background:var(--card2);color:var(--muted)}.mic.rec{background:var(--badbg);color:var(--bad);animation:glow2 1s infinite}
@@ -210,10 +222,12 @@ dialog::backdrop{background:rgba(15,23,42,.35);backdrop-filter:blur(3px)}
   <div class="hero">
     <div class="c vcard" id="studio">
       <div class="vtop">
-        <div><span class="kick"><i></i>Video briefing · about 2 minutes</span><h2 id="vtitle">Loading…</h2></div>
+        <div><span class="kick"><i></i>Video briefing · explained like a story</span><h2 id="vtitle">Loading…</h2></div>
         <div class="picks" id="picks"></div>
       </div>
-      <div class="screen"><video id="video" controls preload="metadata" playsinline style="display:none"></video><div class="ph" id="ph">Loading the latest briefing…</div></div>
+      <div class="screen"><video id="video" controls preload="metadata" playsinline style="display:none"></video>
+        <div class="pres" id="pres"><div class="pctl"><button id="pPlay" aria-label="Play or pause">▶</button><button id="pNext" aria-label="Next chapter">⏭</button></div><span class="ptag">Live presentation · narrated by your browser</span><div id="pImgs"></div><div class="cap" id="pCap"></div><div class="pbar"><div id="pBar"></div></div></div>
+        <div class="ph" id="ph">Loading the latest briefing…</div></div>
       <div class="chs" id="chs"></div>
       <div class="vmeta"><small id="vsub"></small><div class="row"><button class="btn sm pri" id="gen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Make a new briefing</button><a class="btn sm" id="dl" download>Download</a></div></div>
       <div class="job" id="job"><div class="t"><span id="jobMsg">Starting</span><span id="jobPct">0%</span></div><div class="track"><div id="jobBar"></div></div></div>
@@ -228,7 +242,8 @@ dialog::backdrop{background:rgba(15,23,42,.35);backdrop-filter:blur(3px)}
           <span class="lbl" id="vqLbl">Questions about this video</span><div class="chips v" id="vchips"></div>
           <span class="lbl" id="gqLbl">Or ask anything</span><div class="chips" id="gchips"></div>
         </div>
-        <form class="composer" id="ask"><input id="q" placeholder="Ask about revenue, costs, profit…" autocomplete="off"><button type="button" class="ib mic" id="mic" aria-label="Speak your question" title="Speak your question"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="ib send" aria-label="Send"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+        <div class="mkvid"><button type="button" id="mkvid">＋ Make a video from my points</button><span id="mkvidHint">type a brief and bullet points</span></div>
+        <form class="composer" id="ask"><textarea id="q" rows="1" placeholder="Ask about revenue, costs, profit…" autocomplete="off"></textarea><button type="button" class="ib mic" id="mic" aria-label="Speak your question" title="Speak your question"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="ib send" aria-label="Send"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
       </aside>
     </div>
   </div>
@@ -348,14 +363,16 @@ const sget = f => SC[f] || (SC[f] = fetch('data/' + f).then(r => { if (!r.ok) th
 // With window.CFO_API set, dashboard, chat and reasons go to the hosted engine; saved answers are the fallback.
 async function liveTry(u, body){
   if (!window.CFO_API || S.live === false) return null;
-  let r; try { r = await fetch(window.CFO_API + u, {...(body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {}), signal:AbortSignal.timeout(body ? 25000 : 15000)}); }
-  catch (e) { S.live = false; return null; }
-  const j = await r.json().catch(() => ({})); if (!r.ok) { if (r.status >= 500) { S.live = false; return null; } throw new Error(j.detail || r.statusText); }
+  const sb = u.startsWith('/api/storyboard');  // a slow build must not switch the whole page to saved answers
+  let r; try { r = await fetch(window.CFO_API + u, {...(body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {}), signal:AbortSignal.timeout(sb ? 60000 : body ? 25000 : 15000)}); }
+  catch (e) { if (sb) throw new Error('The presentation took too long to build. Please try again.'); S.live = false; return null; }
+  const j = await r.json().catch(() => ({})); if (!r.ok) { if (r.status >= 500 && !sb) { S.live = false; return null; } throw new Error(j.detail || r.statusText); }
   S.live = true; return j;
 }
 async function demo(u, body){
   const [path, qs] = u.split('?'), P = new URLSearchParams(qs || '');
-  if (['/api/meta', '/api/overview', '/api/chat', '/api/commentary'].includes(path)) { const L = await liveTry(u, body); if (L) return L; }
+  if (['/api/meta', '/api/overview', '/api/chat', '/api/commentary', '/api/storyboard'].includes(path)) { const L = await liveTry(u, body); if (L) return L; }
+  if (path === '/api/storyboard') throw new Error('Live presentations need the hosted engine, which is unreachable right now.');
   if (path === '/api/meta') return sget('meta.json');
   if (path === '/api/reports' && !body) return sget('reports.json');
   if (path === '/api/jobs') return [];
@@ -496,13 +513,14 @@ function seg(id, key, cb){ $$(`#${id} button`).forEach(b => b.onclick = () => { 
 function fillPeriods(){ $('#period').innerHTML = S.meta.periods[S.grain].map(p => `<option value="${p.label}">${p.display}</option>`).join(''); }
 
 /* ---------- video ---------- */
-const repName = r => `${r.entity.replace(' Pty Ltd', '').replace('Clear Tax ', '')} · ${r.period_display.split(' (')[0].replace('FY20', 'FY')}`;
+const repName = r => r.points ? `Custom · ${(r.title || 'your points').slice(0, 28)}` : `${r.entity.replace(' Pty Ltd', '').replace('Clear Tax ', '')} · ${r.period_display.split(' (')[0].replace('FY20', 'FY')}`;
 const repCtx = r => `${r.period_display}${r.basis === 'yoy' ? ' vs last year' : ''}${r.company ? ' for company ' + r.company : ''}`;
 async function show(r, play){
+  stopPres(); $('#pres').style.display = 'none';
   S.rep = r; const base = `${RBASE}${r.id}/`, v = $('#video');
   $$('.pick').forEach(p => p.classList.toggle('on', p.dataset.id === r.id));
   $('#ph').style.display = 'none'; v.style.display = 'block'; if (!v.src.endsWith(r.video)) { v.poster = base + r.slides[0]; v.src = base + r.video; }
-  $('#vtitle').textContent = `${r.entity.replace(' Pty Ltd', '')}: ${r.period_display} vs ${r.compare_display}`;
+  $('#vtitle').textContent = r.points ? (r.title || 'Your custom briefing') : `${r.entity.replace(' Pty Ltd', '')}: ${r.period_display} vs ${r.compare_display}`;
   $('#vsub').textContent = `${fmtT(r.duration_s)} · ${r.slides.length} chapters · made ${r.generated_at.slice(0, 10)}`;
   $('#dl').href = base + r.video;
   const [rep, srt] = await Promise.all([fetch(base + 'report.json').then(x => x.json()), fetch(base + r.srt).then(x => x.text())]);
@@ -527,7 +545,7 @@ async function loadLib(){
   $('#libSub').textContent = `${reps.length} briefing${reps.length === 1 ? '' : 's'} · click to watch`;
   $('#picks').innerHTML = S.reps.slice(0, 4).map(r => `<button class="pick" data-id="${r.id}">${esc(repName(r))}</button>`).join('');
   $$('.pick').forEach(b => b.onclick = () => show(S.reps.find(r => r.id === b.dataset.id), true));
-  $('#lib').innerHTML = S.reps.map((r, i) => `<div class="c rep" data-i="${i}"><img src="${RBASE}${r.id}/${r.slides[0]}" alt="" loading="lazy"><div><b>${esc(r.entity.replace(' Pty Ltd', ''))}</b><small>${esc(r.period_display)} vs ${esc(r.compare_display)} · ${fmtT(r.duration_s)}</small></div></div>`).join('') || '<div class="empty">No briefings yet.</div>';
+  $('#lib').innerHTML = S.reps.map((r, i) => `<div class="c rep" data-i="${i}"><img src="${RBASE}${r.id}/${r.slides[0]}" alt="" loading="lazy"><div><b>${esc(r.points ? (r.title || 'Custom briefing') : r.entity.replace(' Pty Ltd', ''))}</b><small>${esc(r.period_display)} vs ${esc(r.compare_display)} · ${fmtT(r.duration_s)}</small></div></div>`).join('') || '<div class="empty">No briefings yet.</div>';
   $$('.rep').forEach(e => e.onclick = () => show(S.reps[+e.dataset.i], true));
   if (S.reps.length) show(S.reps[0]); else $('#ph').textContent = 'No briefing yet. Click "Make a new briefing".';
 }
@@ -564,15 +582,66 @@ const closeDrawer = () => document.body.classList.remove('drawer');
 function bubble(role, html){ const d = document.createElement('div'); d.className = 'm ' + (role === 'user' ? 'u' : 'a'); d.innerHTML = html; $('#msgs').appendChild(d); $('#msgs').scrollTop = 1e9; return d; }
 async function ask(q, label){
   if (!document.body.classList.contains('drawer') && !inView($('#asst'))) openDrawer();
-  bubble('user', esc(label || q) + (label ? `<span class="ctx">about ${esc(repName(S.rep))}</span>` : '')); S.history.push({role:'user', content:q});
+  bubble('user', esc(label || q).replace(/\n/g, '<br>') + (label ? `<span class="ctx">about ${esc(repName(S.rep))}</span>` : '')); S.history.push({role:'user', content:q});
   const w = bubble('a', '<div class="typing"><span></span><span></span><span></span></div>'); $('#orb').classList.add('busy');
   try { const r = await api('/api/chat', {messages:S.history, lang:S.lang}); S.history.push({role:'assistant', content:r.reply});
     w.innerHTML = md(r.reply);
-    if (r.tool_calls.some(t => t.name === 'generate_video_report')) {
-      if (STATIC) { const m = S.reps.find(x => q.toLowerCase().includes(x.period_display.toLowerCase())) || S.reps.find(x => /q1 fy2027/i.test(q) && x.period === 'FY2027-Q1') || S.reps[0]; if (m) show(m, true); } else pollJobs(); }
+    if (r.tool_calls.some(t => t.name === 'generate_video_report')) handleVideo(r.video || {}, q);
   } catch (e) { w.innerHTML = 'Sorry, something went wrong: ' + esc(e.message); }
   $('#orb').classList.remove('busy'); $('#msgs').scrollTop = 1e9;
 }
+/* ---------- making videos from chat ---------- */
+async function handleVideo(vd, q){
+  if (vd.storyboard_request) {  // hosted: no video renderer, so the browser presents the slides and reads the script
+    toast('Building your presentation…'); $('#orb').classList.add('busy');
+    try { present(await api('/api/storyboard', vd.storyboard_request)); } catch (e) { toast(e.message); }
+    $('#orb').classList.remove('busy'); return; }
+  if (!STATIC && (vd.status === 'queued' || vd.status === 'running')) { pollJobs(); return; }  // being rendered now
+  if (vd.report_id || vd.ready_made || STATIC) {  // a ready-made briefing that matches
+    const m = S.reps.find(x => x.id === vd.report_id) || (/points?|:\s|\n\s*[-*•\d]/i.test(q) && S.reps.find(x => x.points)) ||
+      S.reps.find(x => q.toLowerCase().includes(x.period_display.toLowerCase())) || S.reps.find(x => /q1 fy2027/i.test(q) && x.period === 'FY2027-Q1') || S.reps[0];
+    if (m) show(m, true); return; }
+}
+const P = {sb:null, i:0, j:0, playing:false, total:0, done:0};
+function pickVoice(){ const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  const pref = ['Google UK English Female', 'Microsoft Aria', 'Samantha', 'Karen', 'Google US English', 'Daniel'];
+  return pref.map(n => vs.find(v => v.name.includes(n))).find(Boolean) || vs[0] || null; }
+function stopPres(){ P.playing = false; if (window.speechSynthesis) speechSynthesis.cancel(); const b = $('#pPlay'); if (b) b.textContent = '▶'; }
+function present(sb){
+  const v = $('#video'); v.pause(); v.style.display = 'none'; $('#ph').style.display = 'none'; $('#pres').style.display = 'block';
+  $$('.pick').forEach(p => p.classList.remove('on'));
+  P.sb = sb; P.i = 0; P.j = 0; P.total = sb.slides.reduce((a, s) => a + s.narration.length, 0); P.done = 0;
+  S.rep = {id:'live', entity:sb.entity || 'Clear Tax Group', period_display:sb.period_display, compare_display:sb.compare_display, basis:sb.basis, company:sb.company, title:sb.title, points:true};
+  $('#vtitle').textContent = sb.title || `${sb.entity}: ${sb.period_display} vs ${sb.compare_display}`;
+  $('#vsub').textContent = `${sb.slides.length} chapters · built just now from the live numbers`; $('#dl').removeAttribute('href');
+  $('#pImgs').innerHTML = sb.slides.map((s, i) => `<img src="${s.image}" alt="${esc(s.title)}" data-i="${i}">`).join('');
+  $('#chs').innerHTML = sb.slides.map((s, i) => `<div class="chp" data-i="${i}"><img src="${s.image}" alt=""><b>${esc(s.title)}</b><small>Chapter ${i + 1}</small></div>`).join('');
+  $$('.chp').forEach(e => e.onclick = () => { goSlide(+e.dataset.i); playPres(); });
+  let n = 0; $('#trans').innerHTML = sb.slides.map(s => `<h4>${esc(s.title)}</h4>` + s.narration.map(t => `<span data-c="${n++}">${esc(t)}</span>`).join(' ')).join('');
+  S.follow = (sb.followups && sb.followups.length ? sb.followups : VFOLLOW).slice(0, 5); renderChips();
+  $('#pPlay').onclick = () => P.playing ? stopPres() : playPres();
+  $('#pNext').onclick = () => { goSlide(Math.min(P.i + 1, sb.slides.length - 1)); if (P.playing) { speechSynthesis.cancel(); } };
+  goSlide(0); $('#studio').scrollIntoView({block:'start'}); playPres();
+}
+function goSlide(i){ P.i = i; P.j = 0; P.done = P.sb.slides.slice(0, i).reduce((a, s) => a + s.narration.length, 0);
+  $$('#pImgs img').forEach(im => { const on = +im.dataset.i === i; im.classList.toggle('on', on); if (on) { im.style.animation = 'none'; im.offsetHeight; im.style.animation = ''; } });
+  $$('.chp').forEach((e, k) => e.classList.toggle('on', k === i)); sayLine(); }
+function sayLine(){
+  const s = P.sb.slides[P.i], t = s.narration[P.j] || ''; $('#pCap').textContent = t;
+  const idx = P.done + P.j; $$('#trans [data-c]').forEach(e => { const on = +e.dataset.c === idx; if (on) e.scrollIntoView({block:'nearest'}); e.classList.toggle('cur', on); });
+  $('#pBar').style.width = (idx / Math.max(1, P.total) * 100) + '%';
+  if (!P.playing || !window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(t); const vo = pickVoice(); if (vo) u.voice = vo; u.rate = 1.02;
+  u.onend = () => { if (!P.playing) return; P.j++;
+    if (P.j < s.narration.length) sayLine();
+    else if (P.i < P.sb.slides.length - 1) goSlide(P.i + 1);
+    else { stopPres(); $('#pBar').style.width = '100%'; toast('End of presentation. Ask a follow-up question.'); } };
+  speechSynthesis.speak(u);
+}
+function playPres(){ if (!window.speechSynthesis) { toast('This browser cannot read aloud; follow the captions.'); return; }
+  speechSynthesis.cancel(); P.playing = true; $('#pPlay').textContent = '❚❚'; sayLine(); }
+const VID_TEMPLATE = 'Make a video for the board on Q1 FY2027 with these points:\n- Revenue growth came from new advisory clients\n- Wages went up after the July hiring\n- We must chase overdue invoices';
+
 function setupMic(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition, b = $('#mic');
   if (!SR) { b.style.display = 'none'; return; }
@@ -607,9 +676,15 @@ async function init(){
   $('#company').onchange = loadOverview;
   $$('#mtabs button').forEach(b => b.onclick = () => setMetric(b.dataset.k));
   $$('#mvTabs button').forEach(b => b.onclick = () => { $$('#mvTabs button').forEach(x => x.classList.toggle('on', x === b)); S.mover = b.dataset.m; drawMovers(); });
-  $('#gen').onclick = async () => { try { await api('/api/reports', {period:$('#period').value, grain:S.grain, basis:S.basis, company:$('#company').value || null}); if (!STATIC) pollJobs(); } catch (e) { toast(e.message); } };
+  $('#gen').onclick = async () => { const req = {period:$('#period').value, grain:S.grain, basis:S.basis, company:$('#company').value || null};
+    if (S.meta.render === false) return handleVideo({storyboard_request:req}, '');
+    try { await api('/api/reports', req); if (!STATIC) pollJobs(); } catch (e) { toast(e.message); } };
   renderChips(); bubble('a', md(UI[S.lang].hi));
-  $('#ask').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (q) { $('#q').value = ''; ask(q); } };
+  const grow = () => { const t = $('#q'); t.style.height = 'auto'; t.style.height = Math.min(150, t.scrollHeight) + 'px'; };
+  $('#q').addEventListener('input', grow);
+  $('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#ask').requestSubmit(); } });
+  $('#ask').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (q) { $('#q').value = ''; grow(); ask(q); } };
+  $('#mkvid').onclick = () => { if (!document.body.classList.contains('drawer') && !inView($('#asst'))) openDrawer(); $('#q').value = VID_TEMPLATE; grow(); $('#q').focus(); $('#q').setSelectionRange(0, VID_TEMPLATE.indexOf(':') + 1); };
   $('#fab').onclick = () => { openDrawer(); setTimeout(() => $('#q').focus(), 200); }; $('#close').onclick = closeDrawer; $('#scrim').onclick = closeDrawer;
   $('#navWhy').onclick = e => { e.preventDefault(); openWhy(); };
   setupMic();

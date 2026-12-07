@@ -69,7 +69,8 @@ def test_history_rank(e):
 def test_report_has_all_slides(e):
     rep = build_report(e, e.period("FY2027-Q1"))
     keys = [s["key"] for s in rep["slides"]]
-    assert keys == ["kpis", "pnl", "opex", "cos", "receivables", "customers", "watch"]  # page 4 of the CFO dashboard
+    # hook, the six sections of dashboard page 4 in order, then twist, recap and next step
+    assert keys == ["hook", "kpis", "pnl", "opex", "cos", "receivables", "customers", "twist", "recap", "cta"]
     assert all(s["narration"] for s in rep["slides"])
 
 

@@ -1,29 +1,41 @@
 # Company A Pty Ltd - FY2027 YTD (to Nov 2026) vs FY2026 YTD (to Nov 2025)
 
-## At a glance
+## The big question
 
-Here is your FY2027 to date summary for Company A Pty Ltd, compared with the same period last year. Revenue grew 14.7% to $2.72M, and net profit rose 11.0% to $471.8K, a net margin of 17.4%.
+Revenue grew 14.7%. So profit grew 14.7% too, right? Not quite. Net profit grew 11.0%. Where did the money go? Let's find out.
 
-## Profit and loss
+## The scorecard
 
-Gross profit rose to $1.63M, a gross margin of 59.9%, up 1.7 points. Operating expenses rose 24.3% on the same period last year, and now take 33.6% of revenue. August was the strongest month, with revenue of $573.7K.
+Here's the scorecard for Company A. Revenue: $2.72M, up 14.7%. Gross profit: $1.63M, a 59.9% margin. Operating expenses: $914.4K, up 24.3%. Net profit: $471.8K, a 17.4% margin, down 0.6 points. Put simply: out of every $100 a client paid, you kept $17.
 
-## Operating expenses
+## Month by month
 
-Operating expenses rose $178.9K to $914.4K. The biggest change was Employee Costs, up $155.2K or 31.2%, mostly wages and salaries.
+Was it steady, or one lucky month? August was the best month, with income of $573.7K. Income slipped from $554.3K in July to $490.6K in November. And net margin slipped from 19.8% to 11.4%. Add it all up, and net profit for FY2027 to date is $471.8K.
 
-## Cost of sales
+## Where the money went
 
-Cost of sales rose 10.0% to $1.09M, or 40.1% of revenue. Contractor Costs moved the most, up $57.6K.
+So what did you spend it on? Operating expenses took $34 of every $100 of revenue, and $24 of that was wages and super. The biggest change? Employee Costs, up $155.2K, or 31.2%, mostly wages and salaries.
 
-## Money owed to us
+## The cost of delivering
 
-Customers owe $575.7K at the end of November 2026, and $256.3K, or 45%, is overdue. $57.6K has been waiting for more than 60 days. On average customers take 33 days to pay, slower than 30 days in November 2025.
+What did it cost to deliver the work? Cost of sales was $1.09M, 40% of revenue, up 10.0%. Subcontractors is the biggest piece, $773.7K, and moved the most, up $57.6K.
 
-## Top customers
+## Money owed to you
 
-Your top five customers brought in 25% of revenue. Jacaranda Family Trust is the largest at $181.9K, and still owes $46.0K.
+Now, have you actually been paid? Not all of it. Customers owe you $575.7K, and $256.3K of it, 45%, is overdue. $57.6K is more than 60 days late. Customers take 33 days to pay, on average, slower than 30 days before. Jacaranda Family Trust owes the most, $46.0K.
 
-## What to watch
+## Who pays the bills
 
-Operating expenses grew 24.3% while revenue grew 14.7%, so costs are rising faster than sales. Ask the AI analyst below this video if you want to go deeper.
+So who pays the bills? Your top five customers brought in 25% of all revenue. Jacaranda Family Trust leads with $181.9K, 6.7% of revenue, and still owes you $46.0K. A healthy spread, but worth watching.
+
+## The twist
+
+Here's the twist. Revenue grew 14.7%, but operating expenses grew 24.3%. The biggest part was Employee Costs, up $155.2K. That's where the extra money went.
+
+## Three things to remember
+
+Three things to remember. One: revenue up 14.7% to $2.72M. Two: operating expenses up 24.3%, led by Employee Costs. Three: $256.3K overdue, and 33 days to get paid.
+
+## Your next step
+
+Your next step? Ask the AI assistant, right below this video, why Employee Costs moved. Know the reason? Add it, so next month's video explains the why.

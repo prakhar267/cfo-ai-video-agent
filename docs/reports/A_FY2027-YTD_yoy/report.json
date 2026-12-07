@@ -10,11 +10,43 @@
  "compare_name": "the same period last year",
  "slides": [
   {
-   "key": "kpis",
-   "title": "At a glance",
+   "key": "hook",
+   "kind": "card",
+   "title": "The big question",
    "narration": [
-    "Here is your FY2027 to date summary for Company A Pty Ltd, compared with the same period last year.",
-    "Revenue grew 14.7% to $2.72M, and net profit rose 11.0% to $471.8K, a net margin of 17.4%."
+    "Revenue grew 14.7%.",
+    "So profit grew 14.7% too, right?",
+    "Not quite. Net profit grew 11.0%.",
+    "Where did the money go? Let's find out."
+   ],
+   "data": {
+    "style": "hook",
+    "kicker": "COMPANY A \u00b7 FY2027 TO DATE",
+    "lines": [
+     [
+      "Revenue +14.7%",
+      "blue"
+     ],
+     [
+      "Profit +11.0%",
+      "orange"
+     ]
+    ],
+    "q": "So where did the extra money go?"
+   },
+   "image": "slide_01.png"
+  },
+  {
+   "key": "kpis",
+   "kind": "kpis",
+   "title": "The scorecard",
+   "narration": [
+    "Here's the scorecard for Company A.",
+    "Revenue: $2.72M, up 14.7%.",
+    "Gross profit: $1.63M, a 59.9% margin.",
+    "Operating expenses: $914.4K, up 24.3%.",
+    "Net profit: $471.8K, a 17.4% margin, down 0.6 points.",
+    "Put simply: out of every $100 a client paid, you kept $17."
    ],
    "data": {
     "metrics": {
@@ -120,139 +152,108 @@
      }
     ]
    },
-   "image": "slide_01.png"
+   "chapter": {
+    "n": 1,
+    "title": "The scorecard",
+    "q": "FY2027 to date vs the same period last year"
+   },
+   "image": "slide_02.png"
   },
   {
    "key": "pnl",
-   "title": "Profit and loss",
+   "kind": "pnl",
+   "title": "Month by month",
    "narration": [
-    "Gross profit rose to $1.63M, a gross margin of 59.9%, up 1.7 points.",
-    "Operating expenses rose 24.3% on the same period last year, and now take 33.6% of revenue.",
-    "August was the strongest month, with revenue of $573.7K."
+    "Was it steady, or one lucky month?",
+    "August was the best month, with income of $573.7K.",
+    "Income slipped from $554.3K in July to $490.6K in November.",
+    "And net margin slipped from 19.8% to 11.4%.",
+    "Add it all up, and net profit for FY2027 to date is $471.8K."
    ],
    "data": {
     "months": [
      {
       "ym": 24318,
-      "label": "Jul 26",
+      "label": "Jul",
+      "name": "July",
+      "year": 2026,
       "in_period": true,
       "revenue": 554272.81,
-      "net_profit": 109947.72000000007
+      "operating_expenses": 174177.01,
+      "net_profit": 109947.72000000007,
+      "net_margin": 19.83639067555922
      },
      {
       "ym": 24319,
-      "label": "Aug 26",
+      "label": "Aug",
+      "name": "August",
+      "year": 2026,
       "in_period": true,
       "revenue": 573695.4199999999,
-      "net_profit": 112773.4299999999
+      "operating_expenses": 177943.84,
+      "net_profit": 112773.4299999999,
+      "net_margin": 19.657369759026473
      },
      {
       "ym": 24320,
-      "label": "Sep 26",
+      "label": "Sep",
+      "name": "September",
+      "year": 2026,
       "in_period": true,
       "revenue": 560232.26,
-      "net_profit": 98641.33000000003
+      "operating_expenses": 184482.66,
+      "net_profit": 98641.33000000003,
+      "net_margin": 17.60722061953377
      },
      {
       "ym": 24321,
-      "label": "Oct 26",
+      "label": "Oct",
+      "name": "October",
+      "year": 2026,
       "in_period": true,
       "revenue": 539737.4400000001,
-      "net_profit": 94545.35000000003
+      "operating_expenses": 184506.89,
+      "net_profit": 94545.35000000003,
+      "net_margin": 17.516915261613132
      },
      {
       "ym": 24322,
-      "label": "Nov 26",
+      "label": "Nov",
+      "name": "November",
+      "year": 2026,
       "in_period": true,
       "revenue": 490573.65,
-      "net_profit": 55873.980000000054
+      "operating_expenses": 193282.48,
+      "net_profit": 55873.980000000054,
+      "net_margin": 11.38951918840322
      }
     ],
-    "rows": [
-     [
-      "revenue",
-      {
-       "current": 2718511.58,
-       "previous": 2369720.37,
-       "delta": 348791.20999999996,
-       "pct": 14.718665308177268,
-       "unit": "AUD"
-      }
-     ],
-     [
-      "cost_of_sales",
-      {
-       "current": 1089350.38,
-       "previous": 990380.27,
-       "delta": 98970.10999999987,
-       "pct": 9.993142331076513,
-       "unit": "AUD"
-      }
-     ],
-     [
-      "gross_profit",
-      {
-       "current": 1629161.2000000002,
-       "previous": 1379340.1,
-       "delta": 249821.1000000001,
-       "pct": 18.111639036666887,
-       "unit": "AUD"
-      }
-     ],
-     [
-      "operating_expenses",
-      {
-       "current": 914392.88,
-       "previous": 735491.03,
-       "delta": 178901.84999999998,
-       "pct": 24.324137576497698,
-       "unit": "AUD"
-      }
-     ],
-     [
-      "net_profit",
-      {
-       "current": 471781.8100000002,
-       "previous": 424898.8700000001,
-       "delta": 46882.94000000006,
-       "pct": 11.033905550278362,
-       "unit": "AUD"
-      }
-     ],
-     [
-      "gross_margin",
-      {
-       "current": 59.92842598080823,
-       "previous": 58.20687189349687,
-       "delta": 1.721554087311361,
-       "pct": null,
-       "unit": "pp"
-      }
-     ],
-     [
-      "net_margin",
-      {
-       "current": 17.354416051448275,
-       "previous": 17.930337915776963,
-       "delta": -0.5759218643286879,
-       "pct": null,
-       "unit": "pp"
-      }
-     ]
-    ],
-    "current_label": "FY27 YTD",
-    "compare_label": "FY26 YTD"
+    "totals": {
+     "revenue": 2718511.58,
+     "operating_expenses": 914392.88,
+     "net_profit": 471781.8100000002
+    },
+    "period_label": "FY27 YTD",
+    "period_display": "FY2027 YTD (to Nov 2026)"
    },
-   "image": "slide_02.png"
+   "chapter": {
+    "n": 2,
+    "title": "Month by month",
+    "q": "Was it steady, or one lucky month?"
+   },
+   "image": "slide_03.png"
   },
   {
    "key": "opex",
-   "title": "Operating expenses",
+   "kind": "lines",
+   "title": "Where the money went",
    "narration": [
-    "Operating expenses rose $178.9K to $914.4K.",
-    "The biggest change was Employee Costs, up $155.2K or 31.2%, mostly wages and salaries."
+    "So what did you spend it on?",
+    "Operating expenses took $34 of every $100 of revenue, and $24 of that was wages and super.",
+    "The biggest change? Employee Costs, up $155.2K, or 31.2%, mostly wages and salaries."
    ],
    "data": {
+    "heading": "Operating expenses",
     "metric": {
      "current": 914392.88,
      "previous": 735491.03,
@@ -260,87 +261,96 @@
      "pct": 24.324137576497698,
      "unit": "AUD"
     },
-    "drivers": {
-     "metric": "operating_expenses",
-     "metric_name": "Operating Expenses",
-     "by": "group",
-     "group_filter": null,
-     "period": "FY2027-YTD",
-     "period_display": "FY2027 YTD (to Nov 2026)",
-     "compare_period": "FY2026-YTD",
-     "compare_display": "FY2026 YTD (to Nov 2025)",
-     "compare_name": "the same period last year",
-     "company": "A",
-     "total_current": 914392.88,
-     "total_previous": 735491.03,
-     "total_delta": 178901.84999999998,
-     "total_pct": 24.324137576497698,
-     "items": [
-      {
-       "name": "Employee Costs",
-       "current": 652784.37,
-       "previous": 497547.92,
-       "delta": 155236.45,
-       "pct": 31.200301269473705,
-       "share_of_change": 86.77185283438938,
-       "margin_impact_pp": -3.0165049695099118
-      },
-      {
-       "name": "Professional Fees",
-       "current": 38788.99,
-       "previous": 30908.449999999997,
-       "delta": 7880.540000000001,
-       "pct": 25.496393381098056,
-       "share_of_change": 4.404951653658139,
-       "margin_impact_pp": -0.122538697905958
-      },
-      {
-       "name": "Technology & Software",
-       "current": 63810.83,
-       "previous": 56778.33,
-       "delta": 7032.5,
-       "pct": 12.385887362308823,
-       "share_of_change": 3.930926371080009,
-       "margin_impact_pp": 0.04872196866906146
-      },
-      {
-       "name": "Other Overheads",
-       "current": 44365.91,
-       "previous": 39238.57,
-       "delta": 5127.340000000004,
-       "pct": 13.067091894531334,
-       "share_of_change": 2.866007254815981,
-       "margin_impact_pp": 0.023838551756871773
-      },
-      {
-       "name": "Marketing",
-       "current": 34875.64,
-       "previous": 31670.6,
-       "delta": 3205.040000000001,
-       "pct": 10.119921946537172,
-       "share_of_change": 1.7915074662447603,
-       "margin_impact_pp": 0.053575258822020216
-      },
-      {
-       "name": "Occupancy",
-       "current": 64746.4,
-       "previous": 62911.82,
-       "delta": 1834.5800000000017,
-       "pct": 2.916113379012087,
-       "share_of_change": 1.0254673162966186,
-       "margin_impact_pp": 0.2731347653513738
-      },
-      {
-       "name": "Travel",
-       "current": 15020.74,
-       "previous": 16435.34,
-       "delta": -1414.6000000000004,
-       "pct": -8.607062585866798,
-       "share_of_change": -0.7907128964848605,
-       "margin_impact_pp": 0.1410206495004513
-      }
-     ],
-     "items_omitted": 0
+    "lines": [
+     {
+      "name": "Wages and super",
+      "current": 652784.37,
+      "previous": 497547.92,
+      "accounts": [
+       "Wages and salaries",
+       "Superannuation",
+       "Workcover"
+      ],
+      "delta": 155236.45,
+      "pct": 31.200301269473705,
+      "share_of_revenue": 24.012565361226088
+     },
+     {
+      "name": "Rent and occupancy",
+      "current": 64746.4,
+      "previous": 62911.82,
+      "accounts": [
+       "Rent and occupancy"
+      ],
+      "delta": 1834.5800000000017,
+      "pct": 2.916113379012087,
+      "share_of_revenue": 2.3816856428472524
+     },
+     {
+      "name": "Software and subscriptions",
+      "current": 63810.83,
+      "previous": 56778.33,
+      "accounts": [
+       "Software and subscriptions"
+      ],
+      "delta": 7032.5,
+      "pct": 12.385887362308823,
+      "share_of_revenue": 2.347270854737356
+     },
+     {
+      "name": "Other",
+      "current": 44365.91,
+      "previous": 39238.57,
+      "accounts": [
+       "Other operating expenses"
+      ],
+      "delta": 5127.340000000004,
+      "pct": 13.067091894531334,
+      "share_of_revenue": 1.6319926803475304
+     },
+     {
+      "name": "Professional fees",
+      "current": 38788.99,
+      "previous": 30908.449999999997,
+      "accounts": [
+       "Professional fees"
+      ],
+      "delta": 7880.540000000001,
+      "pct": 25.496393381098056,
+      "share_of_revenue": 1.4268465981667806
+     },
+     {
+      "name": "Marketing",
+      "current": 34875.64,
+      "previous": 31670.6,
+      "accounts": [
+       "Marketing and advertising"
+      ],
+      "delta": 3205.040000000001,
+      "pct": 10.119921946537172,
+      "share_of_revenue": 1.2828946639984518
+     },
+     {
+      "name": "Travel",
+      "current": 15020.74,
+      "previous": 16435.34,
+      "accounts": [
+       "Travel and entertainment"
+      ],
+      "delta": -1414.6000000000004,
+      "pct": -8.607062585866798,
+      "share_of_revenue": 0.5525354429426415
+     }
+    ],
+    "share_of_revenue": 33.6357912442661,
+    "lead": {
+     "name": "Employee Costs",
+     "current": 652784.37,
+     "previous": 497547.92,
+     "delta": 155236.45,
+     "pct": 31.200301269473705,
+     "share_of_change": 86.77185283438938,
+     "margin_impact_pp": -3.0165049695099118
     },
     "why": {
      "account": {
@@ -351,20 +361,29 @@
       "pct": 31.205056297559842,
       "share_of_change": 88.40030160442342,
       "margin_impact_pp": -2.666962363428757
-     }
+     },
+     "company": null
     },
-    "share_of_revenue": 33.6357912442661
+    "color": "blue"
    },
-   "image": "slide_03.png"
+   "chapter": {
+    "n": 3,
+    "title": "Where the money went",
+    "q": "So what did you spend it on?"
+   },
+   "image": "slide_04.png"
   },
   {
    "key": "cos",
-   "title": "Cost of sales",
+   "kind": "lines",
+   "title": "The cost of delivering",
    "narration": [
-    "Cost of sales rose 10.0% to $1.09M, or 40.1% of revenue.",
-    "Contractor Costs moved the most, up $57.6K."
+    "What did it cost to deliver the work?",
+    "Cost of sales was $1.09M, 40% of revenue, up 10.0%.",
+    "Subcontractors is the biggest piece, $773.7K, and moved the most, up $57.6K."
    ],
    "data": {
+    "heading": "Cost of sales",
     "metric": {
      "current": 1089350.38,
      "previous": 990380.27,
@@ -372,63 +391,73 @@
      "pct": 9.993142331076513,
      "unit": "AUD"
     },
-    "drivers": {
-     "metric": "cost_of_sales",
-     "metric_name": "Cost of Sales",
-     "by": "group",
-     "group_filter": null,
-     "period": "FY2027-YTD",
-     "period_display": "FY2027 YTD (to Nov 2026)",
-     "compare_period": "FY2026-YTD",
-     "compare_display": "FY2026 YTD (to Nov 2025)",
-     "compare_name": "the same period last year",
-     "company": "A",
-     "total_current": 1089350.38,
-     "total_previous": 990380.27,
-     "total_delta": 98970.10999999987,
-     "total_pct": 9.993142331076513,
-     "items": [
-      {
-       "name": "Contractor Costs",
-       "current": 773674.74,
-       "previous": 716037.38,
-       "delta": 57637.359999999986,
-       "pct": 8.049490377164386,
-       "share_of_change": 58.237138465340756,
-       "margin_impact_pp": 1.7566151196472535
-      },
-      {
-       "name": "Materials & Delivery",
-       "current": 115428.84,
-       "previous": 85982.7,
-       "delta": 29446.14,
-       "pct": 34.24658681339386,
-       "share_of_change": 29.752558626033696,
-       "margin_impact_pp": -0.6176407077900271
-      },
-      {
-       "name": "Direct Technology Costs",
-       "current": 200246.8,
-       "previous": 188360.19,
-       "delta": 11886.609999999986,
-       "pct": 6.310574437199276,
-       "share_of_change": 12.010302908625647,
-       "margin_impact_pp": 0.5825796754541244
-      }
+    "lines": [
+     {
+      "name": "Subcontractors",
+      "current": 773674.74,
+      "previous": 716037.38,
+      "accounts": [
+       "Subcontractors"
+      ],
+      "delta": 57637.359999999986,
+      "pct": 8.049490377164386,
+      "share_of_revenue": 28.459497678505382
+     },
+     {
+      "name": "Software licences resold",
+      "current": 200246.8,
+      "previous": 188360.19,
+      "accounts": [
+       "Software licences resold"
+      ],
+      "delta": 11886.609999999986,
+      "pct": 6.310574437199276,
+      "share_of_revenue": 7.366045503473632
+     },
+     {
+      "name": "Purchases",
+      "current": 115428.84,
+      "previous": 85982.7,
+      "accounts": [
+       "Direct purchases"
+      ],
+      "delta": 29446.14,
+      "pct": 34.24658681339386,
+      "share_of_revenue": 4.246030837212766
+     }
+    ],
+    "share_of_revenue": 40.07157401919177,
+    "lead": {
+     "name": "Subcontractors",
+     "current": 773674.74,
+     "previous": 716037.38,
+     "accounts": [
+      "Subcontractors"
      ],
-     "items_omitted": 0
+     "delta": 57637.359999999986,
+     "pct": 8.049490377164386,
+     "share_of_revenue": 28.459497678505382
     },
-    "share_of_revenue": 40.07157401919177
+    "why": {},
+    "color": "teal"
    },
-   "image": "slide_04.png"
+   "chapter": {
+    "n": 4,
+    "title": "The cost of delivering",
+    "q": "What did it cost to deliver the work?"
+   },
+   "image": "slide_05.png"
   },
   {
    "key": "receivables",
-   "title": "Money owed to us",
+   "kind": "receivables",
+   "title": "Money owed to you",
    "narration": [
-    "Customers owe $575.7K at the end of November 2026, and $256.3K, or 45%, is overdue.",
-    "$57.6K has been waiting for more than 60 days.",
-    "On average customers take 33 days to pay, slower than 30 days in November 2025."
+    "Now, have you actually been paid?",
+    "Not all of it. Customers owe you $575.7K, and $256.3K of it, 45%, is overdue.",
+    "$57.6K is more than 60 days late.",
+    "Customers take 33 days to pay, on average, slower than 30 days before.",
+    "Jacaranda Family Trust owes the most, $46.0K."
    ],
    "data": {
     "receivables": {
@@ -1346,14 +1375,22 @@
      }
     }
    },
-   "image": "slide_05.png"
+   "chapter": {
+    "n": 5,
+    "title": "Money owed to you",
+    "q": "Now, have you actually been paid?"
+   },
+   "image": "slide_06.png"
   },
   {
    "key": "customers",
-   "title": "Top customers",
+   "kind": "customers",
+   "title": "Who pays the bills",
    "narration": [
-    "Your top five customers brought in 25% of revenue.",
-    "Jacaranda Family Trust is the largest at $181.9K, and still owes $46.0K."
+    "So who pays the bills?",
+    "Your top five customers brought in 25% of all revenue.",
+    "Jacaranda Family Trust leads with $181.9K, 6.7% of revenue, and still owes you $46.0K.",
+    "A healthy spread, but worth watching."
    ],
    "data": {
     "top": {
@@ -1405,30 +1442,74 @@
     },
     "lost_customer_revenue": 16226.0
    },
-   "image": "slide_06.png"
+   "chapter": {
+    "n": 6,
+    "title": "Who pays the bills",
+    "q": "So who pays the bills?"
+   },
+   "image": "slide_07.png"
   },
   {
-   "key": "watch",
-   "title": "What to watch",
+   "key": "twist",
+   "kind": "card",
+   "title": "The twist",
    "narration": [
-    "Operating expenses grew 24.3% while revenue grew 14.7%, so costs are rising faster than sales.",
-    "Ask the AI analyst below this video if you want to go deeper."
+    "Here's the twist.",
+    "Revenue grew 14.7%, but operating expenses grew 24.3%.",
+    "The biggest part was Employee Costs, up $155.2K.",
+    "That's where the extra money went."
    ],
    "data": {
-    "watch": [
-     {
-      "title": "Costs growing faster than sales",
-      "text": "Operating expenses +24.3% vs revenue +14.7%.",
-      "bad": true,
-      "say": "Operating expenses grew 24.3% while revenue grew 14.7%, so costs are rising faster than sales."
-     },
-     {
-      "title": "Customers paying more slowly",
-      "text": "33 days to pay, was 30.",
-      "bad": true,
-      "say": null
-     }
+    "style": "twist",
+    "kicker": "THE TWIST",
+    "lines": [
+     [
+      "Revenue +14.7%",
+      "blue"
+     ],
+     [
+      "Operating expenses +24.3%",
+      "orange"
+     ]
     ],
+    "sub": "Costs grew faster than sales",
+    "flags": []
+   },
+   "image": "slide_08.png"
+  },
+  {
+   "key": "recap",
+   "kind": "card",
+   "title": "Three things to remember",
+   "narration": [
+    "Three things to remember.",
+    "One: revenue up 14.7% to $2.72M.",
+    "Two: operating expenses up 24.3%, led by Employee Costs.",
+    "Three: $256.3K overdue, and 33 days to get paid."
+   ],
+   "data": {
+    "style": "recap",
+    "kicker": "RECAP",
+    "items": [
+     "Revenue up 14.7% to $2.72M.",
+     "Operating expenses up 24.3%, led by Employee Costs.",
+     "$256.3K overdue, and 33 days to get paid."
+    ]
+   },
+   "image": "slide_09.png"
+  },
+  {
+   "key": "cta",
+   "kind": "card",
+   "title": "Your next step",
+   "narration": [
+    "Your next step?",
+    "Ask the AI assistant, right below this video, why Employee Costs moved.",
+    "Know the reason? Add it, so next month's video explains the why."
+   ],
+   "data": {
+    "style": "cta",
+    "kicker": "YOUR NEXT STEP",
     "followups": [
      "Why did Employee Costs go up?",
      "What drove net profit?",
@@ -1436,7 +1517,7 @@
      "What drove cost of sales?"
     ]
    },
-   "image": "slide_07.png"
+   "image": "slide_10.png"
   }
  ],
  "anomalies": [],
@@ -1446,5 +1527,9 @@
   "What drove net profit?",
   "Which customers drove revenue?",
   "What drove cost of sales?"
- ]
+ ],
+ "title": "Company A: FY2027 YTD (to Nov 2026)",
+ "prompt": null,
+ "points": null,
+ "custom": false
 }

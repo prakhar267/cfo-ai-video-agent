@@ -34,6 +34,8 @@ SUGGESTIONS = ["Why did overheads rise last quarter?", "Which customers drove re
                "ਨਵੰਬਰ 2026 ਵਿੱਚ ਕੁਝ ਅਸਾਧਾਰਨ?", "ਕੰਪਨੀ ਡੀ ਦਾ ਪਿਛਲੀ ਤਿਮਾਹੀ ਵਿੱਚ ਹਾਲ ਕਿਵੇਂ ਰਿਹਾ?",
                "গত ত্রৈমাসিকে খরচ কেন বাড়ল?", "গত বছরের তুলনায় কোন গ্রাহকরা আয় বাড়িয়েছে?",
                "নভেম্বর 2026-এ অস্বাভাবিক কিছু?", "কোম্পানি ডি গত ত্রৈমাসিকে কেমন করেছে?"]
+VID_TEMPLATE = ("Make a video for the board on Q1 FY2027 with these points:\n- Revenue growth came from new advisory clients\n"
+                "- Wages went up after the July hiring\n- We must chase overdue invoices")  # VID_TEMPLATE in web/index.html
 VFOLLOW = ["What drove revenue?", "Why did overheads move?", "Which customers drove revenue?", "What drove net profit?",
            "Anything unusual?"]
 
@@ -64,14 +66,15 @@ def main() -> None:
     dump("meta.json", meta)
 
     # In the demo, "make a video" points at a briefing that already exists instead of rendering one.
-    def video_hook(period, basis, company, source):
+    def video_hook(period, basis, company, source, prompt=None, points=None):
         p = api.get_engine().period(period)
-        hit = next((r for r in reports if r["period"] == p.label and r["basis"] == basis and not company), None)
+        hit = next((r for r in reports if bool(r.get("points")) == bool(points) and r["period"] == p.label
+                    and r["basis"] == basis and not company), None) or (next((r for r in reports if r.get("points")), None) if points else None)
         return {"status": "done" if hit else "unavailable", "period_display": p.display,
                 "report_id": hit["id"] if hit else None}
     chat.VIDEO_HOOK = video_hook
 
-    questions = list(SUGGESTIONS)
+    questions = list(SUGGESTIONS) + [VID_TEMPLATE]
     for r in reports:  # follow-up chips under each video, sent with the video's period and company
         rep = json.loads((REPORTS_DIR / r["id"] / "report.json").read_text())
         ctx = r["period_display"] + (" vs last year" if r["basis"] == "yoy" else "") + (f" for company {r['company']}" if r.get("company") else "")
@@ -92,8 +95,11 @@ def main() -> None:
         r = chat.answer([{"role": "user", "content": q}])
         reply = r["reply"]
         if any(t["name"] == "generate_video_report" for t in r["tool_calls"]):
-            reply = "**Here is the briefing.** It is playing now, with chapters and a live transcript."
-        answers[key(q)] = {"q": q, "reply": reply, "tool_calls": [{"name": t["name"]} for t in r["tool_calls"]]}
+            reply = ("**Here is a custom briefing made from talking points like yours.** On the live site the assistant builds a "
+                     "presentation from your exact points; the full version renders it as a video."
+                     if chat.extract_points(q)[1] else "**Here is the briefing.** It is playing now, with chapters and a live transcript.")
+        answers[key(q)] = {"q": q, "reply": reply, "tool_calls": [{"name": t["name"]} for t in r["tool_calls"]],
+                           "video": {"report_id": r["video"]["report_id"]} if r.get("video") and r["video"].get("report_id") else None}
     dump("chat.json", answers)
 
     html = (ROOT / "web" / "index.html").read_text()

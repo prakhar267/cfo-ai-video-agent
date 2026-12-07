@@ -37,18 +37,19 @@ _lock = threading.Lock()
 
 
 def start_job(period: str | None, basis: str = "prior", company: str | None = None, source: str = "ui",
-              grain: str = "quarter") -> dict:
+              grain: str = "quarter", prompt: str | None = None, points: list[str] | None = None) -> dict:
     e = get_engine()
     p = e.period(period, grain)  # validate early so errors return immediately
     e.kpis(p, company)
-    rid = report_id(p.label, basis, company)
+    rid = report_id(p.label, basis, company, points=points, prompt=prompt)
     with _lock:
         for j in _jobs.values():
             if j["report_id"] == rid and j["status"] in ("queued", "running"):
                 return j
         jid = uuid.uuid4().hex[:8]
         job = {"id": jid, "report_id": rid, "status": "queued", "progress": 0.0, "message": "Queued",
-               "period": p.label, "period_display": p.display, "basis": basis, "company": company, "source": source}
+               "period": p.label, "period_display": p.display, "basis": basis, "company": company, "source": source,
+               "title": prompt if points else None}
         _jobs[jid] = job
 
     def prog(f: float, msg: str):
@@ -57,7 +58,8 @@ def start_job(period: str | None, basis: str = "prior", company: str | None = No
     def run():
         job["status"] = "running"
         try:
-            job["result"] = generate(p.label, p.grain, basis, company, progress=prog)
+            extra = {"prompt": prompt, "points": points} if points else {}
+            job["result"] = generate(p.label, p.grain, basis, company, progress=prog, **extra)
             job.update(status="done", progress=1.0, message="Ready")
         except Exception as ex:  # report failure to UI rather than crash the worker
             job.update(status="error", message=f"{type(ex).__name__}: {ex}")
@@ -66,10 +68,14 @@ def start_job(period: str | None, basis: str = "prior", company: str | None = No
     return job
 
 
-def _video_hook(period, basis, company, source):
-    if not RENDER:
+def _video_hook(period, basis, company, source, prompt=None, points=None):
+    if not RENDER:  # no video renderer here: custom briefs become an in-browser presentation
+        if points:
+            p = get_engine().period(period)
+            return {"status": "presentation", "storyboard_request": {"period": p.label, "grain": p.grain, "basis": basis,
+                    "company": company, "prompt": prompt, "points": points}, "period_display": p.display}
         return {"status": "ready-made briefings only", "ready_made": True}
-    return {k: v for k, v in start_job(period, basis, company, source).items()
+    return {k: v for k, v in start_job(period, basis, company, source, prompt=prompt, points=points).items()
             if k in ("id", "status", "period_display", "report_id")}
 
 
@@ -86,6 +92,8 @@ class ReportIn(BaseModel):
     grain: str = "quarter"
     basis: str = "prior"
     company: str | None = None
+    prompt: str | None = None
+    points: list[str] | None = None
 
 
 class CommentIn(BaseModel):
@@ -114,7 +122,8 @@ def meta():
             p = p.prior()
     return {"companies": e.wh.companies, "latest": {g: latest_complete(g, lm).label for g in ("month", "quarter", "fy", "ytd")},
             "data_to": Period("month", lm, lm).display, "data_from": Period("month", e.wh.first_month, e.wh.first_month).display,
-            "periods": periods, "account_groups": groups, "llm": llm.llm_enabled(), "model": llm.MODEL if llm.llm_enabled() else None}
+            "periods": periods, "account_groups": groups, "llm": llm.llm_enabled(), "model": llm.MODEL if llm.llm_enabled() else None,
+            "render": RENDER}
 
 
 @app.get("/api/overview")
@@ -155,9 +164,45 @@ def create_report(body: ReportIn):
     if not RENDER:
         raise HTTPException(503, "Video rendering is switched off on this host. Run the agent locally to render.")
     try:
-        return start_job(body.period, body.basis, body.company, "ui", body.grain)
+        return start_job(body.period, body.basis, body.company, "ui", body.grain, body.prompt, body.points or None)
     except ValueError as ex:
         raise HTTPException(400, str(ex))
+
+
+@app.post("/api/storyboard")
+def storyboard(body: ReportIn):
+    """Slides + narration without video rendering: the browser plays it as a narrated presentation.
+
+    Used where ffmpeg and a voice are not available (the hosted demo). Images come back inline so any
+    serverless instance can answer.
+    """
+    import base64
+    import io
+    import tempfile
+
+    from PIL import Image
+
+    from cfo_agent.narrative import build_report
+    from cfo_agent.video.render import render_slides_only
+
+    e = get_engine()
+    try:
+        p = e.period(body.period, body.grain)
+        e.kpis(p, body.company)
+        extra = {"prompt": body.prompt, "points": body.points} if body.points else {}
+        rep = build_report(e, p, body.basis, body.company, **extra)
+    except ValueError as ex:
+        raise HTTPException(400, str(ex))
+    with tempfile.TemporaryDirectory() as tmp:
+        images = []
+        for path in render_slides_only(rep, Path(tmp)):
+            buf = io.BytesIO()
+            Image.open(path).convert("RGB").save(buf, "JPEG", quality=82, optimize=True)
+            images.append("data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode())
+    return {"title": rep.get("title"), "entity": rep.get("entity"), "period": p.label, "period_display": rep.get("period_display"),
+            "compare_display": rep.get("compare_display"), "basis": body.basis, "company": body.company,
+            "followups": rep.get("followups", []),
+            "slides": [{"title": s["title"], "narration": s["narration"], "image": img} for s, img in zip(rep["slides"], images)]}
 
 
 @app.get("/api/jobs")

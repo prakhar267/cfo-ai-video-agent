@@ -6,15 +6,18 @@
  "compare_display": "FY2026 YTD (to Nov 2025)",
  "basis": "yoy",
  "company": "A",
- "generated_at": "2026-12-07 22:51:16",
- "seconds_to_build": 28.7,
+ "title": "Company A: FY2027 YTD (to Nov 2026)",
+ "prompt": null,
+ "points": null,
+ "generated_at": "2026-12-07 23:24:45",
+ "seconds_to_build": 58.7,
  "narration_log": [
   "Narration: deterministic templates (no LLM credentials or CFO_LLM=off)"
  ],
  "video": "Company_A_Pty_Ltd_FY2027-YTD_vs_FY2026-YTD.mp4",
  "srt": "Company_A_Pty_Ltd_FY2027-YTD_vs_FY2026-YTD.srt",
  "transcript": "Company_A_Pty_Ltd_FY2027-YTD_vs_FY2026-YTD_transcript.md",
- "duration_s": 111.1,
+ "duration_s": 198.2,
  "slides": [
   "slides/slide_01.png",
   "slides/slide_02.png",
@@ -22,7 +25,10 @@
   "slides/slide_04.png",
   "slides/slide_05.png",
   "slides/slide_06.png",
-  "slides/slide_07.png"
+  "slides/slide_07.png",
+  "slides/slide_08.png",
+  "slides/slide_09.png",
+  "slides/slide_10.png"
  ],
  "tts": "say"
 }

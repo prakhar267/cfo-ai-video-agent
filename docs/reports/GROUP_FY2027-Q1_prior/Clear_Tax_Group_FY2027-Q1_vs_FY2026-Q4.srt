@@ -1,67 +1,171 @@
 1
-00:00:00,000 --> 00:00:05,559
-Here is your Q1 FY2027 summary for Clear Tax Group, compared with last quarter.
+00:00:00,000 --> 00:00:01,950
+Revenue grew 8.2%.
 
 2
-00:00:05,859 --> 00:00:16,919
-Revenue grew 8.2% to $3.98M, and net profit fell 4.4% to $685.2K, a net margin of 17.2%.
+00:00:02,200 --> 00:00:04,990
+So profit grew 8.2% too, right?
 
 3
-00:00:17,219 --> 00:00:24,527
-Gross profit rose to $2.32M, a gross margin of 58.5%, down 0.4 points.
+00:00:05,240 --> 00:00:08,209
+Not quite. Net profit fell 4.4%.
 
 4
-00:00:24,827 --> 00:00:31,327
-Operating expenses rose 18.5% on last quarter, and now take 32.3% of revenue.
+00:00:08,459 --> 00:00:10,649
+Where did the money go? Let's find out.
 
 5
-00:00:31,627 --> 00:00:35,940
-August was the strongest month, with revenue of $1.35M.
+00:00:10,899 --> 00:00:13,849
+Here's the scorecard for Clear Tax Group.
 
 6
-00:00:36,240 --> 00:00:41,500
-Operating expenses rose $200.5K to $1.29M.
+00:00:14,099 --> 00:00:18,209
+Revenue: $3.98M, up 8.2%.
 
 7
-00:00:41,800 --> 00:00:50,820
-The biggest change was Employee Costs, up $131.5K or 17.3%, mostly wages and salaries at Company A.
+00:00:18,459 --> 00:00:23,449
+Gross profit: $2.32M, a 58.5% margin.
 
 8
-00:00:51,120 --> 00:00:54,469
-Marketing was next, up $28.2K.
+00:00:23,699 --> 00:00:28,929
+Operating expenses: $1.29M, up 18.5%.
 
 9
-00:00:54,769 --> 00:01:01,365
-Cost of sales rose 9.1% to $1.65M, or 41.5% of revenue.
+00:00:29,179 --> 00:00:36,501
+Net profit: $685.2K, a 17.2% margin, down 2.3 points.
 
 10
-00:01:01,665 --> 00:01:06,085
-Contractor Costs moved the most, up $107.1K.
+00:00:36,751 --> 00:00:41,581
+Put simply: out of every $100 a client paid, you kept $17.
 
 11
-00:01:06,385 --> 00:01:16,405
-Customers owe $1.40M at the end of September 2026, and $556.3K, or 40%, is overdue.
+00:00:41,831 --> 00:00:44,781
+Was it steady, or one lucky month?
 
 12
-00:01:16,705 --> 00:01:21,165
-$122.1K has been waiting for more than 60 days.
+00:00:45,031 --> 00:00:49,061
+August was the best month, with income of $1.35M.
 
 13
-00:01:21,465 --> 00:01:27,462
-On average customers take 32 days to pay, faster than 35 days in June 2026.
+00:00:49,311 --> 00:00:55,421
+Income held steady, from $1.32M in July to $1.31M in September.
 
 14
-00:01:27,762 --> 00:01:30,902
-Your top five customers brought in 13% of revenue.
+00:00:55,671 --> 00:00:59,789
+And net margin slipped from 18.3% to 16.2%.
 
 15
-00:01:31,202 --> 00:01:38,395
-Brightwater Holdings is the largest at $153.2K, and still owes $52.5K.
+00:01:00,039 --> 00:01:06,352
+Add it all up, and net profit for Q1 FY2027 is $685.2K.
 
 16
-00:01:38,695 --> 00:01:48,515
-Marketing is up 58.5% and Employee Costs is up 17.3%, well outside the usual pattern for this time of year, so management should confirm why.
+00:01:06,602 --> 00:01:09,552
+So what did you spend it on?
 
 17
-00:01:48,815 --> 00:01:52,052
-Ask the AI analyst below this video if you want to go deeper.
+00:01:09,802 --> 00:01:16,961
+Operating expenses took $32 of every $100 of revenue, and $22 of that was wages and super.
+
+18
+00:01:17,211 --> 00:01:26,761
+The biggest change? Employee Costs, up $131.5K, or 17.3%, mostly wages and salaries at Company A.
+
+19
+00:01:27,011 --> 00:01:30,481
+Marketing came next, up $28.2K.
+
+20
+00:01:30,731 --> 00:01:33,681
+What did it cost to deliver the work?
+
+21
+00:01:33,931 --> 00:01:40,098
+Cost of sales was $1.65M, 42% of revenue, up 9.1%.
+
+22
+00:01:40,348 --> 00:01:48,107
+Subcontractors is the biggest piece, $1.19M, and moved the most, up $107.1K.
+
+23
+00:01:48,357 --> 00:01:51,307
+Now, have you actually been paid?
+
+24
+00:01:51,557 --> 00:02:00,388
+Not all of it. Customers owe you $1.40M, and $556.3K of it, 40%, is overdue.
+
+25
+00:02:00,638 --> 00:02:04,567
+$122.1K is more than 60 days late.
+
+26
+00:02:04,817 --> 00:02:09,887
+Customers take 32 days to pay, on average, faster than 35 days before.
+
+27
+00:02:10,137 --> 00:02:15,974
+Jacaranda Family Trust, at Company A, owes the most, $56.6K.
+
+28
+00:02:16,224 --> 00:02:19,174
+So who pays the bills?
+
+29
+00:02:19,424 --> 00:02:22,734
+Your top five customers brought in 13% of all revenue.
+
+30
+00:02:22,984 --> 00:02:31,934
+Brightwater Holdings leads with $153.2K, 3.9% of revenue, and still owes you $52.5K.
+
+31
+00:02:32,184 --> 00:02:36,024
+Revenue is well spread, so no single customer can make or break the year.
+
+32
+00:02:36,274 --> 00:02:38,224
+Here's the twist.
+
+33
+00:02:38,474 --> 00:02:43,475
+Revenue grew 8.2%, but operating expenses grew 18.5%.
+
+34
+00:02:43,725 --> 00:02:48,595
+The biggest part was Employee Costs, up $131.5K.
+
+35
+00:02:48,845 --> 00:02:50,528
+That's why profit went backwards.
+
+36
+00:02:50,778 --> 00:02:58,008
+One more thing: Marketing is up 58.5%, against a usual 8.2%. Someone should explain why.
+
+37
+00:02:58,258 --> 00:03:00,208
+Three things to remember.
+
+38
+00:03:00,458 --> 00:03:04,572
+One: revenue up 8.2% to $3.98M.
+
+39
+00:03:04,822 --> 00:03:09,859
+Two: operating expenses up 18.5%, led by Employee Costs.
+
+40
+00:03:10,109 --> 00:03:15,664
+Three: $556.3K overdue, and 32 days to get paid.
+
+41
+00:03:15,914 --> 00:03:17,864
+Your next step?
+
+42
+00:03:18,114 --> 00:03:22,384
+Ask the AI assistant, right below this video, why Employee Costs moved.
+
+43
+00:03:22,634 --> 00:03:26,384
+Know the reason? Add it, so next month's video explains the why.

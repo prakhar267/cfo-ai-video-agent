@@ -28,6 +28,24 @@ def pick_provider() -> str:
     return "silent"
 
 
+_PREFERRED = ("Ava (Premium)", "Zoe (Premium)", "Evan (Premium)", "Matilda (Premium)", "Ava (Enhanced)",
+              "Zoe (Enhanced)", "Evan (Enhanced)", "Matilda (Enhanced)", "Karen (Enhanced)", "Samantha (Enhanced)")
+_VOICE: str | None = None
+
+
+def _best_voice() -> str:
+    """The most natural installed English voice (Premium / Enhanced if the user downloaded one), else Samantha."""
+    global _VOICE
+    if _VOICE is None:
+        try:
+            out = subprocess.run(["say", "-v", "?"], capture_output=True, text=True, timeout=10).stdout
+        except (OSError, subprocess.SubprocessError):
+            out = ""
+        names = {ln.split("  ")[0].strip() for ln in out.splitlines()}
+        _VOICE = next((v for v in _PREFERRED if v in names), "Samantha")
+    return _VOICE
+
+
 _MONEY = re.compile(r"([+\-]?)\$(\d[\d,]*(?:\.\d+)?)\s?([KMB])?")
 _UNITS = {"K": " thousand", "M": " million", "B": " billion", None: ""}
 
@@ -53,8 +71,8 @@ def synth(text: str, out_base: Path, provider: str | None = None) -> Path:
     spoken = _speakable(text)
     if provider == "say":
         path = out_base.with_suffix(".aiff")
-        voice = os.environ.get("CFO_VOICE", "Samantha")
-        subprocess.run(["say", "-v", voice, "-r", os.environ.get("CFO_VOICE_RATE", "198"), "-o", str(path), spoken], check=True)
+        voice = os.environ.get("CFO_VOICE") or _best_voice()
+        subprocess.run(["say", "-v", voice, "-r", os.environ.get("CFO_VOICE_RATE", "195"), "-o", str(path), spoken], check=True)
         return path
     if provider == "espeak":
         path = out_base.with_suffix(".wav")

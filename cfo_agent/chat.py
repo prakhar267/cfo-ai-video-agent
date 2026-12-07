@@ -65,10 +65,14 @@ TOOLS = [
      "description": "Business explanations recorded by management for a period (the 'why' that the ledger does not hold).",
      "input_schema": {"type": "object", "properties": {"period": NULLABLE_STR}, "required": ["period"], "additionalProperties": False}},
     {"name": "generate_video_report",
-     "description": "Start building a narrated video report (takes ~1 minute). Only call when the user asks for a video.",
+     "description": "Start building a narrated video briefing (takes about a minute). Only call when the user asks for a video "
+                    "or presentation. If the user gives a brief or talking points, pass them: the video then tells that story, "
+                    "one chapter per point in the user's order, using the real figures. Keep the user's wording for each point.",
      "input_schema": {"type": "object", "properties": {
-         "period": {"type": "string"}, "basis": {"type": "string", "enum": ["prior", "yoy"]}, "company": NULLABLE_STR},
-         "required": ["period", "basis", "company"], "additionalProperties": False}},
+         "period": {"type": "string"}, "basis": {"type": "string", "enum": ["prior", "yoy"]}, "company": NULLABLE_STR,
+         "prompt": {"type": ["string", "null"], "description": "The brief or audience, e.g. 'Board update on Q1'"},
+         "points": {"type": ["array", "null"], "items": {"type": "string"}, "description": "Talking points, in order"}},
+         "required": ["period", "basis", "company", "prompt", "points"], "additionalProperties": False}},
 ]
 for _t in TOOLS:
     _t["strict"] = True
@@ -118,7 +122,8 @@ def run_tool(name: str, args: dict) -> dict:
     if name == "generate_video_report":
         if VIDEO_HOOK is None:
             return {"error": "Video generation is available from the web app (python -m cfo_agent serve) or CLI."}
-        return VIDEO_HOOK(args["period"], args.get("basis", "prior"), company, "chat")
+        return VIDEO_HOOK(args["period"], args.get("basis", "prior"), company, "chat",
+                          prompt=args.get("prompt"), points=[p for p in (args.get("points") or []) if p.strip()] or None)
     raise ValueError(f"Unknown tool {name}")
 
 
@@ -145,7 +150,7 @@ percentages to 1 dp, margins in pp). Use a small table only when comparing 3+ it
 
 def _llm_answer(messages: list[dict], lang: str = "en") -> dict:
     convo = [{"role": m["role"], "content": m["content"]} for m in messages if m["role"] in ("user", "assistant")]
-    calls = []
+    calls, video = [], None
     for _ in range(10):
         resp = llm.create_message(max_tokens=16000, system=_system() + i18n.system_note(lang), tools=TOOLS, messages=convo,
                                   output_config={"effort": "medium"}, cache_control={"type": "ephemeral"})
@@ -157,12 +162,14 @@ def _llm_answer(messages: list[dict], lang: str = "en") -> dict:
         uses = [b for b in resp.content if b.type == "tool_use"]
         if not uses:
             text = "\n".join(b.text for b in resp.content if b.type == "text").strip()
-            return {"reply": text or "(no answer)", "tool_calls": calls, "mode": f"llm:{llm.MODEL}"}
+            return {"reply": text or "(no answer)", "tool_calls": calls, "mode": f"llm:{llm.MODEL}", "video": video}
         convo.append({"role": "assistant", "content": resp.content})
         results = []
         for u in uses:
             try:
                 out = _round(run_tool(u.name, dict(u.input)))
+                if u.name == "generate_video_report":
+                    video = out
                 results.append({"type": "tool_result", "tool_use_id": u.id, "content": json.dumps(out, default=str)})
                 calls.append({"name": u.name, "input": dict(u.input)})
             except Exception as ex:  # surface errors to the model so it can correct itself
@@ -170,6 +177,41 @@ def _llm_answer(messages: list[dict], lang: str = "en") -> dict:
                 calls.append({"name": u.name, "input": dict(u.input), "error": str(ex)})
         convo.append({"role": "user", "content": results})
     return {"reply": "I needed too many steps to answer that; please narrow the question.", "tool_calls": calls, "mode": "llm"}
+
+
+# ------------------------------------------------------------------ video brief parsing
+_BULLET = re.compile(r"^\s*(?:[-*•–·]|\d{1,2}[.)])\s+(.+)$")
+
+
+def extract_points(q: str) -> tuple[str | None, list[str] | None]:
+    """Split a 'make a video' request into its brief and talking points.
+
+    Points are bullet or numbered lines, inline "1. … 2. …", or a list after a colon separated by ';' (or by commas
+    when each part is a phrase). Returns (prompt, points); points is None for a plain "make a video" request.
+    """
+    lines = [ln for ln in q.splitlines() if ln.strip()]
+    bullets = [m.group(1).strip() for ln in lines if (m := _BULLET.match(ln))]
+    head = " ".join(ln.strip() for ln in lines if not _BULLET.match(ln)).strip()
+    if not bullets:
+        inline = re.split(r"(?:^|\s)\d{1,2}[.)]\s+", q)
+        if len(inline) >= 3:
+            head, bullets = inline[0].strip(), [x.strip(" ;,.") for x in inline[1:]]
+        elif ":" in q:
+            head, tail = q.split(":", 1)
+            parts = [x.strip(" .") for x in re.split(r";|\n", tail)]
+            if len([x for x in parts if x]) < 2:
+                parts = [x.strip(" .") for x in re.split(r",\s*(?:and\s+)?|\s+and\s+(?=[A-Z])", tail)]
+                if not all(len(x.split()) >= 3 for x in parts if x):
+                    parts = []
+            bullets = [x for x in parts if x]
+    bullets = [b.rstrip(" ;,") for b in bullets if len(b.split()) >= 2][:8]
+    if len(bullets) < 1:
+        return None, None
+    prompt = re.sub(r"(?i)\b(please\s+)?(make|create|build|generate|prepare)\s+(me\s+)?(a\s+)?(short\s+)?(video|presentation)\b", "", head)
+    prompt = re.sub(r"(?i)\b(with|using|covering|on)\s+(these|the following|this)?\s*(points|topics)\b", "", prompt).strip(" :,-.")
+    prompt = re.sub(r"(?i)^(for|to)\s+(the\s+|our\s+)?", "", prompt).strip()
+    prompt = prompt[:1].upper() + prompt[1:] if prompt else prompt
+    return (prompt or None), bullets
 
 
 # ------------------------------------------------------------------ offline router
@@ -218,7 +260,7 @@ def _parse_question(q: str) -> dict:
     elif "account" in s:
         by = "account"
     intent = "kpis"
-    if "video" in s:
+    if "video" in s or "presentation" in s:
         intent = "video"
     elif re.search(r"unusual|anomal|odd|strange|review|red flag|concern", s):
         intent = "anomalies"
@@ -256,9 +298,22 @@ def _offline_answer(messages: list[dict], lang: str = "en") -> dict:
         return run_tool(name, kw)
 
     lines: list[str] = []
+    video = None
     if p["intent"] == "video":
-        r = call("generate_video_report", period=per, basis=p["basis"], company=p["company"])
-        lines.append(L("video_ready") if r.get("ready_made") else r["error"] if "error" in r else L("video", p=p["period_obj"].display))
+        prompt, points = extract_points(q)
+        if points:  # take the period/company from the brief only: words inside the points ("this year") are content
+            p = _parse_question(i18n.to_english(prompt or "", lang))
+            per = p["period_obj"].label
+        r = call("generate_video_report", period=per, basis=p["basis"], company=p["company"], prompt=prompt, points=points)
+        video = r
+        if "error" in r:
+            lines.append(r["error"])
+        elif points:
+            lines.append(L("video_custom", p=p["period_obj"].display, n=len(points)))
+            lines += [f"{i}. {pt}" for i, pt in enumerate(points, 1)]
+            lines.append("\n" + L("video_custom_how"))
+        else:
+            lines.append(L("video_ready") if r.get("ready_made") else L("video", p=p["period_obj"].display))
     elif p["intent"] == "anomalies":
         a = call("find_anomalies", period=per, basis=p["basis"], company=p["company"])
         lines.append(L("anom_title", p=a["period_display"], c=a["compare_display"]))
@@ -331,7 +386,7 @@ def _offline_answer(messages: list[dict], lang: str = "en") -> dict:
             else:
                 lines.append(f"| {N(METRICS[key])} | {fmt.money(r['current'])} | {fmt.money(r['previous'])} | {fmt.delta_phrase(r['delta'], r['pct'])} |")
         lines.append("\n" + L("ask_why"))
-    return {"reply": "\n".join(lines), "tool_calls": calls, "mode": "offline", "lang": lang}
+    return {"reply": "\n".join(lines), "tool_calls": calls, "mode": "offline", "lang": lang, "video": video}
 
 
 def answer(messages: list[dict], lang: str | None = None) -> dict:

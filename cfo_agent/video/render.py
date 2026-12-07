@@ -1,7 +1,7 @@
 """Compose animated slides + narration into an MP4 with burnt-in captions and an SRT file.
 
-Per slide: a 1.2 s intro animation (bars grow, numbers count up) plays under the first
-sentence, then the finished slide holds for the rest of the narration.
+Per slide: an intro animation (a chapter title card then the page building up, or kinetic text on a
+story card) plays under the first sentence, then the finished slide holds for the rest of the narration.
 Per sentence: caption (PIL) + TTS audio -> one short MP4 segment, so there is exactly one SRT
 cue per sentence. Segments are concatenated losslessly with ffmpeg's concat demuxer.
 """
@@ -17,9 +17,9 @@ from matplotlib import font_manager
 from PIL import Image, ImageDraw, ImageFont
 
 from cfo_agent.video import tts
-from cfo_agent.video.slides import CAPTION_TOP, FPS, H, INK, W, render_slide
+from cfo_agent.video.slides import CAPTION_TOP, FPS, H, INK, W, draw, render_slide
 
-PAD = 0.3  # seconds of silence after each sentence
+PAD = 0.25  # seconds of silence after each sentence
 
 
 def _font(size: int, bold: bool = False):
@@ -96,7 +96,7 @@ def render_video(report: dict, out_dir: Path, provider: str | None = None, progr
             segments.append(seg)
             t += dur
 
-    stem = f"{report['entity'].replace(' ', '_')}_{report['period']}_vs_{report['compare_period']}"
+    stem = _stem(report)
     lst = work / "segments.txt"
     lst.write_text("".join(f"file '{s.name}'\n" for s in segments))
     srt_path = out_dir / f"{stem}.srt"
@@ -115,8 +115,29 @@ def render_video(report: dict, out_dir: Path, provider: str | None = None, progr
     shutil.rmtree(work, ignore_errors=True)
 
     transcript = out_dir / f"{stem}_transcript.md"
-    transcript.write_text(f"# {report['entity']} - {report['period_display']} vs {report['compare_display']}\n\n" + "\n".join(
+    head = report.get("title") if report.get("custom") else f"{report['entity']} - {report['period_display']} vs {report['compare_display']}"
+    transcript.write_text(f"# {head}\n\n" + "\n".join(
         f"## {s['title']}\n\n" + " ".join(s["narration"]) + "\n" for s in slides))
     (out_dir / "report.json").write_text(json.dumps(report, indent=1, default=str))
     return {"video": mp4.name, "srt": srt_path.name, "transcript": transcript.name, "duration_s": round(t, 1),
             "slides": [f"slides/{s['image']}" for s in slides], "tts": provider}
+
+
+def _stem(report: dict) -> str:
+    stem = f"{report['entity'].replace(' ', '_')}_{report['period']}_vs_{report['compare_period']}"
+    return stem + "_custom" if report.get("custom") else stem
+
+
+def render_slides_only(report: dict, out_dir: Path) -> list[Path]:
+    """Finished slide images only (no ffmpeg, no voice), for hosts that cannot encode video: the web app shows
+    them as a presentation and the browser reads ``slide['narration']`` aloud. Writes only under ``out_dir``."""
+    out_dir = Path(out_dir)
+    slides_dir = out_dir / "slides"
+    slides_dir.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for i, slide in enumerate(report["slides"], start=1):
+        path = draw(report, slide, i, len(report["slides"]), 1.0, slides_dir / f"slide_{i:02d}.png")
+        slide["image"] = path.name
+        paths.append(path)
+    (out_dir / "report.json").write_text(json.dumps(report, indent=1, default=str))
+    return paths

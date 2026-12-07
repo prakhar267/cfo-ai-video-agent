@@ -1,6 +1,7 @@
 """Orchestrates one video report: engine -> narrative -> (LLM polish) -> slides -> TTS -> MP4."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import time
@@ -15,20 +16,27 @@ from cfo_agent.video.render import render_video
 REPORTS_DIR = Path(os.environ.get("CFO_REPORTS", Path(__file__).resolve().parent.parent / "reports"))
 
 
-def report_id(period: str, basis: str, company: str | None) -> str:
-    return f"{company or 'GROUP'}_{period}_{basis}"
+def report_id(period: str, basis: str, company: str | None, points: list[str] | None = None,
+              prompt: str | None = None) -> str:
+    rid = f"{company or 'GROUP'}_{period}_{basis}"
+    if points:  # a custom video from a prompt and points gets its own folder
+        rid += "_custom_" + hashlib.sha1(json.dumps([prompt or "", list(points)]).encode()).hexdigest()[:6]
+    return rid
 
 
 def generate(period: str | None = None, grain: str = "quarter", basis: str = "prior", company: str | None = None,
-             polish: bool | None = None, tts_provider: str | None = None, progress=None) -> dict:
+             polish: bool | None = None, tts_provider: str | None = None, progress=None, *,
+             prompt: str | None = None, points: list[str] | None = None) -> dict:
+    """Render one video. With ``points`` (and an optional ``prompt``) it is a custom story, one chapter per point."""
     engine = get_engine()
     p = engine.period(period, grain)
-    rid = report_id(p.label, basis, company)
+    points = [x for x in (points or []) if x and x.strip()] or None
+    rid = report_id(p.label, basis, company, points, prompt)
     out = REPORTS_DIR / rid
     started = time.time()
     if progress:
         progress(0.02, "Computing KPIs and drivers")
-    report = build_report(engine, p, basis, company)
+    report = build_report(engine, p, basis, company, prompt=prompt, points=points)
     log: list[str] = []
     use_llm = llm.llm_enabled() if polish is None else polish
     if use_llm:
@@ -40,6 +48,7 @@ def generate(period: str | None = None, grain: str = "quarter", basis: str = "pr
     result = render_video(report, out, tts_provider, progress)
     meta = {"id": rid, "entity": report["entity"], "period": p.label, "period_display": p.display,
             "compare_display": report["compare_display"], "basis": basis, "company": company,
+            "title": report["title"], "prompt": report["prompt"], "points": report["points"],
             "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "seconds_to_build": round(time.time() - started, 1),
             "narration_log": log, **result}
     (out / "meta.json").write_text(json.dumps(meta, indent=1))

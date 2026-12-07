@@ -1,63 +1,163 @@
 1
-00:00:00,000 --> 00:00:06,627
-Here is your FY2027 to date summary for Company A Pty Ltd, compared with the same period last year.
+00:00:00,000 --> 00:00:02,230
+Revenue grew 14.7%.
 
 2
-00:00:06,927 --> 00:00:18,685
-Revenue grew 14.7% to $2.72M, and net profit rose 11.0% to $471.8K, a net margin of 17.4%.
+00:00:02,480 --> 00:00:05,710
+So profit grew 14.7% too, right?
 
 3
-00:00:18,985 --> 00:00:26,142
-Gross profit rose to $1.63M, a gross margin of 59.9%, up 1.7 points.
+00:00:05,960 --> 00:00:09,110
+Not quite. Net profit grew 11.0%.
 
 4
-00:00:26,442 --> 00:00:33,671
-Operating expenses rose 24.3% on the same period last year, and now take 33.6% of revenue.
+00:00:09,360 --> 00:00:11,550
+Where did the money go? Let's find out.
 
 5
-00:00:33,971 --> 00:00:39,191
-August was the strongest month, with revenue of $573.7K.
+00:00:11,800 --> 00:00:14,750
+Here's the scorecard for Company A.
 
 6
-00:00:39,491 --> 00:00:46,071
-Operating expenses rose $178.9K to $914.4K.
+00:00:15,000 --> 00:00:19,513
+Revenue: $2.72M, up 14.7%.
 
 7
-00:00:46,371 --> 00:00:54,687
-The biggest change was Employee Costs, up $155.2K or 31.2%, mostly wages and salaries.
+00:00:19,763 --> 00:00:24,842
+Gross profit: $1.63M, a 59.9% margin.
 
 8
-00:00:54,987 --> 00:01:01,456
-Cost of sales rose 10.0% to $1.09M, or 40.1% of revenue.
+00:00:25,092 --> 00:00:31,002
+Operating expenses: $914.4K, up 24.3%.
 
 9
-00:01:01,756 --> 00:01:05,976
-Contractor Costs moved the most, up $57.6K.
+00:00:31,252 --> 00:00:38,807
+Net profit: $471.8K, a 17.4% margin, down 0.6 points.
 
 10
-00:01:06,276 --> 00:01:17,273
-Customers owe $575.7K at the end of November 2026, and $256.3K, or 45%, is overdue.
+00:00:39,057 --> 00:00:43,887
+Put simply: out of every $100 a client paid, you kept $17.
 
 11
-00:01:17,573 --> 00:01:21,674
-$57.6K has been waiting for more than 60 days.
+00:00:44,137 --> 00:00:47,087
+Was it steady, or one lucky month?
 
 12
-00:01:21,974 --> 00:01:27,797
-On average customers take 33 days to pay, slower than 30 days in November 2025.
+00:00:47,337 --> 00:00:52,287
+August was the best month, with income of $573.7K.
 
 13
-00:01:28,097 --> 00:01:31,437
-Your top five customers brought in 25% of revenue.
+00:00:52,537 --> 00:00:59,420
+Income slipped from $554.3K in July to $490.6K in November.
 
 14
-00:01:31,737 --> 00:01:39,362
-Jacaranda Family Trust is the largest at $181.9K, and still owes $46.0K.
+00:00:59,670 --> 00:01:03,718
+And net margin slipped from 19.8% to 11.4%.
 
 15
-00:01:39,662 --> 00:01:47,285
-Operating expenses grew 24.3% while revenue grew 14.7%, so costs are rising faster than sales.
+00:01:03,968 --> 00:01:10,246
+Add it all up, and net profit for FY2027 to date is $471.8K.
 
 16
-00:01:47,585 --> 00:01:50,822
-Ask the AI analyst below this video if you want to go deeper.
+00:01:10,496 --> 00:01:13,446
+So what did you spend it on?
+
+17
+00:01:13,696 --> 00:01:20,846
+Operating expenses took $34 of every $100 of revenue, and $24 of that was wages and super.
+
+18
+00:01:21,096 --> 00:01:29,966
+The biggest change? Employee Costs, up $155.2K, or 31.2%, mostly wages and salaries.
+
+19
+00:01:30,216 --> 00:01:33,166
+What did it cost to deliver the work?
+
+20
+00:01:33,416 --> 00:01:39,490
+Cost of sales was $1.09M, 40% of revenue, up 10.0%.
+
+21
+00:01:39,740 --> 00:01:48,370
+Subcontractors is the biggest piece, $773.7K, and moved the most, up $57.6K.
+
+22
+00:01:48,620 --> 00:01:51,570
+Now, have you actually been paid?
+
+23
+00:01:51,820 --> 00:02:01,743
+Not all of it. Customers owe you $575.7K, and $256.3K of it, 45%, is overdue.
+
+24
+00:02:01,993 --> 00:02:05,583
+$57.6K is more than 60 days late.
+
+25
+00:02:05,833 --> 00:02:10,584
+Customers take 33 days to pay, on average, slower than 30 days before.
+
+26
+00:02:10,834 --> 00:02:15,344
+Jacaranda Family Trust owes the most, $46.0K.
+
+27
+00:02:15,594 --> 00:02:18,544
+So who pays the bills?
+
+28
+00:02:18,794 --> 00:02:22,283
+Your top five customers brought in 25% of all revenue.
+
+29
+00:02:22,533 --> 00:02:32,004
+Jacaranda Family Trust leads with $181.9K, 6.7% of revenue, and still owes you $46.0K.
+
+30
+00:02:32,254 --> 00:02:34,244
+A healthy spread, but worth watching.
+
+31
+00:02:34,494 --> 00:02:36,444
+Here's the twist.
+
+32
+00:02:36,694 --> 00:02:42,164
+Revenue grew 14.7%, but operating expenses grew 24.3%.
+
+33
+00:02:42,414 --> 00:02:47,404
+The biggest part was Employee Costs, up $155.2K.
+
+34
+00:02:47,654 --> 00:02:49,221
+That's where the extra money went.
+
+35
+00:02:49,471 --> 00:02:51,421
+Three things to remember.
+
+36
+00:02:51,671 --> 00:02:56,261
+One: revenue up 14.7% to $2.72M.
+
+37
+00:02:56,511 --> 00:03:01,541
+Two: operating expenses up 24.3%, led by Employee Costs.
+
+38
+00:03:01,791 --> 00:03:07,221
+Three: $256.3K overdue, and 33 days to get paid.
+
+39
+00:03:07,471 --> 00:03:09,421
+Your next step?
+
+40
+00:03:09,671 --> 00:03:13,941
+Ask the AI assistant, right below this video, why Employee Costs moved.
+
+41
+00:03:14,191 --> 00:03:17,941
+Know the reason? Add it, so next month's video explains the why.

@@ -76,12 +76,13 @@ def check_numbers(candidate: str, allowed_text: str) -> list[str]:
 POLISH_SYSTEM = """You are the script editor for a short executive video briefing for Finance leadership \
 (CFO, financial controllers). You receive slide-by-slide draft narration generated from audited figures.
 
-Rewrite each slide's narration so it sounds like a confident, concise finance presenter:
+Rewrite each slide's narration as a storytelling explainer for busy leaders: conversational, second person ("you", "your business"), a hook, rhetorical questions answered straight away, contrasts ("but here's the catch"), and everyday analogies, while staying precise:
 - Keep every figure exactly as written (same rounding, same sign, same units). Do not add, derive or round any number.
 - You may reorder, merge or drop sentences, but keep the key movements and their drivers.
 - Never speculate about business reasons (the "why"): the data shows which accounts moved, not why. Where the draft \
 asks management to confirm a driver, keep that request.
-- One idea per sentence, 12-28 words per sentence, plain spoken English, no bullet points, no markdown.
+- One idea per sentence, short punchy sentences (4-22 words), plain spoken English, no jargon, no bullet points, no markdown.
+- Keep any quoted talking points from the user and any 'the accounts show' corrections.
 - Keep roughly the same number of sentences per slide (the video shows one sentence per caption)."""
 
 

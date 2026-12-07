@@ -10,11 +10,43 @@
  "compare_name": "last quarter",
  "slides": [
   {
-   "key": "kpis",
-   "title": "At a glance",
+   "key": "hook",
+   "kind": "card",
+   "title": "The big question",
    "narration": [
-    "Here is your Q1 FY2027 summary for Clear Tax Group, compared with last quarter.",
-    "Revenue grew 8.2% to $3.98M, and net profit fell 4.4% to $685.2K, a net margin of 17.2%."
+    "Revenue grew 8.2%.",
+    "So profit grew 8.2% too, right?",
+    "Not quite. Net profit fell 4.4%.",
+    "Where did the money go? Let's find out."
+   ],
+   "data": {
+    "style": "hook",
+    "kicker": "CLEAR TAX GROUP \u00b7 Q1 FY2027",
+    "lines": [
+     [
+      "Revenue +8.2%",
+      "blue"
+     ],
+     [
+      "Profit -4.4%",
+      "orange"
+     ]
+    ],
+    "q": "So where did the extra money go?"
+   },
+   "image": "slide_01.png"
+  },
+  {
+   "key": "kpis",
+   "kind": "kpis",
+   "title": "The scorecard",
+   "narration": [
+    "Here's the scorecard for Clear Tax Group.",
+    "Revenue: $3.98M, up 8.2%.",
+    "Gross profit: $2.32M, a 58.5% margin.",
+    "Operating expenses: $1.29M, up 18.5%.",
+    "Net profit: $685.2K, a 17.2% margin, down 2.3 points.",
+    "Put simply: out of every $100 a client paid, you kept $17."
    ],
    "data": {
     "metrics": {
@@ -120,126 +152,87 @@
      }
     ]
    },
-   "image": "slide_01.png"
+   "chapter": {
+    "n": 1,
+    "title": "The scorecard",
+    "q": "Q1 FY2027 vs last quarter"
+   },
+   "image": "slide_02.png"
   },
   {
    "key": "pnl",
-   "title": "Profit and loss",
+   "kind": "pnl",
+   "title": "Month by month",
    "narration": [
-    "Gross profit rose to $2.32M, a gross margin of 58.5%, down 0.4 points.",
-    "Operating expenses rose 18.5% on last quarter, and now take 32.3% of revenue.",
-    "August was the strongest month, with revenue of $1.35M."
+    "Was it steady, or one lucky month?",
+    "August was the best month, with income of $1.35M.",
+    "Income held steady, from $1.32M in July to $1.31M in September.",
+    "And net margin slipped from 18.3% to 16.2%.",
+    "Add it all up, and net profit for Q1 FY2027 is $685.2K."
    ],
    "data": {
     "months": [
      {
       "ym": 24318,
-      "label": "Jul 26",
+      "label": "Jul",
+      "name": "July",
+      "year": 2026,
       "in_period": true,
       "revenue": 1320051.32,
-      "net_profit": 241091.88000000012
+      "operating_expenses": 416986.53,
+      "net_profit": 241091.88000000012,
+      "net_margin": 18.263826288208257
      },
      {
       "ym": 24319,
-      "label": "Aug 26",
+      "label": "Aug",
+      "name": "August",
+      "year": 2026,
       "in_period": true,
       "revenue": 1349703.62,
-      "net_profit": 231845.21000000014
+      "operating_expenses": 428674.36,
+      "net_profit": 231845.21000000014,
+      "net_margin": 17.177490418229755
      },
      {
       "ym": 24320,
-      "label": "Sep 26",
+      "label": "Sep",
+      "name": "September",
+      "year": 2026,
       "in_period": true,
       "revenue": 1307269.83,
-      "net_profit": 212291.89000000013
+      "operating_expenses": 440360.17,
+      "net_profit": 212291.89000000013,
+      "net_margin": 16.23933216603034
      }
     ],
-    "rows": [
-     [
-      "revenue",
-      {
-       "current": 3977024.77,
-       "previous": 3676341.87,
-       "delta": 300682.8999999999,
-       "pct": 8.178861233055018,
-       "unit": "AUD"
-      }
-     ],
-     [
-      "cost_of_sales",
-      {
-       "current": 1652427.43,
-       "previous": 1514328.78,
-       "delta": 138098.6499999999,
-       "pct": 9.119462815730142,
-       "unit": "AUD"
-      }
-     ],
-     [
-      "gross_profit",
-      {
-       "current": 2324597.34,
-       "previous": 2162013.09,
-       "delta": 162584.25,
-       "pct": 7.520040038240472,
-       "unit": "AUD"
-      }
-     ],
-     [
-      "operating_expenses",
-      {
-       "current": 1286021.06,
-       "previous": 1085505.16,
-       "delta": 200515.90000000014,
-       "pct": 18.47212776031393,
-       "unit": "AUD"
-      }
-     ],
-     [
-      "net_profit",
-      {
-       "current": 685228.9799999997,
-       "previous": 716636.2699999998,
-       "delta": -31407.290000000037,
-       "pct": -4.382598441465996,
-       "unit": "AUD"
-      }
-     ],
-     [
-      "gross_margin",
-      {
-       "current": 58.45066285569049,
-       "previous": 58.808815024594,
-       "delta": -0.35815216890350854,
-       "pct": null,
-       "unit": "pp"
-      }
-     ],
-     [
-      "net_margin",
-      {
-       "current": 17.229688514110002,
-       "previous": 19.49318902705857,
-       "delta": -2.2635005129485677,
-       "pct": null,
-       "unit": "pp"
-      }
-     ]
-    ],
-    "current_label": "Q1 FY27",
-    "compare_label": "Q4 FY26"
+    "totals": {
+     "revenue": 3977024.77,
+     "operating_expenses": 1286021.06,
+     "net_profit": 685228.9799999997
+    },
+    "period_label": "Q1 FY27",
+    "period_display": "Q1 FY2027"
    },
-   "image": "slide_02.png"
+   "chapter": {
+    "n": 2,
+    "title": "Month by month",
+    "q": "Was it steady, or one lucky month?"
+   },
+   "image": "slide_03.png"
   },
   {
    "key": "opex",
-   "title": "Operating expenses",
+   "kind": "lines",
+   "title": "Where the money went",
    "narration": [
-    "Operating expenses rose $200.5K to $1.29M.",
-    "The biggest change was Employee Costs, up $131.5K or 17.3%, mostly wages and salaries at Company A.",
-    "Marketing was next, up $28.2K."
+    "So what did you spend it on?",
+    "Operating expenses took $32 of every $100 of revenue, and $22 of that was wages and super.",
+    "The biggest change? Employee Costs, up $131.5K, or 17.3%, mostly wages and salaries at Company A.",
+    "Marketing came next, up $28.2K."
    ],
    "data": {
+    "heading": "Operating expenses",
     "metric": {
      "current": 1286021.06,
      "previous": 1085505.16,
@@ -247,87 +240,96 @@
      "pct": 18.47212776031393,
      "unit": "AUD"
     },
-    "drivers": {
-     "metric": "operating_expenses",
-     "metric_name": "Operating Expenses",
-     "by": "group",
-     "group_filter": null,
-     "period": "FY2027-Q1",
-     "period_display": "Q1 FY2027",
-     "compare_period": "FY2026-Q4",
-     "compare_display": "Q4 FY2026",
-     "compare_name": "last quarter",
-     "company": null,
-     "total_current": 1286021.0599999998,
-     "total_previous": 1085505.16,
-     "total_delta": 200515.8999999999,
-     "total_pct": 18.47212776031391,
-     "items": [
-      {
-       "name": "Employee Costs",
-       "current": 889630.0199999999,
-       "previous": 758124.4299999999,
-       "delta": 131505.58999999997,
-       "pct": 17.34617495442008,
-       "share_of_change": 65.58362204692996,
-       "margin_impact_pp": -1.7475285902333133
-      },
-      {
-       "name": "Marketing",
-       "current": 76324.75,
-       "previous": 48163.53,
-       "delta": 28161.22,
-       "pct": 58.470008323725445,
-       "share_of_change": 14.044382515301786,
-       "margin_impact_pp": -0.6090480476529488
-      },
-      {
-       "name": "Professional Fees",
-       "current": 46042.23,
-       "previous": 33541.2,
-       "delta": 12501.030000000006,
-       "pct": 37.27067010124864,
-       "share_of_change": 6.234433279355907,
-       "margin_impact_pp": -0.24535280417925487
-      },
-      {
-       "name": "Technology & Software",
-       "current": 75640.83,
-       "previous": 63921.14,
-       "delta": 11719.690000000002,
-       "pct": 18.334607298931157,
-       "share_of_change": 5.844768419860973,
-       "margin_impact_pp": -0.16322927404883064
-      },
-      {
-       "name": "Other Overheads",
-       "current": 68762.42,
-       "previous": 57262.69,
-       "delta": 11499.729999999996,
-       "pct": 20.082413173394396,
-       "share_of_change": 5.7350713833666065,
-       "margin_impact_pp": -0.17139179262857673
-      },
-      {
-       "name": "Travel",
-       "current": 27623.4,
-       "previous": 24992.52,
-       "delta": 2630.880000000001,
-       "pct": 10.526669579538202,
-       "share_of_change": 1.312055552701807,
-       "margin_impact_pp": -0.014754156800398256
-      },
-      {
-       "name": "Occupancy",
-       "current": 101997.41,
-       "previous": 99499.65,
-       "delta": 2497.7600000000093,
-       "pct": 2.5103203880616762,
-       "share_of_change": 1.2456668024830004,
-       "margin_impact_pp": 0.14181903878047533
-      }
-     ],
-     "items_omitted": 0
+    "lines": [
+     {
+      "name": "Wages and super",
+      "current": 889630.0199999999,
+      "previous": 758124.4299999999,
+      "accounts": [
+       "Wages and salaries",
+       "Superannuation",
+       "Workcover"
+      ],
+      "delta": 131505.58999999997,
+      "pct": 17.34617495442008,
+      "share_of_revenue": 22.369235080223046
+     },
+     {
+      "name": "Rent and occupancy",
+      "current": 101997.41,
+      "previous": 99499.65,
+      "accounts": [
+       "Rent and occupancy"
+      ],
+      "delta": 2497.7600000000093,
+      "pct": 2.5103203880616762,
+      "share_of_revenue": 2.564666198948517
+     },
+     {
+      "name": "Marketing",
+      "current": 76324.75,
+      "previous": 48163.53,
+      "accounts": [
+       "Marketing and advertising"
+      ],
+      "delta": 28161.22,
+      "pct": 58.470008323725445,
+      "share_of_revenue": 1.9191419318215612
+     },
+     {
+      "name": "Software and subscriptions",
+      "current": 75640.83,
+      "previous": 63921.14,
+      "accounts": [
+       "Software and subscriptions"
+      ],
+      "delta": 11719.690000000002,
+      "pct": 18.334607298931157,
+      "share_of_revenue": 1.9019451568565413
+     },
+     {
+      "name": "Other",
+      "current": 68762.42,
+      "previous": 57262.69,
+      "accounts": [
+       "Other operating expenses"
+      ],
+      "delta": 11499.729999999996,
+      "pct": 20.082413173394396,
+      "share_of_revenue": 1.7289914943124682
+     },
+     {
+      "name": "Professional fees",
+      "current": 46042.23,
+      "previous": 33541.2,
+      "accounts": [
+       "Professional fees"
+      ],
+      "delta": 12501.030000000006,
+      "pct": 37.27067010124864,
+      "share_of_revenue": 1.1577053868839746
+     },
+     {
+      "name": "Travel",
+      "current": 27623.4,
+      "previous": 24992.52,
+      "accounts": [
+       "Travel and entertainment"
+      ],
+      "delta": 2630.880000000001,
+      "pct": 10.526669579538202,
+      "share_of_revenue": 0.6945745022352475
+     }
+    ],
+    "share_of_revenue": 32.33625975128136,
+    "lead": {
+     "name": "Employee Costs",
+     "current": 889630.0199999999,
+     "previous": 758124.4299999999,
+     "delta": 131505.58999999997,
+     "pct": 17.34617495442008,
+     "share_of_change": 65.58362204692996,
+     "margin_impact_pp": -1.7475285902333133
     },
     "why": {
      "account": {
@@ -349,18 +351,26 @@
       "margin_impact_pp": -1.2182498447973853
      }
     },
-    "share_of_revenue": 32.33625975128136
+    "color": "blue"
    },
-   "image": "slide_03.png"
+   "chapter": {
+    "n": 3,
+    "title": "Where the money went",
+    "q": "So what did you spend it on?"
+   },
+   "image": "slide_04.png"
   },
   {
    "key": "cos",
-   "title": "Cost of sales",
+   "kind": "lines",
+   "title": "The cost of delivering",
    "narration": [
-    "Cost of sales rose 9.1% to $1.65M, or 41.5% of revenue.",
-    "Contractor Costs moved the most, up $107.1K."
+    "What did it cost to deliver the work?",
+    "Cost of sales was $1.65M, 42% of revenue, up 9.1%.",
+    "Subcontractors is the biggest piece, $1.19M, and moved the most, up $107.1K."
    ],
    "data": {
+    "heading": "Cost of sales",
     "metric": {
      "current": 1652427.43,
      "previous": 1514328.78,
@@ -368,63 +378,73 @@
      "pct": 9.119462815730142,
      "unit": "AUD"
     },
-    "drivers": {
-     "metric": "cost_of_sales",
-     "metric_name": "Cost of Sales",
-     "by": "group",
-     "group_filter": null,
-     "period": "FY2027-Q1",
-     "period_display": "Q1 FY2027",
-     "compare_period": "FY2026-Q4",
-     "compare_display": "Q4 FY2026",
-     "compare_name": "last quarter",
-     "company": null,
-     "total_current": 1652427.43,
-     "total_previous": 1514328.78,
-     "total_delta": 138098.6499999999,
-     "total_pct": 9.119462815730142,
-     "items": [
-      {
-       "name": "Contractor Costs",
-       "current": 1192840.46,
-       "previous": 1085776.8,
-       "delta": 107063.65999999992,
-       "pct": 9.860558818350135,
-       "share_of_change": 77.5269417912485,
-       "margin_impact_pp": -0.4591241765711851
-      },
-      {
-       "name": "Direct Technology Costs",
-       "current": 298266.7,
-       "previous": 278274.89,
-       "delta": 19991.809999999998,
-       "pct": 7.1841947363630245,
-       "share_of_change": 14.476470262381284,
-       "margin_impact_pp": 0.06959743173881455
-      },
-      {
-       "name": "Materials & Delivery",
-       "current": 161320.27,
-       "previous": 150277.09,
-       "delta": 11043.179999999993,
-       "pct": 7.348545277260821,
-       "share_of_change": 7.996587946370222,
-       "margin_impact_pp": 0.03137457592886014
-      }
+    "lines": [
+     {
+      "name": "Subcontractors",
+      "current": 1192840.46,
+      "previous": 1085776.8,
+      "accounts": [
+       "Subcontractors"
+      ],
+      "delta": 107063.65999999992,
+      "pct": 9.860558818350135,
+      "share_of_revenue": 29.993287167783972
+     },
+     {
+      "name": "Software licences resold",
+      "current": 298266.7,
+      "previous": 278274.89,
+      "accounts": [
+       "Software licences resold"
+      ],
+      "delta": 19991.809999999998,
+      "pct": 7.1841947363630245,
+      "share_of_revenue": 7.499744589219644
+     },
+     {
+      "name": "Purchases",
+      "current": 161320.27,
+      "previous": 150277.09,
+      "accounts": [
+       "Direct purchases"
+      ],
+      "delta": 11043.179999999993,
+      "pct": 7.348545277260821,
+      "share_of_revenue": 4.056305387305898
+     }
+    ],
+    "share_of_revenue": 41.54933714430951,
+    "lead": {
+     "name": "Subcontractors",
+     "current": 1192840.46,
+     "previous": 1085776.8,
+     "accounts": [
+      "Subcontractors"
      ],
-     "items_omitted": 0
+     "delta": 107063.65999999992,
+     "pct": 9.860558818350135,
+     "share_of_revenue": 29.993287167783972
     },
-    "share_of_revenue": 41.54933714430951
+    "why": {},
+    "color": "teal"
    },
-   "image": "slide_04.png"
+   "chapter": {
+    "n": 4,
+    "title": "The cost of delivering",
+    "q": "What did it cost to deliver the work?"
+   },
+   "image": "slide_05.png"
   },
   {
    "key": "receivables",
-   "title": "Money owed to us",
+   "kind": "receivables",
+   "title": "Money owed to you",
    "narration": [
-    "Customers owe $1.40M at the end of September 2026, and $556.3K, or 40%, is overdue.",
-    "$122.1K has been waiting for more than 60 days.",
-    "On average customers take 32 days to pay, faster than 35 days in June 2026."
+    "Now, have you actually been paid?",
+    "Not all of it. Customers owe you $1.40M, and $556.3K of it, 40%, is overdue.",
+    "$122.1K is more than 60 days late.",
+    "Customers take 32 days to pay, on average, faster than 35 days before.",
+    "Jacaranda Family Trust, at Company A, owes the most, $56.6K."
    ],
    "data": {
     "receivables": {
@@ -3253,14 +3273,22 @@
      }
     }
    },
-   "image": "slide_05.png"
+   "chapter": {
+    "n": 5,
+    "title": "Money owed to you",
+    "q": "Now, have you actually been paid?"
+   },
+   "image": "slide_06.png"
   },
   {
    "key": "customers",
-   "title": "Top customers",
+   "kind": "customers",
+   "title": "Who pays the bills",
    "narration": [
-    "Your top five customers brought in 13% of revenue.",
-    "Brightwater Holdings is the largest at $153.2K, and still owes $52.5K."
+    "So who pays the bills?",
+    "Your top five customers brought in 13% of all revenue.",
+    "Brightwater Holdings leads with $153.2K, 3.9% of revenue, and still owes you $52.5K.",
+    "Revenue is well spread, so no single customer can make or break the year."
    ],
    "data": {
     "top": {
@@ -3312,64 +3340,94 @@
     },
     "lost_customer_revenue": 70934.36
    },
-   "image": "slide_06.png"
+   "chapter": {
+    "n": 6,
+    "title": "Who pays the bills",
+    "q": "So who pays the bills?"
+   },
+   "image": "slide_07.png"
   },
   {
-   "key": "watch",
-   "title": "What to watch",
+   "key": "twist",
+   "kind": "card",
+   "title": "The twist",
    "narration": [
-    "Marketing is up 58.5% and Employee Costs is up 17.3%, well outside the usual pattern for this time of year, so management should confirm why.",
-    "Ask the AI analyst below this video if you want to go deeper."
+    "Here's the twist.",
+    "Revenue grew 8.2%, but operating expenses grew 18.5%.",
+    "The biggest part was Employee Costs, up $131.5K.",
+    "That's why profit went backwards.",
+    "One more thing: Marketing is up 58.5%, against a usual 8.2%. Someone should explain why."
    ],
    "data": {
-    "watch": [
+    "style": "twist",
+    "kicker": "THE TWIST",
+    "lines": [
+     [
+      "Revenue +8.2%",
+      "blue"
+     ],
+     [
+      "Operating expenses +18.5%",
+      "orange"
+     ]
+    ],
+    "sub": "Costs grew faster than sales",
+    "flags": [
      {
-      "title": "Marketing up 58.5%",
-      "text": "Usually +8.2% at this time of year. Management to confirm why.",
-      "bad": true,
-      "flag": {
-       "category": "operating_expenses",
-       "group": "Marketing",
-       "current": 76324.75,
-       "previous": 48163.53,
-       "delta": 28161.22,
-       "pct": 58.470008323725445,
-       "typical_pct": 8.200792749043801,
-       "z_score": 7.125422070288864,
-       "adverse": true,
-       "history_samples": 7
-      },
-      "say": "Marketing is up 58.5%, when it usually rises about 8.2% at this time of year, so management should confirm why."
+      "group": "Marketing",
+      "pct": 58.470008323725445,
+      "typical_pct": 8.200792749043801
      },
      {
-      "title": "Employee Costs up 17.3%",
-      "text": "Usually +5.6% at this time of year. Management to confirm why.",
-      "bad": true,
-      "flag": {
-       "category": "operating_expenses",
-       "group": "Employee Costs",
-       "current": 889630.0199999999,
-       "previous": 758124.43,
-       "delta": 131505.58999999985,
-       "pct": 17.34617495442006,
-       "typical_pct": 5.644682522209099,
-       "z_score": 2.999821720011559,
-       "adverse": true,
-       "history_samples": 7
-      },
-      "say": "Employee Costs is up 17.3%, when it usually rises about 5.6% at this time of year, so management should confirm why."
+      "group": "Employee Costs",
+      "pct": 17.34617495442006,
+      "typical_pct": 5.644682522209099
      }
-    ],
+    ]
+   },
+   "image": "slide_08.png"
+  },
+  {
+   "key": "recap",
+   "kind": "card",
+   "title": "Three things to remember",
+   "narration": [
+    "Three things to remember.",
+    "One: revenue up 8.2% to $3.98M.",
+    "Two: operating expenses up 18.5%, led by Employee Costs.",
+    "Three: $556.3K overdue, and 32 days to get paid."
+   ],
+   "data": {
+    "style": "recap",
+    "kicker": "RECAP",
+    "items": [
+     "Revenue up 8.2% to $3.98M.",
+     "Operating expenses up 18.5%, led by Employee Costs.",
+     "$556.3K overdue, and 32 days to get paid."
+    ]
+   },
+   "image": "slide_09.png"
+  },
+  {
+   "key": "cta",
+   "kind": "card",
+   "title": "Your next step",
+   "narration": [
+    "Your next step?",
+    "Ask the AI assistant, right below this video, why Employee Costs moved.",
+    "Know the reason? Add it, so next month's video explains the why."
+   ],
+   "data": {
+    "style": "cta",
+    "kicker": "YOUR NEXT STEP",
     "followups": [
      "Why did Employee Costs go up?",
      "What drove net profit?",
      "Which customers drove revenue?",
-     "What drove cost of sales?",
-     "Which companies drove revenue?",
-     "Anything unusual?"
+     "What drove cost of sales?"
     ]
    },
-   "image": "slide_07.png"
+   "image": "slide_10.png"
   }
  ],
  "anomalies": [
@@ -3406,5 +3464,9 @@
   "What drove cost of sales?",
   "Which companies drove revenue?",
   "Anything unusual?"
- ]
+ ],
+ "title": "Clear Tax Group: Q1 FY2027",
+ "prompt": null,
+ "points": null,
+ "custom": false
 }
