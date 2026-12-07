@@ -9,8 +9,8 @@
  "title": "Clear Tax Group: Q1 FY2027",
  "prompt": null,
  "points": null,
- "generated_at": "2026-12-07 23:26:06",
- "seconds_to_build": 81.6,
+ "generated_at": "2026-12-07 23:50:55",
+ "seconds_to_build": 60.6,
  "narration_log": [
   "Narration: deterministic templates (no LLM credentials or CFO_LLM=off)"
  ],

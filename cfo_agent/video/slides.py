@@ -34,11 +34,12 @@ CHAPTER_FRAMES = 70          # 2.8 s: title card (about 1.1 s) then the content 
 CARD_FRAMES = 45             # 1.8 s of kinetic text on a story card
 SPLIT = 0.4                  # share of a chapter's intro spent on its title card
 
-BG, CARD, LINE = "#f4f6fa", "#ffffff", "#e3e8f0"
-NAVY, INK, MUTED, FAINT = "#0f1a33", "#0f172a", "#64748b", "#eef2f7"
-BLUE, BLUE_L, TEAL, GREEN, RED, ORANGE = "#1d4ed8", "#bfd0f7", "#0f766e", "#16a34a", "#b91c1c", "#ea580c"
-GREY = "#94a3b8"
-AR_COLORS = ["#1d4ed8", "#60a5fa", "#fdba74", "#ea580c", "#9a3412"]
+# Same light palette as the web app (web/index.html :root): neutral off-white, white cards, one blue accent.
+BG, CARD, LINE = "#f6f7f9", "#ffffff", "#e7e8ec"
+TINT, INK, MUTED, FAINT = "#eef1ff", "#16181d", "#6b7180", "#f0f1f4"
+BLUE, BLUE_L, TEAL, GREEN, RED, ORANGE = "#4361ee", "#c9d2fd", "#8b7cf6", "#0e9f6e", "#e5484d", "#f28a5b"
+GREY, DIM = "#b4bac6", "#9aa0ad"
+AR_COLORS = ["#4361ee", "#8ea2ff", "#fbbf77", "#f28a5b", "#e5484d"]
 TONE = {"blue": BLUE, "orange": ORANGE, "green": GREEN, "teal": TEAL, "red": RED}
 COST = {"cost_of_sales", "operating_expenses"}
 
@@ -172,7 +173,7 @@ def _vs(report: dict) -> str:
 def _progress(c: Canvas, idx: int, total: int, y: float, light: bool = True, z: int = 7):
     seg = (W - 72) / max(1, total)
     for i in range(total):
-        col = (BLUE if light else "#7aa2ff") if i < idx else ("#cfd8e6" if light else "#2a3a5e")
+        col = BLUE if i < idx else "#dfe2ea"
         c.rect(36 + i * seg, y, seg - 4, 4, col, r=2, z=z)
 
 
@@ -182,10 +183,12 @@ def _band(c: Canvas):
 
 
 def _chrome(c: Canvas, report: dict, title: str, idx: int, total: int):
-    c.rect(0, 0, W, 64, NAVY, z=0)
-    c.text(36, 41, _clip(title, 60), size=21, color="white", weight="bold")
-    c.text(W - 36, 30, report["entity"], size=11.5, color="#c7d2e8", ha="right", weight="bold")
-    c.text(W - 36, 48, f"{report['period_display']} vs {report['compare_display']}", size=10.5, color="#93a3c4", ha="right")
+    c.rect(0, 0, W, 64, CARD, z=0)
+    c.rect(0, 64, W, 1.5, LINE, z=0)
+    c.rect(36, 22, 6, 24, BLUE, r=3, z=1)
+    c.text(52, 41, _clip(title, 60), size=21, color=INK, weight="bold")
+    c.text(W - 36, 30, report["entity"], size=11.5, color=INK, ha="right", weight="bold")
+    c.text(W - 36, 48, f"{report['period_display']} vs {report['compare_display']}", size=10.5, color=MUTED, ha="right")
     _progress(c, idx, total, 74)
     _band(c)
 
@@ -193,22 +196,22 @@ def _chrome(c: Canvas, report: dict, title: str, idx: int, total: int):
 def _title_card(c: Canvas, report: dict, slide: dict, idx: int, total: int, t: float, alpha: float = 1.0):
     """Chapter opener: navy card with kicker, big title and the chapter's question."""
     ch = slide["chapter"]
-    c.rect(0, 0, W, CAPTION_TOP, NAVY, alpha=alpha, z=20)
+    c.rect(0, 0, W, CAPTION_TOP, TINT, alpha=alpha, z=20)
     kick = f"POINT {ch['n']} OF {ch['of']}" if ch.get("point") else f"CHAPTER {ch['n']}"
     e1, e2 = k(t, 0.0, 0.35), k(t, 0.12, 0.4)
-    c.text(W / 2, 230 + (1 - e1) * 14, kick, size=15, color="#7aa2ff", weight="bold", ha="center", alpha=e1 * alpha, z=21)
+    c.text(W / 2, 230 + (1 - e1) * 14, kick, size=15, color=BLUE, weight="bold", ha="center", alpha=e1 * alpha, z=21)
     lines = textwrap.wrap(ch["title"], 30)[:2]
     for j, ln in enumerate(lines):
-        c.text(W / 2, 300 + j * 62 + (1 - e2) * 22, ln, size=44, color="white", weight="bold", ha="center",
+        c.text(W / 2, 300 + j * 62 + (1 - e2) * 22, ln, size=44, color=INK, weight="bold", ha="center",
                alpha=e2 * alpha, z=21)
     q = "" if ch.get("point") else ch.get("q", "")
     if q:
         e3 = k(t, 0.35, 0.4)
-        c.text(W / 2, 300 + len(lines) * 62 + 24, q, size=21, color="#c7d2e8", ha="center", alpha=e3 * alpha, z=21,
+        c.text(W / 2, 300 + len(lines) * 62 + 24, q, size=21, color=MUTED, ha="center", alpha=e3 * alpha, z=21,
                style="italic")
     if alpha > 0.5:
-        c.text(36, 40, report["entity"], size=11.5, color="#93a3c4", weight="bold", z=21)
-        _progress(c, idx, total, 74, light=False, z=21)
+        c.text(36, 40, report["entity"], size=11.5, color=MUTED, weight="bold", z=21)
+        _progress(c, idx, total, 74, z=21)
 
 
 # ---------------------------------------------------------------- content slides (page 4)
@@ -286,8 +289,8 @@ def _pnl(c: Canvas, report: dict, d: dict, t: float):
     for i, mo in enumerate(months):
         e = k(t, 0.04 * i, 0.6)
         cx = x0 + cw * i + cw / 2
-        for j, (key, col, light) in enumerate((("revenue", BLUE, BLUE_L), ("operating_expenses", GREY, "#dbe2ea"),
-                                               ("net_profit", GREEN, "#bbe5c8"))):
+        for j, (key, col, light) in enumerate((("revenue", BLUE, BLUE_L), ("operating_expenses", GREY, "#e2e5eb"),
+                                               ("net_profit", GREEN, "#bfe8d8"))):
             v = mo[key] * scale * e
             bx = cx + (j - 1) * (bw + 5) - bw / 2
             c.rect(bx, zero - max(v, 0), bw, abs(v), col if mo["in_period"] else light, r=4)
@@ -329,7 +332,7 @@ def _lines(c: Canvas, report: dict, d: dict, t: float):
     if len(rows) <= 4:  # room for the analogy
         e = k(t, 0.35, 0.5)
         y = 196 + len(rows) * 56 + 30
-        c.rect(60, y, 712, 120, "#f1f5fb", r=10, alpha=e)
+        c.rect(60, y, 712, 120, TINT, r=10, alpha=e)
         c.text(84, y + 44, "Out of every $100 of revenue", size=12.5, color=MUTED, alpha=e)
         c.text(84, y + 96, f"${d['share_of_revenue'] * e:.0f}", size=40, weight="bold", color=color, alpha=e)
         c.text(84 + c.width(f"${d['share_of_revenue']:.0f}", 40, "bold") + 16, y + 90, "goes on " + d["heading"].lower(),
@@ -458,7 +461,7 @@ def _focus(c: Canvas, report: dict, d: dict, t: float):
         if it.get("tag"):
             nx = 60 + c.width(name, 12.5) + 10
             tw = c.width(it["tag"], 9.5, "bold") + 14
-            c.rect(nx, y - 15, tw, 19, "#dcfce7" if it["tag"] == "new" else "#fee2e2", r=9)
+            c.rect(nx, y - 15, tw, 19, "#e3f6ee" if it["tag"] == "new" else "#fdeaea", r=9)
             c.text(nx + 7, y - 1, it["tag"], size=9.5, weight="bold", color=GREEN if it["tag"] == "new" else RED)
         c.text(640, y, fmt.money(it["current"]), size=12, color=MUTED, ha="right")
         c.text(772, y, f"{arrow} {fmt.money(abs(it['delta']) * e)}", size=12.5, weight="bold", color=col, ha="right")
@@ -544,7 +547,7 @@ def _card(c: Canvas, report: dict, slide: dict, idx: int, total: int, t: float):
             ee = k(t, 0.7 + 0.1 * j, 0.25)
             txt = f"{f['group']} {f['pct']:+.1f}% · usually {f['typical_pct']:+.1f}%"
             wd = c.width(txt, 13, "bold") + 36
-            c.rect(W / 2 - wd / 2, 470 + j * 46, wd, 36, "#fff4e6", r=18, alpha=ee, edge="#fed7aa")
+            c.rect(W / 2 - wd / 2, 470 + j * 46, wd, 36, "#fff5e8", r=18, alpha=ee, edge="#fbd9a8")
             c.text(W / 2, 494 + j * 46, txt, size=13, weight="bold", color=ORANGE, ha="center", alpha=ee)
     elif st == "recap":
         _card_bg(c, report, idx, total, d["kicker"], t, GREEN)
@@ -560,12 +563,12 @@ def _card(c: Canvas, report: dict, slide: dict, idx: int, total: int, t: float):
         _card_bg(c, report, idx, total, d["kicker"], t)
         c.words(W / 2, 190, [("Ask why.", INK), ("Add the reason.", BLUE)], 44, t, per=0.06)
         e = k(t, 0.3, 0.4)
-        c.rect(120, 236, 620, 330, "#eaf0ff", r=16, alpha=e, edge="#cbd8fb")
+        c.rect(120, 236, 620, 330, TINT, r=16, alpha=e, edge=BLUE_L)
         c.text(150, 280, "Ask the AI assistant, below this video", size=16, weight="bold", color=BLUE, alpha=e)
         for j, q in enumerate(d.get("followups", [])[:4]):
             ee = k(t, 0.4 + 0.08 * j, 0.3)
             y = 302 + j * 62
-            c.rect(150, y, 560, 48, CARD, r=24, alpha=ee, edge="#cbd8fb")
+            c.rect(150, y, 560, 48, CARD, r=24, alpha=ee, edge=BLUE_L)
             c.text(174, y + 31, _clip(q, 46), size=13.5, alpha=ee)
             c.text(690, y + 31, "→", size=15, color=BLUE, ha="right", alpha=ee)
         e2 = k(t, 0.5, 0.4)
@@ -587,7 +590,7 @@ def _card(c: Canvas, report: dict, slide: dict, idx: int, total: int, t: float):
             ok = d.get("check_ok", True)
             wd = c.width(d["check"], 15, "bold") + 48
             y = 320 + len(lines) * 76
-            c.rect(W / 2 - wd / 2, y, wd, 44, "#dcfce7" if ok else "#fff4e6", r=22, alpha=e)
+            c.rect(W / 2 - wd / 2, y, wd, 44, "#e3f6ee" if ok else "#fff5e8", r=22, alpha=e)
             c.text(W / 2, y + 29, ("✓ " if ok else "! ") + d["check"], size=15, weight="bold",
                    color=GREEN if ok else ORANGE, ha="center", alpha=e)
     elif st == "custom_hook":

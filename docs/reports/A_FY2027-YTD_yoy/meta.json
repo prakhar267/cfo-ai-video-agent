@@ -9,8 +9,8 @@
  "title": "Company A: FY2027 YTD (to Nov 2026)",
  "prompt": null,
  "points": null,
- "generated_at": "2026-12-07 23:24:45",
- "seconds_to_build": 58.7,
+ "generated_at": "2026-12-07 23:51:51",
+ "seconds_to_build": 55.7,
  "narration_log": [
   "Narration: deterministic templates (no LLM credentials or CFO_LLM=off)"
  ],
