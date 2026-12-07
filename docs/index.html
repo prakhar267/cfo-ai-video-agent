@@ -538,7 +538,7 @@ async function show(r, play){
   $$('#narr .pick').forEach(b => b.onclick = () => show(S.reps.find(x => x.id === b.dataset.id), true));
   const main = sib.find(x => !x.narrator || x.narrator === 'indian_english') || r;
   $$('#picks .pick').forEach(p => p.classList.toggle('on', p.dataset.id === main.id));
-  $('#ph').style.display = 'none'; v.style.display = 'block'; $('#vctl').style.display = 'flex'; if (v.paused) $('#bigplay').style.display = 'grid'; if (!v.src.endsWith(r.video)) { v.poster = base + r.slides[0]; v.src = base + r.video; }
+  $('#ph').style.display = 'none'; v.style.display = 'block'; $('#vctl').style.display = 'flex'; if (v.paused) $('#bigplay').style.display = 'grid'; if (!v.src.endsWith(`${r.id}/${r.video}`)) { v.poster = base + r.slides[0]; v.src = base + r.video; }
   $('#vtitle').textContent = r.points ? (r.title || 'Your custom briefing') : `${r.entity.replace(' Pty Ltd', '')}: ${r.period_display} vs ${r.compare_display}`;
   $('#vsub').textContent = `${fmtT(r.duration_s)} · ${r.slides.length} chapters · made ${r.generated_at.slice(0, 10)}`;
   $('#dl').href = base + r.video;
