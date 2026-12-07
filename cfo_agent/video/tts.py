@@ -54,7 +54,7 @@ def synth(text: str, out_base: Path, provider: str | None = None) -> Path:
     if provider == "say":
         path = out_base.with_suffix(".aiff")
         voice = os.environ.get("CFO_VOICE", "Samantha")
-        subprocess.run(["say", "-v", voice, "-r", os.environ.get("CFO_VOICE_RATE", "188"), "-o", str(path), spoken], check=True)
+        subprocess.run(["say", "-v", voice, "-r", os.environ.get("CFO_VOICE_RATE", "198"), "-o", str(path), spoken], check=True)
         return path
     if provider == "espeak":
         path = out_base.with_suffix(".wav")

@@ -1,7 +1,9 @@
-"""Compose slides + narration into an MP4 with burnt-in captions and an SRT file.
+"""Compose animated slides + narration into an MP4 with burnt-in captions and an SRT file.
 
-Pipeline per sentence: slide PNG + caption (PIL) -> TTS audio -> short MP4 segment.
-Segments are concatenated losslessly with ffmpeg's concat demuxer.
+Per slide: a 1.2 s intro animation (bars grow, numbers count up) plays under the first
+sentence, then the finished slide holds for the rest of the narration.
+Per sentence: caption (PIL) + TTS audio -> one short MP4 segment, so there is exactly one SRT
+cue per sentence. Segments are concatenated losslessly with ffmpeg's concat demuxer.
 """
 from __future__ import annotations
 
@@ -15,9 +17,9 @@ from matplotlib import font_manager
 from PIL import Image, ImageDraw, ImageFont
 
 from cfo_agent.video import tts
-from cfo_agent.video.slides import CAPTION_TOP, H, W, render_slide
+from cfo_agent.video.slides import CAPTION_TOP, FPS, H, INK, W, render_slide
 
-PAD = 0.35  # seconds of silence after each sentence
+PAD = 0.3  # seconds of silence after each sentence
 
 
 def _font(size: int, bold: bool = False):
@@ -28,13 +30,14 @@ def _font(size: int, bold: bool = False):
 def _caption(base: Path, text: str, out: Path) -> Path:
     img = Image.open(base).convert("RGB")
     draw = ImageDraw.Draw(img)
-    font = _font(34)
-    lines = textwrap.wrap(text, 88)[:3]
-    lh = 46
-    y = CAPTION_TOP + (130 - lh * len(lines)) // 2 + 4
+    font = _font(23)
+    lines = textwrap.wrap(text, 92)[:3]
+    lh = 31
+    y = CAPTION_TOP + (H - CAPTION_TOP - lh * len(lines)) // 2 + 2
+    ink = tuple(int(INK[i:i + 2], 16) for i in (1, 3, 5))
     for ln in lines:
         w = draw.textlength(ln, font=font)
-        draw.text(((W - w) / 2, y), ln, font=font, fill=(255, 255, 255))
+        draw.text(((W - w) / 2, y), ln, font=font, fill=ink)
         y += lh
     img.save(out)
     return out
@@ -60,22 +63,34 @@ def render_video(report: dict, out_dir: Path, provider: str | None = None, progr
     slides = report["slides"]
     total_sentences = sum(len(s["narration"]) for s in slides)
     segments, srt, t, n = [], [], 0.0, 0
+    enc = ["-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(FPS),
+           "-c:a", "aac", "-b:a", "128k", "-ac", "1", "-ar", "44100"]
     for i, slide in enumerate(slides, start=1):
-        base = render_slide(report, slide, i, len(slides), work)
-        slide["image"] = base.name
+        frames = render_slide(report, slide, i, len(slides), work)
+        slide["image"] = frames[-1].name
+        anim_s = len(frames) / FPS
         for j, sentence in enumerate(slide["narration"]):
             n += 1
             if progress:
                 progress(n / total_sentences, f"Slide {i}/{len(slides)}: {slide['title']}")
-            frame = _caption(base, sentence, work / f"f_{i:02d}_{j:02d}.png")
             audio = tts.synth(sentence, work / f"a_{i:02d}_{j:02d}", provider)
             dur = _duration(audio) + PAD
             seg = work / f"s_{i:02d}_{j:02d}.mp4"
-            subprocess.run([
-                "ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "25", "-i", str(frame), "-i", str(audio),
-                "-filter_complex", f"[1:a]aresample=44100,apad=pad_dur={PAD}[a]", "-map", "0:v", "-map", "[a]",
-                "-t", f"{dur:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-pix_fmt", "yuv420p",
-                "-r", "25", "-c:a", "aac", "-b:a", "128k", "-ac", "1", str(seg)], check=True)
+            audio_f = f"[1:a]aresample=44100,apad=pad_dur={PAD}[a]"
+            if j == 0:  # intro animation, then hold the finished slide
+                for f, fr in enumerate(frames):
+                    _caption(fr, sentence, work / f"c_{i:02d}_{f:03d}.png")
+                dur = max(dur, anim_s + 0.4)
+                subprocess.run([
+                    "ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(work / f"c_{i:02d}_%03d.png"), "-i", str(audio),
+                    "-filter_complex", f"[0:v]tpad=stop_mode=clone:stop_duration={dur:.3f}[v];{audio_f}",
+                    "-map", "[v]", "-map", "[a]", "-t", f"{dur:.3f}", *enc, str(seg)], check=True)
+            else:
+                frame = _caption(frames[-1], sentence, work / f"f_{i:02d}_{j:02d}.png")
+                subprocess.run([
+                    "ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(frame), "-i", str(audio),
+                    "-filter_complex", audio_f, "-map", "0:v", "-map", "[a]", "-t", f"{dur:.3f}",
+                    *enc, str(seg)], check=True)
             dur = _duration(seg)
             srt.append(f"{n}\n{_ts(t)} --> {_ts(t + dur - PAD)}\n{sentence}\n")
             segments.append(seg)
@@ -94,8 +109,9 @@ def render_video(report: dict, out_dir: Path, provider: str | None = None, progr
     # keep slide images (for thumbnails / PDF pack), drop intermediates
     slides_dir = out_dir / "slides"
     slides_dir.mkdir(exist_ok=True)
-    for s in slides:
-        shutil.copy(work / s["image"], slides_dir / s["image"])
+    for i, s in enumerate(slides, start=1):
+        shutil.copy(work / s["image"], slides_dir / f"slide_{i:02d}.png")
+        s["image"] = f"slide_{i:02d}.png"
     shutil.rmtree(work, ignore_errors=True)
 
     transcript = out_dir / f"{stem}_transcript.md"

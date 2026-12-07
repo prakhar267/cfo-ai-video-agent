@@ -68,9 +68,7 @@ def start_job(period: str | None, basis: str = "prior", company: str | None = No
 
 def _video_hook(period, basis, company, source):
     if not RENDER:
-        return {"status": "not rendered on this host",
-                "message": "Rendering new videos is switched off on this hosted demo, so the closest ready-made briefing "
-                           "opens instead. Run the agent locally to render any period."}
+        return {"status": "ready-made briefings only", "ready_made": True}
     return {k: v for k, v in start_job(period, basis, company, source).items()
             if k in ("id", "status", "period_display", "report_id")}
 
@@ -80,6 +78,7 @@ chat.VIDEO_HOOK = _video_hook
 
 class ChatIn(BaseModel):
     messages: list[dict]
+    lang: str | None = None  # en / hi / pa / bn; None = detect from the question
 
 
 class ReportIn(BaseModel):
@@ -148,7 +147,7 @@ def overview(grain: str = "quarter", basis: str = "prior", company: str | None =
 
 @app.post("/api/chat")
 def chat_endpoint(body: ChatIn):
-    return chat.answer(body.messages)
+    return chat.answer(body.messages, body.lang)
 
 
 @app.post("/api/reports")

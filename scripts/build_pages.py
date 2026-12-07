@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import shutil
+import unicodedata
 import sys
 from pathlib import Path
 
@@ -25,13 +25,22 @@ DOCS = ROOT / "docs"
 DATA = DOCS / "data"
 NAMES = {"cost_of_sales": "cost of sales", "operating_expenses": "overheads",
          "gross_margin": "gross margin", "net_profit": "net profit"}
+# Keep in sync with UI.*.sugg and VFOLLOW in web/index.html
 SUGGESTIONS = ["Why did overheads rise last quarter?", "Which customers drove revenue vs last year?",
-               "What drove revenue vs last year by company?", "Anything unusual in November 2026?",
-               "How did Company D do last quarter?", "Make a video for Q1 FY2027 vs last quarter"]
+               "Anything unusual in November 2026?", "How did Company D do last quarter?",
+               "पिछली तिमाही में खर्च क्यों बढ़ा?", "पिछले साल के मुकाबले किन ग्राहकों ने राजस्व बढ़ाया?",
+               "नवंबर 2026 में कुछ असामान्य?", "कंपनी डी का पिछली तिमाही में प्रदर्शन कैसा रहा?",
+               "ਪਿਛਲੀ ਤਿਮਾਹੀ ਵਿੱਚ ਖਰਚ ਕਿਉਂ ਵਧਿਆ?", "ਪਿਛਲੇ ਸਾਲ ਦੇ ਮੁਕਾਬਲੇ ਕਿਹੜੇ ਗਾਹਕਾਂ ਨੇ ਆਮਦਨ ਵਧਾਈ?",
+               "ਨਵੰਬਰ 2026 ਵਿੱਚ ਕੁਝ ਅਸਾਧਾਰਨ?", "ਕੰਪਨੀ ਡੀ ਦਾ ਪਿਛਲੀ ਤਿਮਾਹੀ ਵਿੱਚ ਹਾਲ ਕਿਵੇਂ ਰਿਹਾ?",
+               "গত ত্রৈমাসিকে খরচ কেন বাড়ল?", "গত বছরের তুলনায় কোন গ্রাহকরা আয় বাড়িয়েছে?",
+               "নভেম্বর 2026-এ অস্বাভাবিক কিছু?", "কোম্পানি ডি গত ত্রৈমাসিকে কেমন করেছে?"]
+VFOLLOW = ["What drove revenue?", "Why did overheads move?", "Which customers drove revenue?", "What drove net profit?",
+           "Anything unusual?"]
 
 
 def key(q: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", q.lower()).strip()
+    """Same as qkey() in web/index.html: lowercase, letters and digits of any script, single spaces."""
+    return " ".join("".join(ch if unicodedata.category(ch)[0] in "LMN" else " " for ch in q.lower()).split())
 
 
 def dump(name: str, obj) -> None:
@@ -63,6 +72,10 @@ def main() -> None:
     chat.VIDEO_HOOK = video_hook
 
     questions = list(SUGGESTIONS)
+    for r in reports:  # follow-up chips under each video, sent with the video's period and company
+        rep = json.loads((REPORTS_DIR / r["id"] / "report.json").read_text())
+        ctx = r["period_display"] + (" vs last year" if r["basis"] == "yoy" else "") + (f" for company {r['company']}" if r.get("company") else "")
+        questions += [f"{q} ({ctx})" for q in (rep.get("followups") or VFOLLOW)[:5]]
     for grain in ("month", "quarter"):
         for basis in ("prior", "yoy"):
             for co in [None, *meta["companies"]]:
@@ -79,7 +92,7 @@ def main() -> None:
         r = chat.answer([{"role": "user", "content": q}])
         reply = r["reply"]
         if any(t["name"] == "generate_video_report" for t in r["tool_calls"]):
-            reply = "**Here is the briefing.** It is now playing in the Video briefings panel, with chapters and a live transcript."
+            reply = "**Here is the briefing.** It is playing now, with chapters and a live transcript."
         answers[key(q)] = {"q": q, "reply": reply, "tool_calls": [{"name": t["name"]} for t in r["tool_calls"]]}
     dump("chat.json", answers)
 

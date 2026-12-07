@@ -9,6 +9,8 @@ An AI agent that turns the existing QuickBooks to GCP data pipeline into:
 
 ![CFO Intelligence web app](docs/sample/app.png)
 
+**Latest feedback round (Dec 2026):** light theme matching the existing CFO dashboard; the video briefing and the AI assistant sit side by side at the top; the video is a ~2-minute animated summary of dashboard page 4 (Company detail: KPIs, P&L, overheads, cost of sales, money owed to us, top customers); follow-up questions under each video; chat in English, Hindi, Punjabi and Bengali, typed or spoken (`cfo_agent/i18n.py`).
+
 **Live demo:** https://prakhar267.github.io/cfo-ai-video-agent/ is the real dashboard. Its dashboard and chat call the Python engine hosted on Vercel (https://cfo-ai-video-agent.vercel.app, entry point `api/index.py`), so any question gets a live answer; if that server is unreachable the page falls back to saved answers (24 dashboard views, 149 chat answers). Videos are the two ready-made briefings, because the serverless host has no ffmpeg. Rebuild the page with `python scripts/build_pages.py`, redeploy the engine with `vercel deploy --prod`.
 
 **Leadership deck:** [docs/CFO_AI_Agent_Leadership_Briefing.pptx](docs/CFO_AI_Agent_Leadership_Briefing.pptx) (also as [PDF](docs/CFO_AI_Agent_Leadership_Briefing.pdf)), 12 slides with speaker notes, rebuilt with `node docs/deck/build.js`.

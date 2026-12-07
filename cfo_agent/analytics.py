@@ -361,6 +361,39 @@ class Engine:
         out.sort(key=lambda r: -r["revenue"]["current"])
         return out
 
+    # -- receivables and customers (page 4 "Company detail") --
+    def receivables(self, p: Period, basis: str = "prior", company: str | None = None) -> dict:
+        """Aged receivables at the end of the period, with days sales outstanding (DSO) vs the comparison."""
+        self._check(p, company)
+
+        def one(end: int) -> dict:
+            ar = self.wh.aged_receivables(end, company)
+            rev3 = self.kpis(Period("month", end - 2, end), company)["revenue"]
+            ar["dso"] = ar["total"] / rev3 * 91 if rev3 else None
+            return ar
+        cur = one(p.end)
+        q = p.compare(basis)
+        prev = one(q.end) if q.end >= self.wh.first_month + 3 else None
+        cur["as_of_display"] = Period("month", p.end, p.end).display
+        cur["previous"] = ({"total": prev["total"], "overdue": prev["overdue"], "dso": prev["dso"],
+                            "as_of_display": Period("month", q.end, q.end).display} if prev else None)
+        return cur
+
+    def top_customers(self, p: Period, basis: str = "prior", company: str | None = None, n: int = 5) -> dict:
+        """Largest customers by revenue in the period, share of revenue, change and open balance."""
+        self._check(p, company)
+        q = p.compare(basis)
+        income = [a for a, m in self.wh.accounts.items() if m["category"] == "income"]
+        cur = self.wh.by_customer(p.start, p.end, income, company)
+        prev = self.wh.by_customer(q.start, q.end, income, company)
+        total = sum(cur.values())
+        bal = {c["customer"]: c["balance"] for c in self.wh.aged_receivables(p.end, company)["customers"]}
+        items = [{"name": k, "revenue": v, "previous": prev.get(k, 0.0), "delta": v - prev.get(k, 0.0),
+                  "share": 100 * v / total if total else 0.0, "open_balance": bal.get(k, 0.0)}
+                 for k, v in sorted(cur.items(), key=lambda kv: -kv[1])[:n]]
+        return {"total_revenue": total, "customers": len(cur), "items": items,
+                "top_share": sum(i["share"] for i in items)}
+
 
 _engine: Engine | None = None
 

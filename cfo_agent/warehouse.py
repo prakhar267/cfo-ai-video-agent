@@ -7,6 +7,7 @@ touches the database, so swapping engines is a one-file change.
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import sqlite3
 import threading
@@ -91,6 +92,60 @@ class Warehouse:
                 out.setdefault(t, {})[a] = v
             self._cache[key] = out
         return self._cache[key]
+
+    # -- aged receivables --
+    AR_BUCKETS = ("Current", "1-30 days", "31-60 days", "61-90 days", "Over 90 days")
+
+    def aged_receivables(self, as_of: int, company: str | None = None) -> dict:
+        """Open customer balances at the end of month ``as_of``, split into ageing buckets.
+
+        POC: the synthetic ledger has no invoices, so balances are derived deterministically from each
+        customer's last four months of revenue (a hashed share of each month is still unpaid, and a few
+        slow payers carry an older balance). Production: read the QuickBooks AgedReceivables report.
+        """
+        key = ("ar", as_of, company)
+        if key in self._cache:
+            return self._cache[key]
+        income = [a for a, m in self.accounts.items() if m["category"] == "income"]
+        marks = ",".join("?" * len(income))
+        sql = (f"SELECT f.customer_id, c.name, f.company_id, f.ym, SUM(f.amount) FROM fact_gl f "
+               f"JOIN dim_customer c USING (customer_id) WHERE f.ym BETWEEN ? AND ? AND f.account IN ({marks})")
+        params: tuple = (as_of - 3, as_of, *income)
+        if company:
+            sql += " AND f.company_id = ?"
+            params += (company,)
+        rev: dict[int, dict] = {}
+        for cid, name, co, t, v in self._q(sql + " GROUP BY 1, 2, 3, 4", params):
+            r = rev.setdefault(cid, {"name": name, "company": co, "m": {}})
+            r["m"][as_of - t] = v  # 0 = this month, 3 = three months ago
+
+        def u(cid: int, salt: str) -> float:  # stable pseudo-random number in [0, 1)
+            h = hashlib.md5(f"{cid}:{as_of}:{salt}".encode()).digest()
+            return int.from_bytes(h[:4], "big") / 2 ** 32
+
+        totals = dict.fromkeys(self.AR_BUCKETS, 0.0)
+        customers = []
+        for cid, r in rev.items():
+            m = r["m"]
+            b = [max(0.0, m.get(0, 0)) * (0.50 + 0.30 * u(cid, "c")),
+                 max(0.0, m.get(1, 0)) * (0.08 + 0.30 * u(cid, "1")),
+                 max(0.0, m.get(2, 0)) * (0.02 + 0.16 * u(cid, "2")),
+                 max(0.0, m.get(3, 0)) * 0.10 * u(cid, "3"),
+                 (sum(max(0.0, v) for v in m.values()) / 4) * (0.5 * u(cid, "9") if u(cid, "s") < 0.2 else 0.0)]
+            bal = sum(b)
+            if bal < 1:
+                continue
+            for name, v in zip(self.AR_BUCKETS, b):
+                totals[name] += v
+            customers.append({"customer": f"{r['name']} ({r['company']})", "company": r["company"],
+                              "balance": bal, "overdue": bal - b[0], "buckets": dict(zip(self.AR_BUCKETS, b))})
+        customers.sort(key=lambda c: -c["balance"])
+        total = sum(totals.values())
+        out = {"as_of": as_of, "company": company, "total": total, "overdue": total - totals["Current"],
+               "buckets": [{"name": k, "amount": v, "pct": 100 * v / total if total else 0.0} for k, v in totals.items()],
+               "customers": customers}
+        self._cache[key] = out
+        return out
 
     # -- management commentary (the "why") --
     def add_commentary(self, period: str, note: str, company: str | None = None,

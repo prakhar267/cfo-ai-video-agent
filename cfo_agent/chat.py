@@ -12,7 +12,7 @@ import json
 import re
 from typing import Callable
 
-from cfo_agent import fmt, llm
+from cfo_agent import fmt, i18n, llm
 from cfo_agent.analytics import METRICS, get_engine, norm_metric
 from cfo_agent.periods import FULL_MONTHS, Period, latest_complete
 
@@ -143,11 +143,11 @@ Only state a reason if it appears in management commentary. Otherwise say the dr
 percentages to 1 dp, margins in pp). Use a small table only when comparing 3+ items."""
 
 
-def _llm_answer(messages: list[dict]) -> dict:
+def _llm_answer(messages: list[dict], lang: str = "en") -> dict:
     convo = [{"role": m["role"], "content": m["content"]} for m in messages if m["role"] in ("user", "assistant")]
     calls = []
     for _ in range(10):
-        resp = llm.create_message(max_tokens=16000, system=_system(), tools=TOOLS, messages=convo,
+        resp = llm.create_message(max_tokens=16000, system=_system() + i18n.system_note(lang), tools=TOOLS, messages=convo,
                                   output_config={"effort": "medium"}, cache_control={"type": "ephemeral"})
         if resp.stop_reason == "refusal":
             return {"reply": "I can't help with that request.", "tool_calls": calls, "mode": "llm"}
@@ -243,9 +243,11 @@ def _parse_question(q: str) -> dict:
             "period_obj": e.period(period or "last quarter")}
 
 
-def _offline_answer(messages: list[dict]) -> dict:
+def _offline_answer(messages: list[dict], lang: str = "en") -> dict:
     q = next((m["content"] for m in reversed(messages) if m["role"] == "user"), "")
-    p = _parse_question(q)
+    p = _parse_question(i18n.to_english(q, lang))
+    L = lambda key, **kw: i18n.T(lang, key, **kw)  # noqa: E731
+    N = lambda english: i18n.name(lang, english)  # noqa: E731
     per = p["period_obj"].label
     calls = []
 
@@ -256,48 +258,45 @@ def _offline_answer(messages: list[dict]) -> dict:
     lines: list[str] = []
     if p["intent"] == "video":
         r = call("generate_video_report", period=per, basis=p["basis"], company=p["company"])
-        if r.get("message"):
-            lines.append(r["message"])
-        else:
-            lines.append(f"**Video report started** for {p['period_obj'].display} ({r.get('status', r.get('error', ''))}). "
-                         f"It will appear in the Video reports panel when ready.")
+        lines.append(L("video_ready") if r.get("ready_made") else r["error"] if "error" in r else L("video", p=p["period_obj"].display))
     elif p["intent"] == "anomalies":
         a = call("find_anomalies", period=per, basis=p["basis"], company=p["company"])
-        lines.append(f"**Unusual movements, {a['period_display']} vs {a['compare_display']}**")
+        lines.append(L("anom_title", p=a["period_display"], c=a["compare_display"]))
         for f in a["flags"] or []:
-            lines.append(f"- **{f['group']}** {fmt.pct(f['pct'])} ({fmt.money(f['delta'], True)}) vs a typical {fmt.pct(f['typical_pct'])} "
-                         f"for this period ({'adverse' if f['adverse'] else 'favourable'}). Management to confirm the driver.")
+            lines.append(L("anom_line", g=f["group"], pct=fmt.pct(f["pct"]), delta=fmt.money(f["delta"], True),
+                           typ=fmt.pct(f["typical_pct"]), adv=L("adverse" if f["adverse"] else "favourable")))
         if not a["flags"]:
-            lines.append("- Nothing statistically unusual versus the same period in prior years.")
+            lines.append(L("anom_none"))
     elif p["intent"] == "trend":
         metric = p["metric"] or "revenue"
         t = call("get_trend", metric=metric, grain="quarter" if p["period_obj"].grain != "month" else "month", n=8, company=p["company"])
         who = get_engine().wh.companies.get(p["company"], "Clear Tax Group") if p["company"] else "Clear Tax Group"
-        lines.append(f"**{who}: {t['metric_name']} trend (last {len(t['points'])} {t['grain']}s)**\n")
-        lines.append("| Period | Value |\n|---|---|")
+        lines.append(L("trend_title", who=who, metric=N(t["metric_name"]), n=len(t["points"]), grain=L("grain_" + t["grain"])) + "\n")
+        lines.append(L("trend_head") + "\n|---|---|")
         for pt in t["points"]:
             v = fmt.pct(pt["value"], False) if metric in ("gross_margin", "net_margin") else fmt.money(pt["value"])
             lines.append(f"| {pt['label']} | {v} |")
     elif p["intent"] == "rank":
         metric = p["metric"] or "revenue"
         r = call("get_history_rank", metric=metric, period=per, company=p["company"])
-        lines.append(f"**{r['metric_name']} in {r['period_display']} ranks {r['rank']} of {r['of']} {r['grain']}s.**")
-        lines.append(f"- Highest: {r['highest']['period']}; lowest: {r['lowest']['period']}.")
+        lines.append(L("rank", metric=N(r["metric_name"]), p=r["period_display"], rank=r["rank"], of=r["of"], grain=L("grain_" + r["grain"])))
+        lines.append(L("rank_hl", h=r["highest"]["period"], l=r["lowest"]["period"]))
     elif p["intent"] == "drivers" or p["metric"] in ("cost_of_sales", "operating_expenses"):
         metric = p["metric"] or "revenue"
         if metric in ("gross_margin", "net_margin", "ebitda"):
             metric = "net_profit" if metric != "gross_margin" else "gross_profit"
         d = call("get_drivers", metric=metric, period=per, basis=p["basis"], by=p["by"], company=p["company"], group=p["group"])
         if d.get("by") == "bridge":
-            lines.append(f"**{d['metric_name']} moved from {fmt.money(d['start'])} to {fmt.money(d['end'])} "
-                         f"({d['period_display']} vs {d['compare_display']})**")
+            lines.append(L("bridge", metric=N(d["metric_name"]), a=fmt.money(d["start"]), b=fmt.money(d["end"]),
+                           p=d["period_display"], c=d["compare_display"]))
             for s in sorted(d["steps"], key=lambda x: -abs(x["impact"])):
-                lines.append(f"- {s['name']}: {fmt.money(s['impact'], True)}")
+                lines.append(f"- {N(s['name'])}: {fmt.money(s['impact'], True)}")
         else:
-            title = f"{d['group_filter']} ({d['metric_name']})" if d.get("group_filter") else d["metric_name"]
-            lines.append(f"**{title} {fmt.direction(d['total_delta'], 'rose', 'fell')} {fmt.delta_phrase(d['total_delta'], d['total_pct'])} "
-                         f"to {fmt.money(d['total_current'])}** ({d['period_display']} vs {d['compare_display']})\n")
-            lines.append("| Driver | Change | % | Share of change" + (" | Margin impact |" if metric != "revenue" else " |"))
+            title = N(f"{d['group_filter']} ({d['metric_name']})" if d.get("group_filter") else d["metric_name"])
+            lines.append(L("drivers_title", title=title, verb=fmt.direction(d["total_delta"], L("rose"), L("fell")),
+                           delta=fmt.delta_phrase(d["total_delta"], d["total_pct"]), cur=fmt.money(d["total_current"]),
+                           p=d["period_display"], c=d["compare_display"]) + "\n")
+            lines.append(L("drivers_head") + (L("margin_head") if metric != "revenue" else " |"))
             lines.append("|---|---|---|---" + ("|---|" if metric != "revenue" else "|"))
             for i in d["items"][:6]:
                 row = f"| {i['name']} | {fmt.money(i['delta'], True)} | {fmt.pct(i['pct'])} | {fmt.pct(i['share_of_change'], False) if i['share_of_change'] is not None else 'n/a'}"
@@ -306,45 +305,47 @@ def _offline_answer(messages: list[dict]) -> dict:
             top = d["items"][0] if d["items"] else None
             if top and p["by"] == "group" and metric != "revenue":
                 sub = call("get_drivers", metric=metric, period=per, basis=p["basis"], by="account", company=p["company"], group=top["name"])
-                lines.append(f"\nDrill-down of **{top['name']}**: " + "; ".join(
+                lines.append("\n" + L("drill", name=top["name"]) + "; ".join(
                     f"{i['name']} {fmt.money(i['delta'], True)}" for i in sub["items"][:3]) + ".")
             if p["group"] and p["company"] is None:
                 co = call("get_drivers", metric=metric, period=per, basis=p["basis"], by="company", company=None, group=p["group"])
-                lines.append(f"\nWhich company: " + "; ".join(f"{i['name'].replace(' Pty Ltd', '')} {fmt.money(i['delta'], True)}" for i in co["items"][:5]) + ".")
+                lines.append("\n" + L("which_company") + "; ".join(f"{i['name'].replace(' Pty Ltd', '')} {fmt.money(i['delta'], True)}" for i in co["items"][:5]) + ".")
             if p["company"] is None and metric == "revenue" and p["by"] == "group":
                 co = call("get_drivers", metric=metric, period=per, basis=p["basis"], by="company", company=None, group=None)
-                lines.append("\nBy company: " + "; ".join(f"{i['name'].replace(' Pty Ltd', '')} {fmt.money(i['delta'], True)}" for i in co["items"][:5]) + ".")
+                lines.append("\n" + L("by_company") + "; ".join(f"{i['name'].replace(' Pty Ltd', '')} {fmt.money(i['delta'], True)}" for i in co["items"][:5]) + ".")
         com = call("get_management_commentary", period=per)["commentary"]
         if com:
-            lines.append("\n**Management commentary:** " + " ".join(c["note"] for c in com[:3]))
+            lines.append("\n" + L("commentary") + " ".join(c["note"] for c in com[:3]))
         else:
-            lines.append("\n_The ledger shows what moved, not why: no management commentary is recorded for this period yet._")
+            lines.append("\n" + L("no_commentary"))
     else:
         k = call("get_kpis", period=per, basis=p["basis"], company=p["company"])
         mt = k["metrics"]
         focus = p["metric"]
-        lines.append(f"**{k['company_name']}: {k['period_display']} vs {k['compare_display']}**\n")
-        lines.append("| Metric | Current | Previous | Change |\n|---|---|---|---|")
+        lines.append(L("kpi_title", co=N(k["company_name"]), p=k["period_display"], c=k["compare_display"]) + "\n")
+        lines.append(L("kpi_head") + "\n|---|---|---|---|")
         for key in ([focus] if focus else []) + [x for x in ("revenue", "cost_of_sales", "gross_profit", "gross_margin", "operating_expenses", "ebitda", "net_profit", "net_margin") if x != focus]:
             r = mt[key]
             if r["unit"] == "pp":
-                lines.append(f"| {METRICS[key]} | {fmt.pct(r['current'], False)} | {fmt.pct(r['previous'], False)} | {fmt.pp(r['delta'])} |")
+                lines.append(f"| {N(METRICS[key])} | {fmt.pct(r['current'], False)} | {fmt.pct(r['previous'], False)} | {fmt.pp(r['delta'])} |")
             else:
-                lines.append(f"| {METRICS[key]} | {fmt.money(r['current'])} | {fmt.money(r['previous'])} | {fmt.delta_phrase(r['delta'], r['pct'])} |")
-        lines.append("\nAsk *why* (e.g. \"what drove operating expenses?\") to see the drivers.")
-    return {"reply": "\n".join(lines), "tool_calls": calls, "mode": "offline"}
+                lines.append(f"| {N(METRICS[key])} | {fmt.money(r['current'])} | {fmt.money(r['previous'])} | {fmt.delta_phrase(r['delta'], r['pct'])} |")
+        lines.append("\n" + L("ask_why"))
+    return {"reply": "\n".join(lines), "tool_calls": calls, "mode": "offline", "lang": lang}
 
 
-def answer(messages: list[dict]) -> dict:
-    """messages: [{'role': 'user'|'assistant', 'content': str}, ...]"""
+def answer(messages: list[dict], lang: str | None = None) -> dict:
+    """messages: [{'role': 'user'|'assistant', 'content': str}, ...]; lang: en / hi / pa / bn (None = detect)."""
+    q = next((m["content"] for m in reversed(messages) if m["role"] == "user"), "")
+    lang = i18n.norm_lang(lang, q)
     if llm.llm_enabled():
         try:
-            return _llm_answer(messages)
+            return {**_llm_answer(messages, lang), "lang": lang}
         except Exception as ex:  # auth / network problems -> degrade gracefully
-            res = _offline_answer(messages)
-            res["reply"] += f"\n\n_(LLM unavailable: {type(ex).__name__}; answered by the offline analyst.)_"
+            res = _offline_answer(messages, lang)
+            res["reply"] += f"\n\n_(Claude unavailable: {type(ex).__name__}; answered by the built-in analyst.)_"
             return res
     try:
-        return _offline_answer(messages)
+        return _offline_answer(messages, lang)
     except ValueError as ex:
-        return {"reply": f"I couldn't answer that: {ex}", "tool_calls": [], "mode": "offline"}
+        return {"reply": i18n.T(lang, "error", ex=ex), "tool_calls": [], "mode": "offline", "lang": lang}
