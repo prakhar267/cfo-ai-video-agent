@@ -14,15 +14,15 @@
   "We must chase overdue invoices",
   "Thank the team for a record quarter"
  ],
- "generated_at": "2026-12-07 23:49:55",
- "seconds_to_build": 39.2,
+ "generated_at": "2026-12-08 00:27:12",
+ "seconds_to_build": 167.0,
  "narration_log": [
   "Narration: deterministic templates (no LLM credentials or CFO_LLM=off)"
  ],
  "video": "Clear_Tax_Group_FY2027-Q1_vs_FY2026-Q4_custom.mp4",
  "srt": "Clear_Tax_Group_FY2027-Q1_vs_FY2026-Q4_custom.srt",
  "transcript": "Clear_Tax_Group_FY2027-Q1_vs_FY2026-Q4_custom_transcript.md",
- "duration_s": 122.8,
+ "duration_s": 109.2,
  "slides": [
   "slides/slide_01.png",
   "slides/slide_02.png",
@@ -32,5 +32,6 @@
   "slides/slide_06.png",
   "slides/slide_07.png"
  ],
- "tts": "say"
+ "tts": "say",
+ "engine": "motion"
 }

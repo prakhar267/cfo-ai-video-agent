@@ -213,7 +213,7 @@ def _pnl(slide: dict, report: dict):
 
 def _lines(slide: dict, report: dict):
     d = slide["data"]
-    lines = d.get("lines", [])[:8]
+    lines = d.get("lines", [])[:7]
     cost = slide["key"] in ("opex", "cos") or d.get("color") != "green"
     mx = max([x["current"] for x in lines] + [1])
     col = "var(--blue)" if slide["key"] == "opex" else "var(--violet)"
