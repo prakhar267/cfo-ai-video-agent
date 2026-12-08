@@ -124,6 +124,7 @@ h1.hl{margin:0 0 22px;font-size:32px;line-height:1.2;letter-spacing:-.025em;font
 .asst.chat .sqt{display:inline-block}.asst.chat #mkvidHint{display:none}
 .asst.chat .sugg{display:none}.asst.chat.sopen .sugg{display:block;max-height:34vh;overflow:auto;animation:pop .2s ease}
 .asst.chat.sopen .sqt svg{transform:rotate(180deg)}
+body.drawer .asst{min-height:0!important;height:auto!important}
 .asst.chat .mkvid{padding-top:6px;border-top:1px solid var(--line)}.asst.chat.sopen .mkvid{border-top:0}
 .composer{margin:8px 18px 18px;display:flex;gap:6px;align-items:flex-end;border:1px solid var(--line2);border-radius:16px;padding:5px 5px 5px 14px;background:#fff;transition:.15s;box-shadow:var(--shadow)}
 .composer:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--sky)}
@@ -607,6 +608,8 @@ function renderChips(){
   $('#gchips').innerHTML = u.sugg.map(q => `<button type="button">${esc(q)}</button>`).join('');
   $$('#gchips button').forEach(b => b.onclick = () => ask(b.textContent));
   $('#vqLbl').style.display = $('#vchips').style.display = S.rep ? '' : 'none';
+  const a = $('#asst');  // remember the panel's full height, so folding the chips later doesn't shrink it
+  if (!a.classList.contains('chat') && !document.body.classList.contains('drawer')) S.asstH = a.offsetHeight;
 }
 function setLang(l){
   S.lang = l; localStorage.cfoLang = l; document.documentElement.lang = l;
@@ -617,7 +620,9 @@ const inView = el => { const r = el.getBoundingClientRect(); return r.bottom > 1
 const openDrawer = () => { document.body.classList.add('drawer'); };
 const closeDrawer = () => document.body.classList.remove('drawer');
 function chipsMin(on, open = false){  // once a chat starts, the suggestions fold into one line so the answer has the room
-  const a = $('#asst'); a.classList.toggle('chat', on); a.classList.toggle('sopen', on && open);
+  const a = $('#asst');
+  if (on && S.asstH) a.style.height = S.asstH + 'px';  // keep the chat window the same size
+  a.classList.toggle('chat', on); a.classList.toggle('sopen', on && open);
   $('#sqt').setAttribute('aria-expanded', String(on && open));
 }
 function bubble(role, html){ const d = document.createElement('div'); d.className = 'm ' + (role === 'user' ? 'u' : 'a'); d.innerHTML = html; $('#msgs').appendChild(d); $('#msgs').scrollTop = 1e9; return d; }
