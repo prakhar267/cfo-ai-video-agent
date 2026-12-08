@@ -14,7 +14,7 @@ You wanted to highlight: Wages went up after the July hiring. Here's what the ac
 
 ## We must chase overdue invoices
 
-You wanted to highlight: We must chase overdue invoices. Customers owe you $1.40M, and $556.3K of it, 40%, is overdue. $122.1K is more than 60 days late. Customers take 32 days to pay, on average, faster than 35 days before. Jacaranda Family Trust, at Company A, owes the most, $56.6K.
+You wanted to highlight: We must chase overdue invoices. Customers owe you $1.4M, and $556.3K of it, 40%, is overdue. $122.1K is more than 60 days late. Customers take 32 days to pay, on average, faster than 35 days before. Jacaranda Family Trust, at Company A, owes the most, $56.6K.
 
 ## Thank the team for a record quarter
 
@@ -23,7 +23,3 @@ And a message from you: Thank the team for a record quarter. The numbers agree: 
 ## Three things to remember
 
 Three things to remember. One: Advisory & Consulting down $144.1K. Two: Employee Costs up $131.5K. Three: $556.3K is overdue and needs chasing.
-
-## Your next step
-
-Your next step? Ask the AI assistant, right below this video, why Advisory & Consulting moved. Know the reason? Add it, so next month's video explains the why.

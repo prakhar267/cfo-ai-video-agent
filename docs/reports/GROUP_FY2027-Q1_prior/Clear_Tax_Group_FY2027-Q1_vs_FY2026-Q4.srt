@@ -1,171 +1,183 @@
 1
-00:00:00,800 --> 00:00:02,456
+00:00:00,800 --> 00:00:03,062
 Revenue grew 8.2%.
 
 2
-00:00:02,676 --> 00:00:05,039
+00:00:03,062 --> 00:00:05,938
 So profit grew 8.2% too, right?
 
 3
-00:00:05,259 --> 00:00:07,794
+00:00:05,938 --> 00:00:09,488
 Not quite. Net profit fell 4.4%.
 
 4
-00:00:08,014 --> 00:00:09,498
+00:00:09,488 --> 00:00:11,925
 Where did the money go? Let's find out.
 
 5
-00:00:10,198 --> 00:00:11,331
-Here's the scorecard for Clear Tax Group.
+00:00:12,625 --> 00:00:15,163
+First, the scorecard for Clear Tax Group.
 
 6
-00:00:11,551 --> 00:00:14,929
-Revenue: $3.98M, up 8.2%.
+00:00:15,163 --> 00:00:19,963
+Revenue came in at $3.98M, up 8.2%.
 
 7
-00:00:15,149 --> 00:00:22,937
-Gross profit: $2.32M, a 58.5% margin.
+00:00:19,963 --> 00:00:27,125
+After the cost of delivering the work, $2.32M was left: a 58.5% gross margin.
 
 8
-00:00:23,157 --> 00:00:29,254
-Operating expenses: $1.29M, up 18.5%.
+00:00:27,125 --> 00:00:33,000
+Then operating expenses took $1.29M, up 18.5%.
 
 9
-00:00:29,474 --> 00:00:34,264
-Net profit: $685.2K, a 17.2% margin, down 2.3 points.
+00:00:33,000 --> 00:00:37,363
+Notice that: costs grew faster than revenue. Hold that thought.
 
 10
-00:00:34,484 --> 00:00:40,730
-Put simply: out of every $100 a client paid, you kept $17.
+00:00:37,725 --> 00:00:47,088
+What's left is net profit: $685.2K, a 17.2% margin, down 2.3 points.
 
 11
-00:00:41,430 --> 00:00:43,019
-Was it steady, or one lucky month?
+00:00:47,088 --> 00:00:52,600
+Put simply: out of every $100 a client paid, you kept $17.
 
 12
-00:00:43,239 --> 00:00:46,710
-August was the best month, with income of $1.35M.
+00:00:53,300 --> 00:00:55,387
+Was it steady, or one lucky month?
 
 13
-00:00:46,930 --> 00:00:55,179
-Income held steady, from $1.32M in July to $1.31M in September.
+00:00:55,387 --> 00:01:00,188
+August was the best month, with income of $1.35M.
 
 14
-00:00:55,399 --> 00:00:59,391
-And net margin slipped from 18.3% to 16.2%.
+00:01:00,188 --> 00:01:07,300
+Income held steady, from $1.32M in July to $1.31M in September.
 
 15
-00:00:59,611 --> 00:01:06,086
-Add it all up, and net profit for Q1 FY2027 is $685.2K.
+00:01:07,300 --> 00:01:12,963
+But look at net margin: it slipped from 18.3% to 16.2%.
 
 16
-00:01:06,786 --> 00:01:07,967
-So what did you spend it on?
+00:01:12,963 --> 00:01:17,150
+So the squeeze built up over time. It wasn't just one bad month.
 
 17
-00:01:08,187 --> 00:01:14,728
-Operating expenses took $32 of every $100 of revenue, and $22 of that was wages and super.
+00:01:17,850 --> 00:01:19,175
+So, where did the money go?
 
 18
-00:01:14,948 --> 00:01:23,322
-The biggest change? Employee Costs, up $131.5K, or 17.3%, mostly wages and salaries at Company A.
+00:01:19,175 --> 00:01:20,813
+Let's follow the costs.
 
 19
-00:01:23,542 --> 00:01:28,868
-Marketing came next, up $28.2K.
+00:01:20,813 --> 00:01:27,900
+Operating expenses took $32 of every $100 of revenue, and $22 of that was wages and super.
 
 20
-00:01:29,568 --> 00:01:30,432
-What did it cost to deliver the work?
+00:01:27,900 --> 00:01:36,975
+The biggest change? Employee Costs, up $131.5K, or 17.3%, mostly wages and salaries at Company A.
 
 21
-00:01:30,652 --> 00:01:35,124
-Cost of sales was $1.65M, 42% of revenue, up 9.1%.
+00:01:36,975 --> 00:01:41,013
+Marketing came next, up $28.2K.
 
 22
-00:01:35,344 --> 00:01:42,511
-Subcontractors is the biggest piece, $1.19M, and moved the most, up $107.1K.
+00:01:41,013 --> 00:01:44,625
+Keep Employee Costs in mind. It comes back at the end.
 
 23
-00:01:43,211 --> 00:01:44,636
-Now, have you actually been paid?
+00:01:45,325 --> 00:01:47,213
+What did it cost to deliver the work?
 
 24
-00:01:44,856 --> 00:01:52,528
-Not all of it. Customers owe you $1.40M, and $556.3K of it, 40%, is overdue.
+00:01:47,213 --> 00:01:54,175
+Cost of sales was $1.65M, 42% of revenue, up 9.1%.
 
 25
-00:01:52,748 --> 00:01:56,403
-$122.1K is more than 60 days late.
+00:01:54,175 --> 00:02:03,188
+Subcontractors is the biggest piece, $1.19M, and moved the most, up $107.1K.
 
 26
-00:01:56,623 --> 00:02:01,070
-Customers take 32 days to pay, on average, faster than 35 days before.
+00:02:03,188 --> 00:02:07,450
+That grew faster than revenue, so delivery is squeezing margins too.
 
 27
-00:02:01,290 --> 00:02:06,133
-Jacaranda Family Trust, at Company A, owes the most, $56.6K.
+00:02:08,150 --> 00:02:11,125
+Profit is one thing. Cash in the bank is another.
 
 28
-00:02:06,833 --> 00:02:07,867
-So who pays the bills?
+00:02:11,125 --> 00:02:12,613
+Have you actually been paid?
 
 29
-00:02:08,087 --> 00:02:11,016
-Your top five customers brought in 13% of all revenue.
+00:02:12,613 --> 00:02:21,313
+Not all of it. Customers owe you $1.4M, and $556.3K of it, 40%, is overdue.
 
 30
-00:02:11,236 --> 00:02:19,152
-Brightwater Holdings leads with $153.2K, 3.9% of revenue, and still owes you $52.5K.
+00:02:21,313 --> 00:02:23,863
+That's money you've earned but can't spend yet.
 
 31
-00:02:19,372 --> 00:02:23,092
-Revenue is well spread, so no single customer can make or break the year.
+00:02:23,863 --> 00:02:28,413
+$122.1K is more than 60 days late.
 
 32
-00:02:23,492 --> 00:02:24,259
-Here's the twist.
+00:02:28,413 --> 00:02:34,188
+Customers take 32 days to pay, on average, faster than 35 days before.
 
 33
-00:02:24,479 --> 00:02:28,975
-Revenue grew 8.2%, but operating expenses grew 18.5%.
+00:02:34,575 --> 00:02:40,500
+Jacaranda Family Trust, at Company A, owes the most, $56.6K.
 
 34
-00:02:29,195 --> 00:02:33,515
-The biggest part was Employee Costs, up $131.5K.
+00:02:41,200 --> 00:02:42,700
+So who pays the bills?
 
 35
-00:02:33,735 --> 00:02:35,343
-That's why profit went backwards.
+00:02:42,700 --> 00:02:46,650
+Your top five customers brought in 13% of all revenue.
 
 36
-00:02:35,563 --> 00:02:42,080
-One more thing: Marketing is up 58.5%, against a usual 8.2%. Someone should explain why.
+00:02:46,650 --> 00:02:57,025
+Brightwater Holdings leads with $153.2K, 3.9% of revenue, and still owes you $52.5K.
 
 37
-00:02:42,480 --> 00:02:43,506
-Three things to remember.
+00:02:57,025 --> 00:03:01,925
+Revenue is well spread, so no single customer can make or break the year.
 
 38
-00:02:43,726 --> 00:02:47,654
-One: revenue up 8.2% to $3.98M.
+00:03:02,325 --> 00:03:04,963
+So, back to our question: where did the money go?
 
 39
-00:02:47,874 --> 00:02:51,438
-Two: operating expenses up 18.5%, led by Employee Costs.
+00:03:04,963 --> 00:03:10,325
+Revenue grew 8.2%, but operating expenses grew 18.5%.
 
 40
-00:02:51,658 --> 00:02:56,205
-Three: $556.3K overdue, and 32 days to get paid.
+00:03:10,325 --> 00:03:15,813
+The biggest part was Employee Costs, up $131.5K.
 
 41
-00:02:56,605 --> 00:02:57,339
-Your next step?
+00:03:15,813 --> 00:03:17,838
+That's why profit went backwards.
 
 42
-00:02:57,559 --> 00:03:01,371
-Ask the AI assistant, right below this video, why Employee Costs moved.
+00:03:17,838 --> 00:03:25,700
+One more thing: Marketing is up 58.5%, against a usual 8.2%. Someone should explain why.
 
 43
-00:03:01,591 --> 00:03:05,301
-Know the reason? Add it, so next month's video explains the why.
+00:03:26,100 --> 00:03:27,750
+Three things to remember.
+
+44
+00:03:27,750 --> 00:03:32,700
+One: revenue up 8.2% to $3.98M.
+
+45
+00:03:32,700 --> 00:03:38,675
+Two: operating expenses up 18.5%, led by Employee Costs.
+
+46
+00:03:38,675 --> 00:03:45,250
+Three: $556.3K overdue, and 32 days to get paid.

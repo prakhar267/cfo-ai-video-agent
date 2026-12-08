@@ -402,6 +402,8 @@ async function liveTry(u, body){
 }
 async function demo(u, body){
   const [path, qs] = u.split('?'), P = new URLSearchParams(qs || '');
+  // an engine that can't read images would answer as if none were attached
+  if (path === '/api/chat' && body.images && !(S.meta && S.meta.images)) return {reply:'Reading images needs the full version of the assistant. In this demo, ask about the numbers in words.', tool_calls:[]};
   if (['/api/meta', '/api/overview', '/api/chat', '/api/commentary', '/api/storyboard'].includes(path)) { const L = await liveTry(u, body); if (L) return L; }
   if (path === '/api/storyboard') throw new Error('Live presentations need the hosted engine, which is unreachable right now.');
   if (path === '/api/meta') return sget('meta.json');
@@ -412,7 +414,6 @@ async function demo(u, body){
   if (path === '/api/reports') { const hit = S.reps.find(r => r.period === body.period && r.basis === body.basis && (r.company || null) === (body.company || null));
     if (hit) { show(hit, true); return {status:'done'}; }
     throw new Error('This demo has ready-made briefings only. Pick one above the video.'); }
-  if (path === '/api/chat' && body.images) return {reply:'Image questions need the live assistant, which is unreachable right now.', tool_calls:[]};
   if (path === '/api/chat') { const A = await sget('chat.json'), q = body.messages[body.messages.length - 1].content, k = qkey(q);
     if (A[k]) return A[k];
     const words = new Set(k.split(' ').filter(w => w.length > 2)); let best = null, bs = 0;

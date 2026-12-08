@@ -9,15 +9,17 @@
  "title": "Clear Tax Group: Q1 FY2027",
  "prompt": null,
  "points": null,
- "generated_at": "2026-12-08 00:31:54",
- "seconds_to_build": 281.1,
+ "narrator": "english",
+ "narrator_label": "English",
+ "generated_at": "2026-12-08 20:04:26",
+ "seconds_to_build": 183.4,
  "narration_log": [
   "Narration: deterministic templates (no LLM credentials or CFO_LLM=off)"
  ],
  "video": "Clear_Tax_Group_FY2027-Q1_vs_FY2026-Q4.mp4",
  "srt": "Clear_Tax_Group_FY2027-Q1_vs_FY2026-Q4.srt",
  "transcript": "Clear_Tax_Group_FY2027-Q1_vs_FY2026-Q4_transcript.md",
- "duration_s": 186.5,
+ "duration_s": 226.4,
  "slides": [
   "slides/slide_01.png",
   "slides/slide_02.png",
@@ -27,9 +29,8 @@
   "slides/slide_06.png",
   "slides/slide_07.png",
   "slides/slide_08.png",
-  "slides/slide_09.png",
-  "slides/slide_10.png"
+  "slides/slide_09.png"
  ],
- "tts": "say",
+ "tts": "kokoro",
  "engine": "motion"
 }

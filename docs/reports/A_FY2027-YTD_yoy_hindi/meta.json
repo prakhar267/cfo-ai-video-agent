@@ -11,15 +11,15 @@
  "points": null,
  "narrator": "hindi",
  "narrator_label": "\u0939\u093f\u0928\u094d\u0926\u0940",
- "generated_at": "2026-12-08 01:20:25",
- "seconds_to_build": 310.6,
+ "generated_at": "2026-12-08 20:56:40",
+ "seconds_to_build": 154.7,
  "narration_log": [
   "Narration: deterministic templates (no LLM credentials or CFO_LLM=off)"
  ],
  "video": "Company_A_Pty_Ltd_FY2027-YTD_vs_FY2026-YTD.mp4",
  "srt": "Company_A_Pty_Ltd_FY2027-YTD_vs_FY2026-YTD.srt",
  "transcript": "Company_A_Pty_Ltd_FY2027-YTD_vs_FY2026-YTD_transcript.md",
- "duration_s": 207.0,
+ "duration_s": 194.4,
  "slides": [
   "slides/slide_01.png",
   "slides/slide_02.png",
@@ -29,8 +29,7 @@
   "slides/slide_06.png",
   "slides/slide_07.png",
   "slides/slide_08.png",
-  "slides/slide_09.png",
-  "slides/slide_10.png"
+  "slides/slide_09.png"
  ],
  "tts": "say",
  "engine": "motion"

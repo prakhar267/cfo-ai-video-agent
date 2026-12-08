@@ -172,7 +172,7 @@
    "title": "We must chase overdue invoices",
    "narration": [
     "You wanted to highlight: We must chase overdue invoices.",
-    "Customers owe you $1.40M, and $556.3K of it, 40%, is overdue.",
+    "Customers owe you $1.4M, and $556.3K of it, 40%, is overdue.",
     "$122.1K is more than 60 days late.",
     "Customers take 32 days to pay, on average, faster than 35 days before.",
     "Jacaranda Family Trust, at Company A, owes the most, $56.6K."
@@ -3050,27 +3050,6 @@
     ]
    },
    "image": "slide_06.png"
-  },
-  {
-   "key": "cta",
-   "kind": "card",
-   "title": "Your next step",
-   "narration": [
-    "Your next step?",
-    "Ask the AI assistant, right below this video, why Advisory & Consulting moved.",
-    "Know the reason? Add it, so next month's video explains the why."
-   ],
-   "data": {
-    "style": "cta",
-    "kicker": "YOUR NEXT STEP",
-    "followups": [
-     "Why did Employee Costs go up?",
-     "What drove net profit?",
-     "Which customers drove revenue?",
-     "What drove cost of sales?"
-    ]
-   },
-   "image": "slide_07.png"
   }
  ],
  "anomalies": [
@@ -3116,5 +3095,6 @@
   "We must chase overdue invoices",
   "Thank the team for a record quarter"
  ],
- "custom": true
+ "custom": true,
+ "voice": "af_heart"
 }

@@ -63,6 +63,7 @@ def main() -> None:
 
     meta = api.meta()
     meta["llm"], meta["model"] = False, None  # the demo answers are pre-computed, not live Claude
+    meta["images"] = False  # saved answers can't read images; a live engine that can says so in its own meta
     dump("meta.json", meta)
 
     # In the demo, "make a video" points at a briefing that already exists instead of rendering one.

@@ -16,7 +16,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from cfo_agent import chat, llm
+from cfo_agent import chat, guard, llm
 from cfo_agent.analytics import get_engine
 from cfo_agent.periods import Period, latest_complete
 from cfo_agent.report import REPORTS_DIR, generate, list_reports, report_id
@@ -124,7 +124,7 @@ def meta():
     return {"companies": e.wh.companies, "latest": {g: latest_complete(g, lm).label for g in ("month", "quarter", "fy", "ytd")},
             "data_to": Period("month", lm, lm).display, "data_from": Period("month", e.wh.first_month, e.wh.first_month).display,
             "periods": periods, "account_groups": groups, "llm": llm.llm_enabled(), "model": llm.MODEL if llm.llm_enabled() else None,
-            "render": RENDER}
+            "render": RENDER, "images": guard.reader() is not None}  # can this engine read images in chat?
 
 
 @app.get("/api/overview")

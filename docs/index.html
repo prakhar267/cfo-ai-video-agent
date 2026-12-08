@@ -119,12 +119,26 @@ h1.hl{margin:0 0 22px;font-size:32px;line-height:1.2;letter-spacing:-.025em;font
 .mkvid{display:flex;align-items:center;gap:8px;padding:2px 18px 0;font-size:12.5px;color:var(--muted);background:#fff}
 .mkvid button{border:1px dashed var(--blue-l);background:#fff;color:var(--blue);border-radius:10px;padding:5px 10px;font-weight:600;font-size:12.5px;cursor:pointer}
 .mkvid button:hover{background:var(--sky)}
+.sqt{display:none;margin-left:auto;border:0;background:none;color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;padding:5px 4px;border-radius:8px}
+.sqt:hover{color:var(--blue)}.sqt svg{vertical-align:-2px;margin-left:3px;transition:transform .2s}
+.asst.chat .sqt{display:inline-block}.asst.chat #mkvidHint{display:none}
+.asst.chat .sugg{display:none}.asst.chat.sopen .sugg{display:block;max-height:34vh;overflow:auto;animation:pop .2s ease}
+.asst.chat.sopen .sqt svg{transform:rotate(180deg)}
+body.drawer .asst{min-height:0!important;height:auto!important}
+.asst.chat .mkvid{padding-top:6px;border-top:1px solid var(--line)}.asst.chat.sopen .mkvid{border-top:0}
 .composer{margin:8px 18px 18px;display:flex;gap:6px;align-items:flex-end;border:1px solid var(--line2);border-radius:16px;padding:5px 5px 5px 14px;background:#fff;transition:.15s;box-shadow:var(--shadow)}
 .composer:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--sky)}
 .composer textarea{flex:1;border:0;outline:0;background:none;min-width:0;font-size:15px;resize:none;max-height:150px;padding:9px 0;line-height:1.4;color:var(--ink)}
 .composer textarea::placeholder{color:var(--dim)}
 .ib{width:40px;height:40px;border-radius:12px;border:0;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
 .send{background:var(--blue);color:#fff}.send:hover{background:var(--blue-d)}
+.att{background:none;color:var(--muted);width:34px;margin-left:-8px}.att:hover{color:var(--blue)}
+.composer.drag{border-color:var(--blue);background:var(--sky)}
+.qimgs{display:none;gap:8px;margin:4px 18px 0;flex-wrap:wrap}.qimgs.on{display:flex}
+.qimg{position:relative;width:60px;height:60px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);box-shadow:var(--shadow)}
+.qimg img{width:100%;height:100%;object-fit:cover;display:block}
+.qimg button{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(22,24,29,.72);color:#fff;font-size:14px;line-height:20px;cursor:pointer;padding:0}
+.m.u .uimgs{display:flex;gap:6px;margin:2px 0 8px;flex-wrap:wrap}.m.u .uimgs img{width:132px;max-height:100px;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.55);display:block}
 .mic{background:var(--card2);color:var(--muted)}.mic:hover{color:var(--blue)}.mic.rec{background:var(--badbg);color:var(--bad);animation:glow2 1s infinite}
 @keyframes glow2{50%{box-shadow:0 0 0 6px rgba(229,72,77,.15)}}
 /* numbers */
@@ -243,7 +257,7 @@ dialog::backdrop{background:rgba(22,24,29,.2);backdrop-filter:blur(3px)}
         <div class="ph" id="ph">Loading the latest briefing…</div></div>
       <div class="vctl" id="vctl"><button id="vPlay" aria-label="Play or pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><span class="tm" id="vTime">0:00 / 0:00</span><input type="range" class="seek" id="vSeek" min="0" max="1000" value="0" aria-label="Seek"><button id="vRate" aria-label="Playback speed">1×</button><button id="vMute" aria-label="Mute"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><button id="vFull" aria-label="Full screen"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
       <div class="chs" id="chs"></div>
-      <div class="vmeta"><small id="vsub"></small><div class="row"><button class="btn sm pri" id="gen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Make a new briefing</button><a class="btn sm" id="dl" download>Download</a></div></div>
+      <div class="vmeta"><small id="vsub"></small><div class="row"><a class="btn sm" id="dl" download>Download</a></div></div>
       <div class="job" id="job"><div class="t"><span id="jobMsg">Starting</span><span id="jobPct">0%</span></div><div class="track"><div id="jobBar"></div></div></div>
       <div class="trans" id="trans"></div>
     </div>
@@ -256,8 +270,9 @@ dialog::backdrop{background:rgba(22,24,29,.2);backdrop-filter:blur(3px)}
           <span class="lbl" id="vqLbl">Questions about this video</span><div class="chips v" id="vchips"></div>
           <span class="lbl" id="gqLbl">Or ask anything</span><div class="chips" id="gchips"></div>
         </div>
-        <div class="mkvid"><button type="button" id="mkvid">＋ Make a video from my points</button><span id="mkvidHint">type a brief and bullet points</span></div>
-        <form class="composer" id="ask"><textarea id="q" rows="1" placeholder="Ask about revenue, costs, profit…" autocomplete="off"></textarea><button type="button" class="ib mic" id="mic" aria-label="Speak your question" title="Speak your question"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="ib send" aria-label="Send"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+        <div class="mkvid"><button type="button" id="mkvid">＋ Make a video from my points</button><span id="mkvidHint">type a brief and bullet points</span><button type="button" class="sqt" id="sqt" aria-expanded="false"><span id="sqtTxt">Suggested questions</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 15l6-6 6 6"/></svg></button></div>
+        <div class="qimgs" id="qimgs" aria-live="polite"></div>
+        <form class="composer" id="ask"><button type="button" class="ib att" id="att" aria-label="Attach an image" title="Attach an image (or paste / drop one here)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button><input type="file" id="qfile" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden><textarea id="q" rows="1" placeholder="Ask about revenue, costs, profit… or paste an image" autocomplete="off"></textarea><button type="button" class="ib mic" id="mic" aria-label="Speak your question" title="Speak your question"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="ib send" aria-label="Send"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
       </aside>
     </div>
   </div>
@@ -269,6 +284,7 @@ dialog::backdrop{background:rgba(22,24,29,.2);backdrop-filter:blur(3px)}
       <select class="sel" id="period" aria-label="Period for a new briefing" title="Period for a new briefing"></select>
       <div class="seg" id="basisSeg"><button data-v="prior" class="on">vs previous</button><button data-v="yoy">vs last year</button></div>
       <select class="sel" id="company" aria-label="Company"><option value="">All companies</option></select>
+      <button class="btn pri" id="gen" title="Make a narrated video for the period, comparison and company selected here"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Make a new briefing</button>
     </div>
   </div>
   <div class="bento">
@@ -340,6 +356,8 @@ const S = {grain:'quarter', basis:'prior', metric:'revenue', mover:'revenue', me
 const NAMES = {revenue:'Revenue', cost_of_sales:'Cost of sales', operating_expenses:'Overheads', gross_margin:'Gross margin', net_profit:'Net profit', net_margin:'Net margin'};
 const COST = new Set(['cost_of_sales','operating_expenses']);
 const C = {blue:'#4361ee', good:'#0e9f6e', bad:'#e5484d', navy:'#4361ee', teal:'#8b7cf6', grid:'#eceef3', muted:'#9aa0ad'};  // = :root tokens
+// the main narrator: English (Kokoro); briefings made before it was the default were read in Indian English
+const isMain = r => !r.narrator || r.narrator === 'english' || (r.narrator === 'indian_english' && !String(r.id).endsWith('_indian_english'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const money = (v, sign) => { const a = Math.abs(v), s = sign ? (v >= 0 ? '+' : '−') : (v < 0 ? '−' : '');
   return s + (a >= 1e6 ? '$' + (a/1e6).toFixed(2) + 'M' : a >= 1e3 ? '$' + (a/1e3).toFixed(1) + 'K' : '$' + a.toFixed(0)); };
@@ -351,16 +369,16 @@ const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('
 
 /* ---------- languages ---------- */
 const UI = {
-  en:{label:'EN', speech:'en-IN', title:'AI finance assistant', sub:'Ask in English, हिन्दी, ਪੰਜਾਬੀ or বাংলা', ph:'Ask about revenue, costs, profit…', vq:'Questions about this video', gq:'Or ask anything', fab:'Ask the AI assistant',
+  en:{label:'EN', sq:'Suggested questions', speech:'en-IN', title:'AI finance assistant', sub:'Ask in English, हिन्दी, ਪੰਜਾਬੀ or বাংলা', ph:'Ask about revenue, costs, profit…', vq:'Questions about this video', gq:'Or ask anything', fab:'Ask the AI assistant',
       hi:"**Hi! I'm your AI finance assistant.**\n\nWatch the briefing, then ask me anything about it: what drove a number, which company or customer, how it compares with last year. Every figure comes straight from the accounts.",
       sugg:['Why did overheads rise last quarter?', 'Which customers drove revenue vs last year?', 'Anything unusual in November 2026?', 'How did Company D do last quarter?']},
-  hi:{label:'हिन्दी', speech:'hi-IN', title:'AI वित्त सहायक', sub:'हिन्दी में पूछें, जवाब हिन्दी में मिलेगा', ph:'राजस्व, खर्च या मुनाफ़े के बारे में पूछें…', vq:'इस वीडियो पर सवाल', gq:'या कुछ भी पूछें', fab:'AI सहायक से पूछें',
+  hi:{label:'हिन्दी', sq:'सुझाए गए सवाल', speech:'hi-IN', title:'AI वित्त सहायक', sub:'हिन्दी में पूछें, जवाब हिन्दी में मिलेगा', ph:'राजस्व, खर्च या मुनाफ़े के बारे में पूछें…', vq:'इस वीडियो पर सवाल', gq:'या कुछ भी पूछें', fab:'AI सहायक से पूछें',
       hi:'**नमस्ते! मैं आपका AI वित्त सहायक हूँ।**\n\nब्रीफ़िंग देखें, फिर उसके बारे में कुछ भी पूछें: कोई आँकड़ा क्यों बदला, किस कंपनी या ग्राहक से, पिछले साल के मुकाबले कैसा रहा। हर आँकड़ा सीधे खातों से आता है।',
       sugg:['पिछली तिमाही में खर्च क्यों बढ़ा?', 'पिछले साल के मुकाबले किन ग्राहकों ने राजस्व बढ़ाया?', 'नवंबर 2026 में कुछ असामान्य?', 'कंपनी डी का पिछली तिमाही में प्रदर्शन कैसा रहा?']},
-  pa:{label:'ਪੰਜਾਬੀ', speech:'pa-IN', title:'AI ਵਿੱਤ ਸਹਾਇਕ', sub:'ਪੰਜਾਬੀ ਵਿੱਚ ਪੁੱਛੋ, ਜਵਾਬ ਪੰਜਾਬੀ ਵਿੱਚ ਮਿਲੇਗਾ', ph:'ਆਮਦਨ, ਖਰਚ ਜਾਂ ਮੁਨਾਫ਼ੇ ਬਾਰੇ ਪੁੱਛੋ…', vq:'ਇਸ ਵੀਡੀਓ ਬਾਰੇ ਸਵਾਲ', gq:'ਜਾਂ ਕੁਝ ਵੀ ਪੁੱਛੋ', fab:'AI ਸਹਾਇਕ ਨੂੰ ਪੁੱਛੋ',
+  pa:{label:'ਪੰਜਾਬੀ', sq:'ਸੁਝਾਏ ਸਵਾਲ', speech:'pa-IN', title:'AI ਵਿੱਤ ਸਹਾਇਕ', sub:'ਪੰਜਾਬੀ ਵਿੱਚ ਪੁੱਛੋ, ਜਵਾਬ ਪੰਜਾਬੀ ਵਿੱਚ ਮਿਲੇਗਾ', ph:'ਆਮਦਨ, ਖਰਚ ਜਾਂ ਮੁਨਾਫ਼ੇ ਬਾਰੇ ਪੁੱਛੋ…', vq:'ਇਸ ਵੀਡੀਓ ਬਾਰੇ ਸਵਾਲ', gq:'ਜਾਂ ਕੁਝ ਵੀ ਪੁੱਛੋ', fab:'AI ਸਹਾਇਕ ਨੂੰ ਪੁੱਛੋ',
       hi:'**ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ਤੁਹਾਡਾ AI ਵਿੱਤ ਸਹਾਇਕ ਹਾਂ।**\n\nਬ੍ਰੀਫਿੰਗ ਦੇਖੋ, ਫਿਰ ਉਸ ਬਾਰੇ ਕੁਝ ਵੀ ਪੁੱਛੋ: ਕੋਈ ਅੰਕੜਾ ਕਿਉਂ ਬਦਲਿਆ, ਕਿਹੜੀ ਕੰਪਨੀ ਜਾਂ ਗਾਹਕ ਤੋਂ, ਪਿਛਲੇ ਸਾਲ ਦੇ ਮੁਕਾਬਲੇ ਕਿਵੇਂ ਰਿਹਾ। ਹਰ ਅੰਕੜਾ ਸਿੱਧਾ ਖਾਤਿਆਂ ਤੋਂ ਆਉਂਦਾ ਹੈ।',
       sugg:['ਪਿਛਲੀ ਤਿਮਾਹੀ ਵਿੱਚ ਖਰਚ ਕਿਉਂ ਵਧਿਆ?', 'ਪਿਛਲੇ ਸਾਲ ਦੇ ਮੁਕਾਬਲੇ ਕਿਹੜੇ ਗਾਹਕਾਂ ਨੇ ਆਮਦਨ ਵਧਾਈ?', 'ਨਵੰਬਰ 2026 ਵਿੱਚ ਕੁਝ ਅਸਾਧਾਰਨ?', 'ਕੰਪਨੀ ਡੀ ਦਾ ਪਿਛਲੀ ਤਿਮਾਹੀ ਵਿੱਚ ਹਾਲ ਕਿਵੇਂ ਰਿਹਾ?']},
-  bn:{label:'বাংলা', speech:'bn-IN', title:'AI অর্থ সহকারী', sub:'বাংলায় জিজ্ঞাসা করুন, উত্তর বাংলায় পাবেন', ph:'আয়, খরচ বা মুনাফা নিয়ে জিজ্ঞাসা করুন…', vq:'এই ভিডিও নিয়ে প্রশ্ন', gq:'অথবা যা খুশি জিজ্ঞাসা করুন', fab:'AI সহকারীকে জিজ্ঞাসা করুন',
+  bn:{label:'বাংলা', sq:'প্রস্তাবিত প্রশ্ন', speech:'bn-IN', title:'AI অর্থ সহকারী', sub:'বাংলায় জিজ্ঞাসা করুন, উত্তর বাংলায় পাবেন', ph:'আয়, খরচ বা মুনাফা নিয়ে জিজ্ঞাসা করুন…', vq:'এই ভিডিও নিয়ে প্রশ্ন', gq:'অথবা যা খুশি জিজ্ঞাসা করুন', fab:'AI সহকারীকে জিজ্ঞাসা করুন',
       hi:'**নমস্কার! আমি আপনার AI অর্থ সহকারী।**\n\nব্রিফিং দেখুন, তারপর সেটি নিয়ে যা খুশি জিজ্ঞাসা করুন: কোনো সংখ্যা কেন বদলাল, কোন কোম্পানি বা গ্রাহক থেকে, গত বছরের তুলনায় কেমন। প্রতিটি সংখ্যা সরাসরি হিসাব থেকে আসে।',
       sugg:['গত ত্রৈমাসিকে খরচ কেন বাড়ল?', 'গত বছরের তুলনায় কোন গ্রাহকরা আয় বাড়িয়েছে?', 'নভেম্বর 2026-এ অস্বাভাবিক কিছু?', 'কোম্পানি ডি গত ত্রৈমাসিকে কেমন করেছে?']},
 };
@@ -385,6 +403,8 @@ async function liveTry(u, body){
 }
 async function demo(u, body){
   const [path, qs] = u.split('?'), P = new URLSearchParams(qs || '');
+  // an engine that can't read images would answer as if none were attached
+  if (path === '/api/chat' && body.images && !(S.meta && S.meta.images)) return {reply:'Reading images needs the full version of the assistant. In this demo, ask about the numbers in words.', tool_calls:[]};
   if (['/api/meta', '/api/overview', '/api/chat', '/api/commentary', '/api/storyboard'].includes(path)) { const L = await liveTry(u, body); if (L) return L; }
   if (path === '/api/storyboard') throw new Error('Live presentations need the hosted engine, which is unreachable right now.');
   if (path === '/api/meta') return sget('meta.json');
@@ -534,9 +554,9 @@ async function show(r, play){
   S.rep = r; const base = `${RBASE}${r.id}/`, v = $('#video');
   const sib = S.reps.filter(x => x.period === r.period && x.basis === r.basis && (x.company || null) === (r.company || null) && !!x.points === !!r.points && (x.title || '') === (r.title || ''));
   $('#narr').style.display = sib.length > 1 ? 'flex' : 'none';
-  $('#narr').innerHTML = sib.length > 1 ? '<span style="font-size:12px;color:var(--muted);padding:6px 4px 6px 8px;font-weight:600">Narrator</span>' + sib.map(x => `<button class="pick${x.id === r.id ? ' on' : ''}" data-id="${x.id}">${esc(x.narrator_label || 'Indian English')}</button>`).join('') : '';
+  $('#narr').innerHTML = sib.length > 1 ? '<span style="font-size:12px;color:var(--muted);padding:6px 4px 6px 8px;font-weight:600">Narrator</span>' + sib.map(x => `<button class="pick${x.id === r.id ? ' on' : ''}" data-id="${x.id}">${esc(x.narrator_label || 'English')}</button>`).join('') : '';
   $$('#narr .pick').forEach(b => b.onclick = () => show(S.reps.find(x => x.id === b.dataset.id), true));
-  const main = sib.find(x => !x.narrator || x.narrator === 'indian_english') || r;
+  const main = sib.find(x => isMain(x)) || r;
   $$('#picks .pick').forEach(p => p.classList.toggle('on', p.dataset.id === main.id));
   $('#ph').style.display = 'none'; v.style.display = 'block'; $('#vctl').style.display = 'flex'; if (v.paused) $('#bigplay').style.display = 'grid'; if (!v.src.endsWith(`${r.id}/${r.video}`)) { v.poster = base + r.slides[0]; v.src = base + r.video; }
   $('#vtitle').textContent = r.points ? (r.title || 'Your custom briefing') : `${r.entity.replace(' Pty Ltd', '')}: ${r.period_display} vs ${r.compare_display}`;
@@ -560,10 +580,10 @@ async function show(r, play){
 }
 async function loadLib(){
   const reps = await api('/api/reports');
-  const alt = r => r.narrator && r.narrator !== 'indian_english' ? 1 : 0;
+  const alt = r => isMain(r) ? 0 : 1;
   S.reps = reps.slice().sort((a, b) => ((b.company ? 1 : 0) - (a.company ? 1 : 0)) || (alt(a) - alt(b)));  // the company page-4 briefing first, default narrator first
   $('#libSub').textContent = `${reps.length} briefing${reps.length === 1 ? '' : 's'} · click to watch`;
-  $('#picks').innerHTML = S.reps.filter(r => !r.narrator || r.narrator === 'indian_english').slice(0, 4).map(r => `<button class="pick" data-id="${r.id}">${esc(repName(r))}</button>`).join('');
+  $('#picks').innerHTML = S.reps.filter(isMain).slice(0, 4).map(r => `<button class="pick" data-id="${r.id}">${esc(repName(r))}</button>`).join('');
   $$('.pick').forEach(b => b.onclick = () => show(S.reps.find(r => r.id === b.dataset.id), true));
   $('#lib').innerHTML = S.reps.map((r, i) => `<div class="c rep" data-i="${i}"><img src="${RBASE}${r.id}/${r.slides[0]}" alt="" loading="lazy"><div><b>${esc(r.points ? (r.title || 'Custom briefing') : r.entity.replace(' Pty Ltd', ''))}</b><small>${esc(r.period_display)} vs ${esc(r.compare_display)} · ${fmtT(r.duration_s)}${r.narrator_label ? ' · ' + esc(r.narrator_label) : ''}</small></div></div>`).join('') || '<div class="empty">No briefings yet.</div>';
   $$('.rep').forEach(e => e.onclick = () => show(S.reps[+e.dataset.i], true));
@@ -584,12 +604,14 @@ function pollJobs(){
 /* ---------- assistant ---------- */
 function renderChips(){
   const u = UI[S.lang];
-  $('#aTitle').textContent = u.title; $('#aSub').textContent = u.sub; $('#q').placeholder = u.ph; $('#vqLbl').textContent = u.vq; $('#gqLbl').textContent = u.gq; $('#fabTxt').textContent = u.fab;
+  $('#aTitle').textContent = u.title; $('#aSub').textContent = u.sub; $('#q').placeholder = u.ph; $('#vqLbl').textContent = u.vq; $('#gqLbl').textContent = u.gq; $('#sqtTxt').textContent = u.sq; $('#fabTxt').textContent = u.fab;
   $('#vchips').innerHTML = (S.follow || VFOLLOW).map(q => `<button type="button">${esc(q)}</button>`).join('');
   $$('#vchips button').forEach(b => b.onclick = () => ask(`${b.textContent} (${repCtx(S.rep)})`, b.textContent));
   $('#gchips').innerHTML = u.sugg.map(q => `<button type="button">${esc(q)}</button>`).join('');
   $$('#gchips button').forEach(b => b.onclick = () => ask(b.textContent));
   $('#vqLbl').style.display = $('#vchips').style.display = S.rep ? '' : 'none';
+  const a = $('#asst');  // remember the panel's full height, so folding the chips later doesn't shrink it
+  if (!a.classList.contains('chat') && !document.body.classList.contains('drawer')) S.asstH = a.offsetHeight;
 }
 function setLang(l){
   S.lang = l; localStorage.cfoLang = l; document.documentElement.lang = l;
@@ -599,16 +621,71 @@ function setLang(l){
 const inView = el => { const r = el.getBoundingClientRect(); return r.bottom > 120 && r.top < innerHeight - 120; };
 const openDrawer = () => { document.body.classList.add('drawer'); };
 const closeDrawer = () => document.body.classList.remove('drawer');
+function chipsMin(on, open = false){  // once a chat starts, the suggestions fold into one line so the answer has the room
+  const a = $('#asst');
+  if (on && S.asstH) a.style.height = S.asstH + 'px';  // keep the chat window the same size
+  a.classList.toggle('chat', on); a.classList.toggle('sopen', on && open);
+  $('#sqt').setAttribute('aria-expanded', String(on && open));
+}
 function bubble(role, html){ const d = document.createElement('div'); d.className = 'm ' + (role === 'user' ? 'u' : 'a'); d.innerHTML = html; $('#msgs').appendChild(d); $('#msgs').scrollTop = 1e9; return d; }
 async function ask(q, label){
   if (!document.body.classList.contains('drawer') && !inView($('#asst'))) openDrawer();
-  bubble('user', esc(label || q).replace(/\n/g, '<br>') + (label ? `<span class="ctx">about ${esc(repName(S.rep))}</span>` : '')); S.history.push({role:'user', content:q});
+  const imgs = S.imgs.splice(0); drawImgs(); chipsMin(true);
+  if (!q && imgs.length) q = 'What does this image show, and how does it compare with our numbers?';
+  const pics = imgs.length ? `<div class="uimgs">${imgs.map((x, i) => `<img src="${x.url}" alt="Attached image ${i + 1}">`).join('')}</div>` : '';
+  bubble('user', pics + esc(label || q).replace(/\n/g, '<br>') + (label ? `<span class="ctx">about ${esc(repName(S.rep))}</span>` : ''));
+  const msg = {role:'user', content:q}; S.history.push(msg);
   const w = bubble('a', '<div class="typing"><span></span><span></span><span></span></div>'); $('#orb').classList.add('busy');
-  try { const r = await api('/api/chat', {messages:S.history, lang:S.lang}); S.history.push({role:'assistant', content:r.reply});
+  try { const r = await api('/api/chat', {messages:S.history, lang:S.lang, ...(imgs.length ? {images:imgs.map(x => ({media_type:x.media_type, data:x.data}))} : {})});
+    if (r.image_context) msg.context = r.image_context;  // what the image showed, so follow-up questions can drill down
+    S.history.push({role:'assistant', content:r.reply});
     w.innerHTML = md(r.reply);
     if (r.tool_calls.some(t => t.name === 'generate_video_report')) handleVideo(r.video || {}, q);
   } catch (e) { w.innerHTML = 'Sorry, something went wrong: ' + esc(e.message); }
   $('#orb').classList.remove('busy'); $('#msgs').scrollTop = 1e9;
+}
+/* ---------- images in chat: attach, paste or drop (sent only with the next question) ---------- */
+S.imgs = [];
+const IMG_MAX = 3, IMG_EDGE = 1568;  // the long edge Claude reads best; bigger images are scaled down in the browser
+function shrink(file){
+  return new Promise((res, rej) => {
+    if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) return rej(new Error('Only PNG, JPEG, WebP or GIF images can be attached.'));
+    if (file.size > 25e6) return rej(new Error('That image is too large.'));
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, IMG_EDGE / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); const d = c.toDataURL('image/jpeg', 0.9);
+      res({media_type:'image/jpeg', data:d.split(',')[1], url:d});
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('That image could not be opened.')); };
+    im.src = url;
+  });
+}
+async function addImgs(files){
+  for (const f of files) {
+    if (S.imgs.length >= IMG_MAX) { toast(`Up to ${IMG_MAX} images per question.`); break; }
+    try { S.imgs.push(await shrink(f)); } catch (e) { toast(e.message); }
+  }
+  drawImgs(); $('#q').focus();
+}
+function drawImgs(){
+  $('#qimgs').classList.toggle('on', S.imgs.length > 0);
+  $('#qimgs').innerHTML = S.imgs.map((x, i) => `<div class="qimg"><img src="${x.url}" alt="Attached image ${i + 1}"><button type="button" data-i="${i}" aria-label="Remove image ${i + 1}">×</button></div>`).join('');
+}
+function initImgs(){
+  const cp = $('#ask'), imgFiles = list => [...list].filter(f => f && f.type.startsWith('image/'));
+  $('#att').onclick = () => $('#qfile').click();
+  $('#qfile').onchange = e => { addImgs([...e.target.files]); e.target.value = ''; };
+  $('#qimgs').onclick = e => { const b = e.target.closest('button[data-i]'); if (b) { S.imgs.splice(+b.dataset.i, 1); drawImgs(); } };
+  $('#q').addEventListener('paste', e => {
+    const fs = imgFiles([...(e.clipboardData?.items || [])].filter(i => i.kind === 'file').map(i => i.getAsFile()));
+    if (fs.length) { e.preventDefault(); addImgs(fs); }
+  });
+  ['dragenter', 'dragover'].forEach(t => cp.addEventListener(t, e => { if ([...(e.dataTransfer?.items || [])].some(i => i.kind === 'file')) { e.preventDefault(); cp.classList.add('drag'); } }));
+  ['dragleave', 'drop'].forEach(t => cp.addEventListener(t, () => cp.classList.remove('drag')));
+  cp.addEventListener('drop', e => { const fs = imgFiles(e.dataTransfer?.files || []); if (fs.length) { e.preventDefault(); addImgs(fs); } });
 }
 /* ---------- making videos from chat ---------- */
 async function handleVideo(vd, q){
@@ -721,7 +798,9 @@ async function init(){
   const grow = () => { const t = $('#q'); t.style.height = 'auto'; t.style.height = Math.min(150, t.scrollHeight) + 'px'; };
   $('#q').addEventListener('input', grow);
   $('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#ask').requestSubmit(); } });
-  $('#ask').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (q) { $('#q').value = ''; grow(); ask(q); } };
+  $('#ask').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (q || S.imgs.length) { $('#q').value = ''; grow(); ask(q); } };
+  initImgs();
+  $('#sqt').onclick = () => { chipsMin(true, !$('#asst').classList.contains('sopen')); $('#msgs').scrollTop = 1e9; };
   $('#mkvid').onclick = () => { if (!document.body.classList.contains('drawer') && !inView($('#asst'))) openDrawer(); $('#q').value = VID_TEMPLATE; grow(); $('#q').focus(); $('#q').setSelectionRange(0, VID_TEMPLATE.indexOf(':') + 1); };
   $('#fab').onclick = () => { openDrawer(); setTimeout(() => $('#q').focus(), 200); }; $('#close').onclick = closeDrawer; $('#scrim').onclick = closeDrawer;
   $('#navWhy').onclick = e => { e.preventDefault(); openWhy(); };
