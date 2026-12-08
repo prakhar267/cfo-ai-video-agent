@@ -85,6 +85,7 @@ chat.VIDEO_HOOK = _video_hook
 class ChatIn(BaseModel):
     messages: list[dict]
     lang: str | None = None  # en / hi / pa / bn; None = detect from the question
+    images: list[dict] | None = None  # [{media_type, data (base64)}] attached to the latest question
 
 
 class ReportIn(BaseModel):
@@ -156,7 +157,7 @@ def overview(grain: str = "quarter", basis: str = "prior", company: str | None =
 
 @app.post("/api/chat")
 def chat_endpoint(body: ChatIn):
-    return chat.answer(body.messages, body.lang)
+    return chat.answer(body.messages, body.lang, body.images)
 
 
 @app.post("/api/reports")

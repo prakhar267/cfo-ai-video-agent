@@ -15,7 +15,17 @@ from pathlib import Path
 MODEL = os.environ.get("CFO_MODEL", "claude-opus-5-5")
 
 
+_unusable = False  # set once Claude's credentials have failed, so later questions skip it
+
+
+def mark_unusable() -> None:
+    global _unusable
+    _unusable = True
+
+
 def llm_enabled() -> bool:
+    if _unusable:
+        return False
     mode = os.environ.get("CFO_LLM", "auto").lower()
     if mode == "off":
         return False

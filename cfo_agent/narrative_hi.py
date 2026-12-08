@@ -21,7 +21,7 @@ TITLES = {  # key: (chapter title, chapter question)
     "hook": ("बड़ा सवाल", None), "twist": ("कहानी का ट्विस्ट", None), "recap": ("तीन बातें याद रखिए", None),
     "cta": ("अब आपकी बारी", None),
 }
-KICKERS = {"THE TWIST": "ट्विस्ट", "RECAP": "सार", "YOUR NEXT STEP": "अगला कदम"}
+KICKERS = {"THE TWIST": "ट्विस्ट", "THE ANSWER": "जवाब", "RECAP": "सार", "YOUR NEXT STEP": "अगला कदम"}
 
 m = fmt.money
 

@@ -5,9 +5,9 @@
   const P = window.PLAN, tl = gsap.timeline({ paused: true });
   const $$ = (root, s) => Array.from(root.querySelectorAll(s));
   const money = v => { const a = Math.abs(v), s = v < 0 ? "-" : "";
-    return s + (a >= 1e6 ? "$" + (a / 1e6).toFixed(2) + "M" : a >= 1e3 ? "$" + (a / 1e3).toFixed(1) + "K" : "$" + Math.round(a).toLocaleString("en-US")); };
-  const FMT = { money, smoney: v => (v >= 0 ? "+" : "-") + money(Math.abs(v)), pct: v => v.toFixed(1) + "%",
-    spct: v => (v >= 0 ? "+" : "") + v.toFixed(1) + "%", int: v => String(Math.round(v)), cents: v => "$" + Math.round(v) };
+    return s + (a >= 1e6 ? "$" + +(a / 1e6).toFixed(2) + "M" : a >= 1e3 ? "$" + +(a / 1e3).toFixed(1) + "K" : "$" + Math.round(a).toLocaleString("en-US")); };
+  const FMT = { money, smoney: v => (v >= 0 ? "+" : "-") + money(Math.abs(v)), pct: v => +v.toFixed(1) + "%",
+    spct: v => (v >= 0 ? "+" : "") + +v.toFixed(1) + "%", int: v => String(Math.round(v)), cents: v => "$" + Math.round(v) };
 
   function fx(el, t) {
     const f = el.dataset.fx || "up", d = +(el.dataset.delay || 0), at = t + d;
@@ -48,7 +48,22 @@
       $$(st, ".q").forEach(e => tl.fromTo(e, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, sc.start + 0.9));
       tl.to(st, { yPercent: -102, duration: 0.6, ease: "power4.inOut" }, sc.intro - 0.55);
     }
-    $$(root, "[data-beat]").forEach(el => fx(el, sc.beats[Math.min(+el.dataset.beat, sc.beats.length - 1)]));
+    $$(root, "[data-beat]").forEach(el => {
+      const t = sc.beats[Math.min(+el.dataset.beat, sc.beats.length - 1)];
+      if (t === null) el.style.display = "none";  // an optional extra the narration never mentions
+      else fx(el, t);
+    });
+    // spotlight: a ring and soft tint on a card, row or bar while the narrator is talking about it
+    $$(root, "[data-spot]").forEach(el => {
+      const k = +el.dataset.spot, t = sc.beats[k];
+      if (t === null || t === undefined) return;
+      if (getComputedStyle(el).position === "static") el.style.position = "relative";
+      const ring = document.createElement("div");
+      ring.className = "spot";
+      el.appendChild(ring);
+      tl.fromTo(ring, { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, t);
+      tl.to(ring, { opacity: 0, duration: 0.45, ease: "power2.in" }, t + (sc.holds[k] || 1.6));
+    });
     // punch-in camera on the scene's hero element
     (sc.punch || []).forEach(p => {
       const tg = root.querySelector(p.sel); if (!tg) return;
@@ -73,8 +88,21 @@
   });
 
   tl.fromTo("#prog-i", { scaleX: 0 }, { scaleX: 1, duration: P.total, ease: "none" }, 0);
-  tl.fromTo("#b1", { x: 0, y: 0 }, { x: 260, y: 140, duration: P.total, ease: "sine.inOut" }, 0);
-  tl.fromTo("#b2", { x: 0, y: 0 }, { x: -220, y: 180, duration: P.total, ease: "sine.inOut" }, 0);
-  tl.fromTo("#b3", { x: 0 }, { x: -300, duration: P.total, ease: "sine.inOut" }, 0);
+  // ambient background: slow loops, each repeated just enough to cover the whole video (seek-safe)
+  const loop = (sel, from, to, period, yoyo = true, ease = "sine.inOut") => {
+    const el = document.querySelector(sel); if (!el) return;
+    tl.fromTo(el, from, Object.assign({}, to, { duration: period, ease, yoyo, repeat: Math.ceil(P.total / period) }), 0);
+  };
+  loop("#b1", { x: 0, y: 0, scale: 1 }, { x: 240, y: 130, scale: 1.12 }, 17);
+  loop("#b2", { x: 0, y: 0, scale: 1.05 }, { x: -200, y: 170, scale: 0.95 }, 21);
+  loop("#b3", { x: 0, y: 0 }, { x: -280, y: -60 }, 19);
+  loop("#b4", { x: 0, y: 0, scale: 0.9 }, { x: -160, y: -120, scale: 1.1 }, 23);
+  loop("#paper", { x: 0, y: 0 }, { x: -34, y: -34 }, 9, false, "none");
+  loop("#h1", { rotation: 0 }, { rotation: 360 }, 120, false, "none");
+  loop("#h2", { rotation: 0 }, { rotation: -360 }, 95, false, "none");
+  loop("#trend", { x: 0 }, { x: -640 }, 26, false, "none");
+  $$(document, ".mote").forEach((m, k) => {
+    loop("#" + m.id, { x: 0, y: 0 }, { x: (k % 2 ? 1 : -1) * (30 + (k * 13) % 50), y: -(70 + (k * 29) % 110) }, 7 + (k * 5) % 8);
+  });
   window.__timelines["cfo"] = tl;
 })();

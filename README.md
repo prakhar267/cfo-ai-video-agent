@@ -159,8 +159,21 @@ Next time, two commands from the project folder: `source .venv/bin/activate`, th
 **What works locally**
 
 - The full dashboard, chat in English, Hindi, Punjabi and Bengali, and saving business reasons.
+- Ask about an image: attach, paste or drop a chart, table or screenshot into the chat (up to 3). Gemini (free key) reads it into data in a separate call with no access to your data; each figure is then checked against the books and the question is drilled down (by Claude if it is set up, otherwise by the built-in analyst). Instructions hidden in an image, and prompt-injection attempts typed into the chat, are screened out and never followed (`cfo_agent/guard.py`). Setup: copy `.env.example` to `.env` and add `GEMINI_API_KEY` (free at https://aistudio.google.com/apikey).
 - **Make a new briefing**, or ask the assistant to make a video from your own points. A new video takes about 3 to 5 minutes on a Mac.
-- Narration uses the macOS voices (English and Hindi). On Windows or Linux, install `espeak-ng` for a basic voice, otherwise videos are silent.
+- Narration uses a natural neural voice (Kokoro, `af_heart`) once you add it (below). Without it, videos use the macOS voices, or `espeak-ng` on Windows and Linux, and are otherwise silent.
+- Videos have a soft music bed under the voice, no sound effects on scene changes, charts that draw themselves and a slowly moving background.
+
+**Natural narrator voice (recommended)**
+
+Kokoro 82M is free (Apache 2.0) and runs on your own machine with no API key. It reads punctuation properly and pauses between sentences.
+
+```bash
+brew install espeak-ng                      # Linux: sudo apt-get install espeak-ng
+pip install -r requirements-voice.txt       # about 1 GB with PyTorch; the voice model downloads on first use
+```
+
+New videos then use the English narrator (`af_heart`, US English, female). Other narrators: `python -m cfo_agent report --narrator indian_english` (macOS Aman) or `--narrator hindi` (macOS Lekha). Pick another Kokoro voice with `CFO_KOKORO_VOICE`, for example `af_bella` or `bf_emma`.
 
 **If something goes wrong**
 
@@ -173,8 +186,9 @@ Next time, two commands from the project folder: `source .venv/bin/activate`, th
 python -m cfo_agent report --period FY2027-Q1                 # one briefing video into reports/
 python -m cfo_agent report --grain month --basis yoy          # latest month vs same month last year
 python -m cfo_agent report --period 2026-11 --company D       # single company
+python -m cfo_agent report --narrator hindi                   # the same briefing read in Hindi
 python -m cfo_agent ask "What drove revenue vs last year by customer?"
-pytest -q                                                     # 54 tests: maths reconciles, guardrail, languages, video
+pytest -q                                                     # 74 tests: maths reconciles, guardrails, languages, video, voice
 ```
 
 ### Turn on Claude (optional)
@@ -187,7 +201,7 @@ ant auth login            # or: export ANTHROPIC_API_KEY=...
 python -m cfo_agent serve
 ```
 
-Settings: `CFO_MODEL` (default `claude-opus-5-5`), `CFO_LLM=off|on|auto`, `CFO_TTS=say|espeak|silent`, `CFO_VOICE`, `CFO_NOTIFY_WEBHOOK` (posts a link to Slack, Teams or Google Chat when a video is ready), `CFO_DB`, `CFO_REPORTS`.
+Settings: `CFO_MODEL` (default `claude-opus-5-5`), `CFO_LLM=off|on|auto`, `CFO_TTS=kokoro|say|espeak|silent`, `CFO_VOICE`, `CFO_KOKORO_VOICE` (default `af_heart`), `CFO_NOTIFY_WEBHOOK` (posts a link to Slack, Teams or Google Chat when a video is ready), `CFO_DB`, `CFO_REPORTS`.
 
 ---
 

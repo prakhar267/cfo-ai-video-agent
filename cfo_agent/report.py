@@ -20,7 +20,7 @@ REPORTS_DIR = Path(os.environ.get("CFO_REPORTS", Path(__file__).resolve().parent
 def report_id(period: str, basis: str, company: str | None, points: list[str] | None = None,
               prompt: str | None = None, narrator: str | None = None) -> str:
     rid = f"{company or 'GROUP'}_{period}_{basis}"
-    if narrator and narrator != "indian_english":  # the same briefing read by another narrator
+    if narrator and narrator != tts.DEFAULT_NARRATOR:  # the same briefing read by another narrator
         rid += f"_{narrator}"
     if points:  # a custom video from a prompt and points gets its own folder
         rid += "_custom_" + hashlib.sha1(json.dumps([prompt or "", list(points)]).encode()).hexdigest()[:6]
@@ -34,19 +34,26 @@ def generate(period: str | None = None, grain: str = "quarter", basis: str = "pr
     engine = get_engine()
     p = engine.period(period, grain)
     points = [x for x in (points or []) if x and x.strip()] or None
-    if narrator and narrator not in tts.NARRATORS:
+    narrator = narrator or tts.DEFAULT_NARRATOR
+    if narrator not in tts.NARRATORS:
         raise ValueError(f"Unknown narrator '{narrator}'. Use one of: {', '.join(tts.NARRATORS)}")
+    tts_provider = tts_provider or os.environ.get("CFO_TTS") or None
+    voice_provider, voice = tts.narrator_voice(narrator)
+    if tts_provider and voice_provider and tts_provider != voice_provider:
+        voice = None  # an explicit --tts engine reads with its own default voice
+    else:
+        tts_provider = tts_provider or voice_provider
     rid = report_id(p.label, basis, company, points, prompt, narrator)
     out = REPORTS_DIR / rid
     started = time.time()
     if progress:
         progress(0.02, "Computing KPIs and drivers")
     report = build_report(engine, p, basis, company, prompt=prompt, points=points)
-    if narrator:
-        report["voice"] = tts.NARRATORS[narrator]["voice"]
-        if tts.NARRATORS[narrator].get("lang") == "hi":  # the same story, told in Hindi
-            from cfo_agent.narrative_hi import translate
-            report = translate(report)
+    if voice:
+        report["voice"] = voice
+    if tts.NARRATORS[narrator].get("lang") == "hi":  # the same story, told in Hindi
+        from cfo_agent.narrative_hi import translate
+        report = translate(report)
     log: list[str] = []
     use_llm = llm.llm_enabled() if polish is None else polish
     if use_llm:
@@ -59,7 +66,7 @@ def generate(period: str | None = None, grain: str = "quarter", basis: str = "pr
     meta = {"id": rid, "entity": report["entity"], "period": p.label, "period_display": p.display,
             "compare_display": report["compare_display"], "basis": basis, "company": company,
             "title": report["title"], "prompt": report["prompt"], "points": report["points"],
-            "narrator": narrator or "indian_english", "narrator_label": tts.NARRATORS[narrator or "indian_english"]["label"],
+            "narrator": narrator, "narrator_label": tts.NARRATORS[narrator]["label"],
             "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "seconds_to_build": round(time.time() - started, 1),
             "narration_log": log, **result}
     (out / "meta.json").write_text(json.dumps(meta, indent=1))

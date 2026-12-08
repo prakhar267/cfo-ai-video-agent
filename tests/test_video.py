@@ -76,7 +76,7 @@ def test_story_script_is_plain_and_sized(e, period, basis, company):
 def test_custom_story_one_chapter_per_point(e):
     rep = build_report(e, e.period("FY2027-Q1"), prompt="Board update on Q1: what went well", points=BOARD)
     keys = [s["key"] for s in rep["slides"]]
-    assert keys == ["hook", "point1", "point2", "point3", "point4", "recap", "cta"]
+    assert keys == ["hook", "point1", "point2", "point3", "point4", "recap"]
     assert [s["title"] for s in rep["slides"][1:5]] == BOARD
     assert rep["title"] == "Board update on Q1" and rep["custom"] and rep["points"] == BOARD
     p1, p2, p3, p4 = rep["slides"][1:5]

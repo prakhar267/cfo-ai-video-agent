@@ -25,7 +25,8 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--basis", default="prior", choices=["prior", "yoy"])
     r.add_argument("--company", default=None)
     r.add_argument("--no-llm", action="store_true")
-    r.add_argument("--tts", default=None, choices=["say", "espeak", "silent"])
+    r.add_argument("--tts", default=None, choices=["kokoro", "say", "espeak", "silent"])
+    r.add_argument("--narrator", default=None, help="english (Kokoro af_heart, default) | indian_english | hindi")
     a = sub.add_parser("ask", help="ask the CFO chat agent a question")
     a.add_argument("question")
     v = sub.add_parser("serve")
@@ -45,7 +46,7 @@ def main(argv: list[str] | None = None) -> None:
         def prog(f, msg):
             print(f"\r[{f * 100:5.1f}%] {msg:60s}", end="", file=sys.stderr, flush=True)
         meta = generate(args.period, args.grain, args.basis, args.company, polish=False if args.no_llm else None,
-                        tts_provider=args.tts, progress=prog)
+                        tts_provider=args.tts, progress=prog, narrator=args.narrator)
         print(file=sys.stderr)
         print(json.dumps(meta, indent=1))
     elif args.cmd == "ask":

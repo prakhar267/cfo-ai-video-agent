@@ -168,13 +168,16 @@ def _kpis(f: _Facts, key="kpis", chapter=None, opener=None) -> dict:
     rev, gp, opex, np_, gm, nm = (m[k] for k in ("revenue", "gross_profit", "operating_expenses", "net_profit",
                                                  "gross_margin", "net_margin"))
     keep = max(0.0, nm["current"])
-    s = [opener or f"Here's the scorecard for {_co(f.entity)}.",
-         f"Revenue: {fmt.money(rev['current'])}, {_up(rev['delta'], 'up', 'down')} {_pc(rev['pct'])}.",
-         f"Gross profit: {fmt.money(gp['current'])}, a {gm['current']:.1f}% margin.",
-         f"Operating expenses: {fmt.money(opex['current'])}, {_up(opex['delta'], 'up', 'down')} {_pc(opex['pct'])}.",
-         f"Net profit: {fmt.money(np_['current'])}, a {nm['current']:.1f}% margin, "
+    clue = opener is None and (rev["pct"] or 0) > 0 and (opex["pct"] or 0) > (rev["pct"] or 0)  # pays off in "The answer"
+    s = [opener or f"First, the scorecard for {_co(f.entity)}.",
+         f"Revenue came in at {fmt.money(rev['current'])}, {_up(rev['delta'], 'up', 'down')} {_pc(rev['pct'])}.",
+         f"After the cost of delivering the work, {fmt.money(gp['current'])} was left: a {gm['current']:.1f}% gross margin.",
+         f"Then operating expenses took {fmt.money(opex['current'])}, {_up(opex['delta'], 'up', 'down')} {_pc(opex['pct'])}.",
+         "Notice that: costs grew faster than revenue. Hold that thought." if clue else None,
+         f"What's left is net profit: {fmt.money(np_['current'])}, a {nm['current']:.1f}% margin, "
          f"{_up(nm['delta'], 'up', 'down', 'unchanged')} {abs(nm['delta']):.1f} points.",
          f"Put simply: out of every $100 a client paid, you kept ${keep:.0f}."]
+    s = [x for x in s if x]
     other = rev["current"] - m["cost_of_sales"]["current"] - opex["current"] - np_["current"]
     split = [{"name": "Cost of sales", "value": m["cost_of_sales"]["current"]},
              {"name": "Operating expenses", "value": opex["current"]},
@@ -200,22 +203,35 @@ def _pnl(f: _Facts, key="pnl", chapter=None, opener="Was it steady, or one lucky
             s.append(f"Income {'climbed' if ch > 0 else 'slipped'} from {fmt.money(a['revenue'])} in {a['name']} "
                      f"to {fmt.money(b['revenue'])} in {b['name']}.")
         if abs(b["net_margin"] - a["net_margin"]) >= 0.5:
-            s.append(f"And net margin {'improved' if b['net_margin'] > a['net_margin'] else 'slipped'} from "
+            better = b["net_margin"] > a["net_margin"]
+            s.append(f"But look at net margin: it {'improved' if better else 'slipped'} from "
                      f"{a['net_margin']:.1f}% to {b['net_margin']:.1f}%.")
+            s.append("So things got better as the period went on." if better else
+                     "So the squeeze built up over time. It wasn't just one bad month.")
         else:
-            s.append(f"Net margin stayed close to {b['net_margin']:.1f}%.")
-    s.append(f"Add it all up, and net profit for {f.said} is {fmt.money(m['net_profit']['current'])}.")
+            s.append(f"Net margin stayed close to {b['net_margin']:.1f}%, so it was steady, not one lucky month.")
+    else:
+        s.append(f"Net profit for {f.said} is {fmt.money(m['net_profit']['current'])}.")
     totals = {k: m[k]["current"] for k in ("revenue", "operating_expenses", "net_profit")}
     return _ch(key, "pnl", "Month by month", s,
                {"months": months, "totals": totals, "period_label": f.p.short, "period_display": f.p.display},
                chapter or {"n": 2, "title": "Month by month", "q": opener})
 
 
-def _opex(f: _Facts, key="opex", chapter=None, opener="So what did you spend it on?") -> dict:
+def _mystery(f: _Facts) -> bool:
+    """True when revenue grew but profit lagged: the story is then 'where did the money go?'."""
+    r, n = f.m["revenue"]["pct"] or 0, f.m["net_profit"]["pct"] or 0
+    return r > 0 and n < r
+
+
+def _opex(f: _Facts, key="opex", chapter=None, opener=None) -> dict:
     opex = f.m["operating_expenses"]
     lines, lead = f.opex_lines, f.lead_opex
     share = f.share(opex["current"])
-    s = [opener]
+    standard = opener is None
+    if standard:
+        opener = "So, where did the money go?" if _mystery(f) else "So what did you spend it on?"
+    s = [opener] + (["Let's follow the costs."] if standard and _mystery(f) else [])
     if lines:
         top = lines[0]
         s.append(f"Operating expenses took ${share:.0f} of every $100 of revenue, and ${top['share_of_revenue']:.0f} "
@@ -229,10 +245,13 @@ def _opex(f: _Facts, key="opex", chapter=None, opener="So what did you spend it 
         second = f.drv_opex["items"][1] if len(f.drv_opex["items"]) > 1 else None
         if second and abs(second["delta"]) > 0.1 * abs(opex["delta"]):
             s.append(f"{second['name']} came next, {_up(second['delta'], 'up', 'down')} {fmt.money(abs(second['delta']))}.")
+        cname, _, clead = _cost_driver(f)
+        if standard and _mystery(f) and cname == "operating expenses" and clead and clead["name"] == lead["name"] and lead["delta"] > 0:
+            s.append(f"Keep {lead['name']} in mind. It comes back at the end.")
     return _ch(key, "lines", "Where the money went", s,
                {"heading": "Operating expenses", "metric": opex, "lines": lines[:7], "share_of_revenue": share,
                 "lead": lead, "why": why, "color": "blue"},
-               chapter or {"n": 3, "title": "Where the money went", "q": opener})
+               chapter or {"n": 3, "title": "Where the money went", "q": "Where did the money go?" if _mystery(f) else opener})
 
 
 def _cos(f: _Facts, key="cos", chapter=None, opener="What did it cost to deliver the work?") -> dict:
@@ -250,20 +269,31 @@ def _cos(f: _Facts, key="cos", chapter=None, opener="What did it cost to deliver
             s.append(f"{lines[0]['name']} is the biggest piece, at {fmt.money(lines[0]['current'])}.")
             if lead and abs(lead["delta"]) > 0:
                 s.append(f"{lead['name']} moved the most, {_up(lead['delta'], 'up', 'down')} {fmt.money(abs(lead['delta']))}.")
+    r, c = f.m["revenue"]["pct"], cos["pct"]
+    if r is not None and c is not None and r > 0:
+        if cos["delta"] < 0:
+            s.append("So delivering the work actually got cheaper.")
+        elif c < r:
+            s.append("That grew more slowly than revenue, so delivery costs aren't the problem.")
+        elif c > r:
+            s.append("That grew faster than revenue, so delivery is squeezing margins too.")
     return _ch(key, "lines", "The cost of delivering", s,
                {"heading": "Cost of sales", "metric": cos, "lines": lines[:7], "share_of_revenue": share,
                 "lead": lead, "why": {}, "color": "teal"},
                chapter or {"n": 4, "title": "The cost of delivering", "q": opener})
 
 
-def _receivables(f: _Facts, key="receivables", chapter=None, opener="Now, have you actually been paid?") -> dict:
+def _receivables(f: _Facts, key="receivables", chapter=None, opener=None) -> dict:
     ar = f.ar
     total = ar["total"] or 1
     b = ar["buckets"]
     over60, over90 = sum(x["amount"] for x in b[3:]), b[4]["amount"]
-    s = [opener,
-         f"Not all of it. Customers owe you {fmt.money(ar['total'])}, and {fmt.money(ar['overdue'])} of it, "
-         f"{100 * ar['overdue'] / total:.0f}%, is overdue."]
+    standard = opener is None
+    s = (["Profit is one thing. Cash in the bank is another.", "Have you actually been paid?"] if standard else [opener])
+    s.append(f"Not all of it. Customers owe you {fmt.money(ar['total'])}, and {fmt.money(ar['overdue'])} of it, "
+             f"{100 * ar['overdue'] / total:.0f}%, is overdue.")
+    if standard and ar["overdue"] >= 0.25 * total:
+        s.append("That's money you've earned but can't spend yet.")
     if over60 > 0.02 * total:
         s.append(f"{fmt.money(over60)} is more than 60 days late.")
     if ar["dso"] is not None:
@@ -277,7 +307,7 @@ def _receivables(f: _Facts, key="receivables", chapter=None, opener="Now, have y
         who = _short_name(c0["customer"], f.company) if f.company else _spoken_customer(c0["customer"])
         s.append(f"{who} owes the most, {fmt.money(c0['balance'])}.")
     return _ch(key, "receivables", "Money owed to you", s, {"receivables": ar},
-               chapter or {"n": 5, "title": "Money owed to you", "q": opener})
+               chapter or {"n": 5, "title": "Money owed to you", "q": "Have you actually been paid?"})
 
 
 def _customers(f: _Facts, key="customers", chapter=None, opener="So who pays the bills?") -> dict:
@@ -317,10 +347,14 @@ def _twist(f: _Facts) -> dict:
     r, n = m["revenue"]["pct"] or 0, m["net_profit"]["pct"] or 0
     cname, cm, lead = _cost_driver(f)
     c = cm["pct"] or 0
+    title, kicker = "The twist", "THE TWIST"
+    named = None  # the cost line the narration names, shown as a callout on screen
     if r > 0 and n < r:
-        s = ["Here's the twist.", f"Revenue grew {_pc(r)}, but {cname} grew {_pc(c)}."]
+        title, kicker = "The answer", "THE ANSWER"
+        s = ["So, back to our question: where did the money go?", f"Revenue grew {_pc(r)}, but {cname} grew {_pc(c)}."]
         if lead and lead["delta"] > 0:
             s.append(f"The biggest part was {lead['name']}, up {fmt.money(lead['delta'])}.")
+            named = {"name": lead["name"], "delta": lead["delta"]}
         s.append("That's where the extra money went." if n >= 0 else "That's why profit went backwards.")
         lines = [(f"Revenue {_signed(r)}", "blue"), (f"{cname.capitalize()} {_signed(c)}", "orange")]
         sub = "Costs grew faster than sales"
@@ -338,8 +372,9 @@ def _twist(f: _Facts) -> dict:
         a = f.flags[0]
         s.append(f"One more thing: {a['group']} is {_up(a['delta'], 'up', 'down')} {_pc(a['pct'])}, against a usual "
                  f"{_pc(a['typical_pct'])}. Someone should explain why.")
-    return _ch("twist", "card", "The twist", s,
-               {"style": "twist", "kicker": "THE TWIST", "lines": lines, "sub": sub,
+    return _ch("twist", "card", title, s,
+               {"style": "twist", "kicker": kicker, "lines": lines, "sub": sub,
+                "lead": named,
                 "flags": [{"group": x["group"], "pct": x["pct"], "typical_pct": x["typical_pct"]} for x in f.flags[:2]]})
 
 
@@ -348,14 +383,6 @@ def _recap(takeaways: list[str]) -> dict:
     s = ["Three things to remember."] + [f"{words[i]}: {t}" for i, t in enumerate(takeaways[:3])]
     return _ch("recap", "card", "Three things to remember", s,
                {"style": "recap", "kicker": "RECAP", "items": [t[0].upper() + t[1:] for t in takeaways[:3]]})
-
-
-def _cta(followups: list[str], lead_name: str | None) -> dict:
-    s = ["Your next step?",
-         f"Ask the AI assistant, right below this video, why {lead_name} moved." if lead_name
-         else "Ask the AI assistant, right below this video, about any number you saw.",
-         "Know the reason? Add it, so next month's video explains the why."]
-    return _ch("cta", "card", "Your next step", s, {"style": "cta", "kicker": "YOUR NEXT STEP", "followups": followups[:4]})
 
 
 def _standard_takeaways(f: _Facts) -> list[str]:
@@ -677,14 +704,13 @@ def _build(engine, period, basis, company, org, prompt, points) -> dict:
                 break
             if t not in takeaways:
                 takeaways.append(t)
-        groups = [s["data"]["group"] for s in slides if s["kind"] == "focus" and s["data"].get("group")]
         cost_groups = [s["data"]["group"] for s in slides if s["kind"] == "focus" and s["data"].get("cost")]
         followups = list(dict.fromkeys([f"Why did {g} go up?" for g in cost_groups[:2]] + followups))[:6]
-        slides += [_recap(takeaways), _cta(followups, groups[0] if groups else (f.lead_opex["name"] if f.lead_opex else None))]
+        slides.append(_recap(takeaways))
         title = _title(prompt, points)
     else:
         slides = [_hook(f), _kpis(f), _pnl(f), _opex(f), _cos(f), _receivables(f), _customers(f), _twist(f),
-                  _recap(_standard_takeaways(f)), _cta(followups, f.lead_opex["name"] if f.lead_opex else None)]
+                  _recap(_standard_takeaways(f))]
         title = f"{_co(f.entity)}: {period.display}"
 
     return {

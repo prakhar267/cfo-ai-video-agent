@@ -17,6 +17,7 @@ from pathlib import Path
 from matplotlib import font_manager
 from PIL import Image, ImageDraw, ImageFont
 
+from cfo_agent import fmt
 from cfo_agent.video import tts
 from cfo_agent.video.slides import CAPTION_TOP, FPS, H, INK, W, draw, render_slide
 
@@ -63,6 +64,8 @@ def engine() -> str:
 
 
 def render_video(report: dict, out_dir: Path, provider: str | None = None, progress=None) -> dict:
+    for s in report["slides"]:  # '$51.0K' reads and shows as '$51K'
+        s["narration"] = [fmt.trim0(x) for x in s["narration"]]
     out_dir.mkdir(parents=True, exist_ok=True)
     if engine() == "motion":
         try:

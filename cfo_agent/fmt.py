@@ -1,6 +1,8 @@
 """Consistent number formatting for narration, slides and chat (CFO style)."""
 from __future__ import annotations
 
+import re
+
 
 def money(v: float, signed: bool = False) -> str:
     sign = ""
@@ -37,3 +39,12 @@ def direction(delta: float, up: str = "increased", down: str = "decreased", flat
     if abs(delta) < 1e-9:
         return flat
     return up if delta > 0 else down
+
+
+_TRAIL0 = re.compile(r"(\d)\.(\d*?)0+(?!\d)")
+
+
+def trim0(text: str) -> str:
+    """Drop zeros at the end of decimals, which never changes a value: '$51.0K' -> '$51K', '29.0%' -> '29%',
+    '$1.40M' -> '$1.4M'. Used on video slides, narration and captions."""
+    return _TRAIL0.sub(lambda m: m.group(1) + ("." + m.group(2) if m.group(2) else ""), text)
