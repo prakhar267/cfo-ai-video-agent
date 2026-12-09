@@ -27,6 +27,7 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--no-llm", action="store_true")
     r.add_argument("--tts", default=None, choices=["kokoro", "say", "espeak", "silent"])
     r.add_argument("--narrator", default=None, help="english (Kokoro af_heart, default) | indian_english | hindi")
+    sub.add_parser("avatar-setup", help="download the free MuseTalk lip-sync models (about 4 GB, once) for the talking presenter badge")
     a = sub.add_parser("ask", help="ask the CFO chat agent a question")
     a.add_argument("question")
     v = sub.add_parser("serve")
@@ -49,6 +50,10 @@ def main(argv: list[str] | None = None) -> None:
                         tts_provider=args.tts, progress=prog, narrator=args.narrator)
         print(file=sys.stderr)
         print(json.dumps(meta, indent=1))
+    elif args.cmd == "avatar-setup":
+        from cfo_agent.video import musetalk
+        musetalk.download(log=lambda m: print(m, file=sys.stderr, flush=True))
+        print("MuseTalk weights ready:", musetalk.ROOT)
     elif args.cmd == "ask":
         from cfo_agent.chat import answer
         res = answer([{"role": "user", "content": args.question}])

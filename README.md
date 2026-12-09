@@ -223,3 +223,14 @@ Settings: `CFO_MODEL` (default `claude-opus-5-5`), `CFO_LLM=off|on|auto`, `CFO_T
 | `docs/` | Plain-English explainer and the GitHub Pages showcase with a sample video |
 
 Read [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) for the plain-English walkthrough.
+
+### Presenter badge (optional)
+
+Put a photo of the presenter at `cfo_agent/video/motion_assets/narrator.jpg` (or point `CFO_NARRATOR_IMAGE` at it) and every **new** video shows it in a round badge at the bottom left. Remove the photo to turn the badge off. Only use a photo of someone who has agreed to present.
+
+**A talking presenter, free and on your own machine.** With the open-source [MuseTalk 1.5](https://github.com/TMElyralab/MuseTalk) lip-sync model (MIT licence) the person's lips, jaw and teeth follow the narration audio; blinks, brow lifts on key figures and a little head sway are added on top. No cloud service, no per-minute cost.
+
+    pip install -r requirements-avatar.txt
+    python -m cfo_agent avatar-setup        # once: downloads about 4 GB of weights into ~/.cache/cfo-agent/musetalk
+
+After that every new video animates the badge automatically. Expect roughly 4 minutes of extra rendering per minute of video on an Apple M-series laptop (GPU via MPS); a CUDA GPU is faster. Set `CFO_PRESENTER=still` to keep the plain still-photo badge, which is also what you get when the packages or weights are missing. Videos that already exist are never changed.

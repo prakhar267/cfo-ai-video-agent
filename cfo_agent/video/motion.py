@@ -22,6 +22,7 @@ from __future__ import annotations
 import html
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -40,6 +41,26 @@ SR = 44100
 W, H, FPS = 1920, 1080, 30
 GAP, LEAD, TAIL, OVERLAP = 0.22, 0.45, 0.55, 0.5
 NUM = re.compile(r"[\d$%]")
+NARRATOR_EXT = (".png", ".jpg", ".jpeg", ".webp")
+
+
+def narrator_image() -> Path | None:
+    """The presenter's photo for the round badge at the bottom left: CFO_NARRATOR_IMAGE, else motion_assets/narrator.<ext>."""
+    env = os.environ.get("CFO_NARRATOR_IMAGE")
+    if env:
+        p = Path(env).expanduser()
+        return p if p.is_file() else None
+    return next((p for ext in NARRATOR_EXT if (p := ASSETS / f"narrator{ext}").is_file()), None)
+
+
+def _badge(src: Path, dest: Path, size: int = 480) -> None:
+    """Square crop (leaning to the top, where faces are) scaled to size x size."""
+    from PIL import Image, ImageOps
+    im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+    s = int(min(im.size) * 0.85)  # a little tighter than the full width, so the face fills the circle
+    left = (im.width - s) // 2
+    top = int((im.height - s) * 0.1)
+    im.crop((left, top, left + s, top + s)).resize((size, size), Image.LANCZOS).save(dest, quality=92)
 
 e = html.escape
 
@@ -687,6 +708,61 @@ def _resolve_beats(specs: list, sents: list[str], times: list, words: list[list[
 
 
 # ---------------------------------------------------------------- build
+def _voice_track(voice: list, total: float) -> np.ndarray:
+    """The narration alone (no music), on the video's own timeline."""
+    n = int(SR * total) + SR
+    v = np.zeros(n, dtype=np.float32)
+    for t0, a in voice:
+        i = int(t0 * SR)
+        v[i:i + len(a)] += a[: max(0, n - i)]
+    return v
+
+
+BADGE = 236  # px on the 1920x1080 frame
+BADGE_AT = (40, H - 24 - BADGE)
+
+
+def _talking_clip(photo: Path, voice: list, total: float, caps: list, out: Path, progress=None) -> bool:
+    """Animate the presenter's photo to the narration (MuseTalk lip-sync, blinks, brows). False if that isn't possible here:
+    no model weights yet (python -m cfo_agent avatar-setup) or CFO_PRESENTER=still."""
+    from cfo_agent.video import talkinghead
+    if os.environ.get("CFO_PRESENTER", "talking") == "still" or not talkinghead.available():
+        return False
+    try:
+        v = _voice_track(voice, total)
+        emph = [c["w"][i] for c in caps for i, w in enumerate(c["text"].split()) if NUM.search(w) or w.strip(".,").lower() in ("but", "not", "twist", "however")]
+        step = (lambda f: progress(0.52 + 0.08 * f, f"Animating the presenter {int(f * 100)}%")) if progress else None
+        talkinghead.render_clip(photo, v, SR, total, out / "narrator_talk.mp4", emphasis=emph, size=2 * BADGE, progress=step)
+        _badge_art(out)
+        return True
+    except Exception as ex:  # keep the video; fall back to the still badge
+        print(f"presenter animation skipped: {ex}")
+        return False
+
+
+def _badge_art(out: Path) -> None:
+    """Round mask for the clip, and the ring (white rim, blue line, soft shadow) laid over its edge."""
+    from PIL import Image, ImageDraw, ImageFilter
+    k, S = 4, BADGE
+    mask = Image.new("L", (S * k, S * k), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, S * k - 1, S * k - 1), fill=255)
+    mask.resize((S, S), Image.LANCZOS).save(out / "badge_mask.png")
+    pad = 26
+    ring = Image.new("RGBA", ((S + 2 * pad) * k, (S + 2 * pad) * k), (0, 0, 0, 0))
+    sh = Image.new("RGBA", ring.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse((pad * k, (pad + 8) * k, (pad + S) * k, (pad + 8 + S) * k), fill=(67, 97, 238, 70))
+    ring.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9 * k)))
+    d = ImageDraw.Draw(ring)
+    box = (pad * k, pad * k, (pad + S) * k - 1, (pad + S) * k - 1)
+    d.ellipse(box, outline=(255, 255, 255, 255), width=8 * k)            # white rim
+    d.ellipse(tuple(x + (-3 * k if i < 2 else 3 * k) for i, x in enumerate(box)), outline=(67, 97, 238, 255), width=3 * k)  # blue line outside it
+    # cut the centre so the clip shows through; keep the shadow only outside the badge
+    hole = Image.new("L", ring.size, 255)
+    ImageDraw.Draw(hole).ellipse((pad * k + 8 * k, pad * k + 8 * k, (pad + S) * k - 8 * k, (pad + S) * k - 8 * k), fill=0)
+    ring.putalpha(Image.composite(ring.getchannel("A"), Image.new("L", ring.size, 0), hole))
+    ring.resize((S + 2 * pad, S + 2 * pad), Image.LANCZOS).save(out / "badge_ring.png")
+
+
 def build_project(report: dict, out: Path, provider: str | None = None, progress=None) -> dict:
     """Write the HyperFrames project (index.html, assets, mix.wav). Returns the timing plan."""
     out.mkdir(parents=True, exist_ok=True)
@@ -759,7 +835,17 @@ def build_project(report: dict, out: Path, provider: str | None = None, progress
         progress(0.5, "Mixing voice and music")
     _write_wav(_mix(voice, total), out / "mix.wav")
     for f in ASSETS.iterdir():
-        shutil.copy(f, out / f.name)
+        if not f.name.startswith("narrator"):  # the presenter photo is processed below, not copied raw
+            shutil.copy(f, out / f.name)
+    photo = narrator_image()
+    talk = False
+    for stale in ("narrator.jpg", "narrator_talk.mp4", "badge_mask.png", "badge_ring.png"):
+        (out / stale).unlink(missing_ok=True)
+    if photo:
+        _badge(photo, out / "narrator.jpg")  # the still badge, used when the animated one can't be made
+        if progress:
+            progress(0.52, "Animating the presenter")
+        talk = _talking_clip(photo, voice, total, caps, out, progress)
     plan = {"total": total, "scenes": [{k: v for k, v in sc.items() if k != "html"} for sc in scenes],
             "caps": [{k: v for k, v in c.items() if k != "text"} for c in caps]}
     cap_html = "".join(f'<div class="cap" id="{c["id"]}">' + " ".join(f'<span class="w{" n" if NUM.search(w) else ""}">{e(w)}</span>' for w in c["text"].split())
@@ -771,12 +857,13 @@ def build_project(report: dict, out: Path, provider: str | None = None, progress
 <title>{e(report.get('title') or report['entity'])}</title>
 <link rel="stylesheet" href="style.css"><script src="gsap.min.js"></script></head>
 <body>
-<div id="root" class="{'hi' if report.get('lang') == 'hi' else ''}" data-composition-id="cfo" data-start="0" data-width="{W}" data-height="{H}" data-duration="{total}" data-fps="{FPS}">
+<div id="root" class="{'hi' if report.get('lang') == 'hi' else ''}{' has-av' if photo else ''}" data-composition-id="cfo" data-start="0" data-width="{W}" data-height="{H}" data-duration="{total}" data-fps="{FPS}">
 <section id="bg" class="clip" data-start="0" data-duration="{total}" data-track-index="0">{_background(total)}</section>
 {scene_html}
 <section id="hud" class="clip" data-start="0" data-duration="{total}" data-track-index="5"><div class="prog"><i id="prog-i"></i></div>
 <div class="brand"><b>CT</b><div>{e(report['entity'].replace(' Pty Ltd', ''))}<small>{e(report['period_display'].split(' (')[0])} vs {e(report['compare_display'].split(' (')[0])}</small></div></div></section>
 <section id="caps" class="clip" data-start="0" data-duration="{total}" data-track-index="6">{cap_html}</section>
+{'<section id="avatar" class="clip" data-start="0" data-duration="' + str(total) + '" data-track-index="8"><div class="av"><i class="ring"></i><img src="narrator.jpg" alt=""></div></section>' if photo and not talk else ''}
 <audio id="mix" src="mix.wav" data-start="0" data-duration="{total}" data-track-index="7" data-volume="1"></audio>
 </div>
 <script>window.PLAN = {json.dumps(plan)};</script>
@@ -805,8 +892,19 @@ def render(project: Path, mp4: Path, progress=None, chunk: float = 25.0) -> None
         k, t0 = k + 1, t1
     lst = project / "parts.txt"
     lst.write_text("".join(f"file '{p.name}'\n" for p in parts))
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(project / "mix.wav"),
-                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", str(mp4)], check=True)
+    talk = project / "narrator_talk.mp4"
+    if talk.exists() and (project / "badge_mask.png").exists():
+        x, y = BADGE_AT
+        pad = 26
+        fc = (f"[2:v]scale={BADGE}:{BADGE},format=rgba[t];[3:v]format=gray[m];[t][m]alphamerge[a];"
+              f"[0:v][a]overlay={x}:{y}:shortest=1[v1];[v1][4:v]overlay={x - pad}:{y - pad}:shortest=1[v]")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(project / "mix.wav"),
+                        "-i", str(talk), "-loop", "1", "-i", str(project / "badge_mask.png"), "-loop", "1", "-i", str(project / "badge_ring.png"),
+                        "-filter_complex", fc, "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-crf", "17", "-preset", "veryfast",
+                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.3f}", str(mp4)], check=True)
+    else:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(project / "mix.wav"),
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", str(mp4)], check=True)
     for p in parts:
         p.unlink(missing_ok=True)
 

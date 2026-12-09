@@ -87,6 +87,15 @@
     });
   });
 
+  const av = document.querySelector(".av");
+  if (av) {  // presenter badge: fades in, then pulses with every spoken word
+    const ring = av.querySelector(".ring"), pic = av.querySelector("img");
+    tl.fromTo(av, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.2);
+    P.caps.forEach(c => c.w.forEach(t => {
+      tl.fromTo(ring, { opacity: 0.55, scale: 0.97 }, { opacity: 0, scale: 1.12, duration: 0.42, ease: "power2.out", immediateRender: false }, t);
+      tl.fromTo(pic, { scale: 1.045 }, { scale: 1, duration: 0.26, ease: "power2.out", immediateRender: false }, t);
+    }));
+  }
   tl.fromTo("#prog-i", { scaleX: 0 }, { scaleX: 1, duration: P.total, ease: "none" }, 0);
   // ambient background: slow loops, each repeated just enough to cover the whole video (seek-safe)
   const loop = (sel, from, to, period, yoyo = true, ease = "sine.inOut") => {

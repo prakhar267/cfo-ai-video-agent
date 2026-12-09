@@ -1,0 +1,10 @@
+# Optional: a talking presenter in the round badge (free, on-device MuseTalk 1.5 lip-sync) instead of a still photo.
+# Put the photo at cfo_agent/video/motion_assets/narrator.jpg (or set CFO_NARRATOR_IMAGE), then run once:
+#     python -m cfo_agent avatar-setup      # downloads about 4 GB of open-source weights
+# Without these packages or the weights, new videos keep the still photo badge.
+torch
+diffusers
+transformers
+scipy
+mediapipe
+opencv-python-headless
